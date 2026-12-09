@@ -1,15 +1,8 @@
-/*!
- * Campaña Navidad – Papá Noel con renos que sigue el cursor
- * Diseño: opción D (personaje completo, líneas finas, estilo aerosol)
- *
- * Instalación: cargar este archivo una sola vez antes de </body>.
- * Para quitarlo: borrar la línea que lo carga.
- * Ajustes opcionales (antes de cargar el archivo):
- *   <script>window.PAPANOEL_CONFIG = { hideAfter: 35, width: 240 };</script>
- */
+/* Campaña Navidad: Papá Noel en trineo con renos que sigue el cursor (estilo aerosol, como las piezas
+   de la vidriera) y deja una estela de estrellas. En compu sigue el mouse y se desvanece a los 35 s;
+   en celular cruza la pantalla una vez y se va. No tapa clics. Para apagarlo: sacarlo de cargador.js.
+   Ajustes: editar CONFIG (ancho, velocidad, segundos hasta desaparecer). */
 (function () {
-  if (window.__papanoel) return;
-  window.__papanoel = true;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   /* ---------------- CONFIG ---------------- */
@@ -24,8 +17,6 @@
     mobile: true,        // en celular cruza la pantalla una vez y se va (false = no se muestra)
     zIndex: 9999
   };
-  var user = window.PAPANOEL_CONFIG || {};
-  for (var key in user) if (Object.prototype.hasOwnProperty.call(user, key)) CONFIG[key] = user[key];
 
   var isTouch = !!(window.matchMedia && matchMedia('(hover: none), (pointer: coarse)').matches);
   if (isTouch && !CONFIG.mobile) return;
@@ -285,6 +276,7 @@
   }
 
   function init() {
+    if (document.getElementById('pn-santa')) return;   // por si se cargó dos veces
     var style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);
@@ -301,12 +293,20 @@
     reset();
   }
 
-  // control para la página de prueba
-  window.PAPANOEL = {
-    setSize: function (w) { setSize(w); },
-    setTrail: function (on) { CONFIG.trail = !!on; },
-    reset: function () { if (el) reset(); }
-  };
+  // Solo para la página de prueba local (sin variables globales): se controla con un evento.
+  // document.dispatchEvent(new CustomEvent('papanoel:config', { detail: { width: 320, trail: false, hideAfter: 0, reset: true } }))
+  document.addEventListener('papanoel:config', function (e) {
+    var d = e.detail || {};
+    if (!el) return;
+    if (d.width) setSize(d.width);
+    if ('trail' in d) CONFIG.trail = !!d.trail;
+    if ('hideAfter' in d) {
+      CONFIG.hideAfter = d.hideAfter;
+      clearTimeout(hideTimer);
+      if (d.hideAfter > 0) hideTimer = setTimeout(hide, d.hideAfter * 1000);
+    }
+    if (d.reset) reset();
+  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

@@ -21,6 +21,7 @@ solo queda esta línea, que carga todo lo demás:
 | `envio-gratis.js` | Etiqueta "Envío gratis" a partir de un precio mínimo (`MINIMO`). |
 | `comprar-ahora.js` | Recuadro + botón "Comprar ahora" al pasar el mouse por las tarjetas (PC). |
 | `barra-fija.js` | Barra fija "Comprar ahora" abajo en el celular + carrito al 85%. |
+| `papanoel.js` | Navidad: Papá Noel en trineo con renos que sigue el cursor y deja estrellas (35 s en PC; en celular cruza una vez). |
 
 ## Cómo agregar algo nuevo
 
