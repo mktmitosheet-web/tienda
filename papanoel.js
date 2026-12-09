@@ -1,6 +1,6 @@
 /* Campaña Navidad: Papá Noel en trineo con renos que sigue el cursor (estilo aerosol, como las piezas
    de la vidriera) y deja una estela de estrellas. SOLO en el inicio (home) de la tienda.
-   En compu sigue el mouse y se desvanece a los 35 s; en celular cruza la pantalla una vez en diagonal,
+   En compu sigue el mouse y se desvanece a los 35 s (si después se mueve el mouse, vuelve); en celular cruza la pantalla una vez en diagonal,
    subiendo, y se va. No tapa clics. Para apagarlo: sacarlo de cargador.js.
    Ajustes: editar CONFIG (ancho, velocidad, segundos hasta desaparecer). */
 (function () {
@@ -286,6 +286,22 @@
     if (e.pointerType && e.pointerType !== 'mouse') return;
     if (e.movementX > 1.5) dir = 1; else if (e.movementX < -1.5) dir = -1;
     tx = e.clientX; ty = e.clientY; mouse = true;
+    if (stopped && !isTouch && el) volver();
+  }
+
+  // Compu: si ya se fue y el cliente mueve el mouse, vuelve a aparecer (entra volando desde un costado
+  // del cursor) y se queda otra vez CONFIG.hideAfter segundos.
+  function volver() {
+    stopped = false;
+    x = tx - dir * W * 0.9; y = ty; offX = -dir * W * 0.42; sx = dir; tilt = 0; travelled = 0;
+    el.style.display = '';
+    el.style.opacity = 0;
+    el.getBoundingClientRect();                      // para que el fundido de entrada se vea
+    el.style.opacity = 1;
+    clearTimeout(hideTimer);
+    if (CONFIG.hideAfter > 0) hideTimer = setTimeout(hide, CONFIG.hideAfter * 1000);
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(loop);
   }
 
   function loop(now) {
