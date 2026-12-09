@@ -19,7 +19,8 @@
     "talles.js",
     "envio-gratis.js",
     "comprar-ahora.js",
-    "barra-fija.js"
+    "barra-fija.js",
+    "papanoel.js"        // Navidad 2026: sacar después de las fiestas
   ];
 
   var PRUEBA = [
