@@ -1,7 +1,7 @@
 /* Campaña Navidad: Papá Noel en trineo con renos que sigue el cursor (estilo aerosol, como las piezas
    de la vidriera) y deja una estela de estrellas. SOLO en el inicio (home) de la tienda.
-   En compu sigue el mouse y se desvanece a los 35 s (si después se mueve el mouse, vuelve); en celular cruza la pantalla una vez en diagonal,
-   subiendo, y se va. No tapa clics. Para apagarlo: sacarlo de cargador.js.
+   En compu sigue el mouse y se desvanece a los 35 s (si después se mueve el mouse, vuelve); en celular cruza la pantalla en diagonal,
+   subiendo, y vuelve a cruzar cada 20 s. No tapa clics. Para apagarlo: sacarlo de cargador.js.
    Ajustes: editar CONFIG (ancho, velocidad, segundos hasta desaparecer). */
 (function () {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -19,6 +19,7 @@
     mobileSpeed: 150,    // celular: velocidad del cruce (px por segundo)
     mobileStartY: 0.62,  // celular: altura donde entra (0 = arriba, 1 = abajo)
     mobileRise: 0.42,    // celular: cuánto sube en diagonal (0 = horizontal)
+    mobileEvery: 20,     // celular: cada cuántos segundos vuelve a cruzar (0 = una sola vez)
     zIndex: 9999
   };
 
@@ -222,7 +223,7 @@
 
   /* ---------------- MOVIMIENTO ---------------- */
   var el, W, H, RATIO = 196 / 418;
-  var x, y, tx = 0, ty = 0, mouse = false, angle, dir, sx, tilt, offX, travelled, stopped, raf, hideTimer, flight;
+  var x, y, tx = 0, ty = 0, mouse = false, angle, dir, sx, tilt, offX, travelled, stopped, raf, hideTimer, flight, nextPass;
 
   function setSize(w) { W = w; H = W * RATIO; if (el) el.style.width = w + 'px'; }
 
@@ -251,6 +252,12 @@
   // el loop solo va soltando las estrellas de la estela.
   function vueloCelular() {
     el.classList.add('pn-movil');
+    // programa el próximo cruce (si la pestaña está en segundo plano, espera a que vuelva)
+    clearTimeout(nextPass);
+    if (CONFIG.mobileEvery > 0) nextPass = setTimeout(function otro() {
+      if (document.hidden) { document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); reset(); } }); return; }
+      reset();
+    }, CONFIG.mobileEvery * 1000);
     var dxTot = innerWidth + W + 40;
     var x0 = -W / 2 - 20, y0 = innerHeight * CONFIG.mobileStartY;
     var x1 = x0 + dxTot, y1 = y0 - dxTot * CONFIG.mobileRise;
@@ -358,6 +365,7 @@
     if (!el) return;
     if (d.width) setSize(d.width);
     if ('trail' in d) CONFIG.trail = !!d.trail;
+    if ('mobileEvery' in d) CONFIG.mobileEvery = d.mobileEvery;
     if ('hideAfter' in d) {
       CONFIG.hideAfter = d.hideAfter;
       clearTimeout(hideTimer);
