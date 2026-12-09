@@ -1,6 +1,7 @@
 /* Campaña Navidad: Papá Noel en trineo con renos que sigue el cursor (estilo aerosol, como las piezas
-   de la vidriera) y deja una estela de estrellas. En compu sigue el mouse y se desvanece a los 35 s;
-   en celular cruza la pantalla una vez y se va. No tapa clics. Para apagarlo: sacarlo de cargador.js.
+   de la vidriera) y deja una estela de estrellas. SOLO en el inicio (home) de la tienda.
+   En compu sigue el mouse y se desvanece a los 35 s; en celular cruza la pantalla una vez en diagonal,
+   subiendo, y se va. No tapa clics. Para apagarlo: sacarlo de cargador.js.
    Ajustes: editar CONFIG (ancho, velocidad, segundos hasta desaparecer). */
 (function () {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -15,6 +16,9 @@
     trailEvery: 26,      // cada cuántos px suelta una estrella
     hideAfter: 35,       // segundos hasta desvanecerse (0 = nunca)
     mobile: true,        // en celular cruza la pantalla una vez y se va (false = no se muestra)
+    mobileSpeed: 150,    // celular: velocidad del cruce (px por segundo)
+    mobileStartY: 0.62,  // celular: altura donde entra (0 = arriba, 1 = abajo)
+    mobileRise: 0.42,    // celular: cuánto sube en diagonal (0 = horizontal)
     zIndex: 9999
   };
 
@@ -38,7 +42,11 @@
     '@keyframes pn-bob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}' +
     '@keyframes pn-legA{from{transform:rotate(-30deg)}to{transform:rotate(18deg)}}' +
     '@keyframes pn-legB{from{transform:rotate(30deg)}to{transform:rotate(-18deg)}}' +
-    '@keyframes pn-glow{from{opacity:.7}to{opacity:1}}';
+    '@keyframes pn-glow{from{opacity:.7}to{opacity:1}}' +
+    /* celular: el dibujo queda quieto por dentro (se pinta una sola vez) y todo el movimiento lo hace
+       la placa de video, así no se traba */
+    '#pn-santa.pn-movil svg{animation:pn-bob .9s ease-in-out infinite alternate;will-change:transform}' +
+    '#pn-santa.pn-movil .pn-bob,#pn-santa.pn-movil .pn-leg-a,#pn-santa.pn-movil .pn-leg-b,#pn-santa.pn-movil .pn-nose{animation:none}';
 
   var filters =
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
@@ -180,7 +188,7 @@
 
   /* ---------------- ESTRELLAS DE LA ESTELA ---------------- */
   var STAR_COLORS = [YEL, YEL, ORA, RED, RED];
-  function starSVG(color) {
+  function starSVG(color, lite) {
     var pts = [], n = 5, R = 10, r = 4.6, rot = Math.random() * Math.PI;
     for (var i = 0; i < n * 2; i++) {
       var a = rot + i * Math.PI / n, rr = (i % 2 ? r : R) * (0.8 + Math.random() * 0.4);
@@ -195,14 +203,14 @@
       var a2 = Math.random() * Math.PI * 2, d2 = 11 + Math.random() * 4;
       extra += '<circle cx="' + (14 + Math.cos(a2) * d2).toFixed(1) + '" cy="' + (13 + Math.sin(a2) * d2).toFixed(1) + '" r="' + (0.4 + Math.random() * 0.8).toFixed(1) + '" fill="' + color + '"/>';
     }
-    return '<svg viewBox="0 0 28 34" aria-hidden="true" focusable="false"><g filter="url(#pnRoughSoft)"><polygon points="' + pts.join(' ') + '" fill="' + color + '" stroke="' + color + '" stroke-width="3.5" stroke-linejoin="round"/>' + extra + '</g></svg>';
+    return '<svg viewBox="0 0 28 34" aria-hidden="true" focusable="false"><g' + (lite ? '' : ' filter="url(#pnRoughSoft)"') + '><polygon points="' + pts.join(' ') + '" fill="' + color + '" stroke="' + color + '" stroke-width="3.5" stroke-linejoin="round"/>' + extra + '</g></svg>';
   }
-  function spawnStar(px, py) {
+  function spawnStar(px, py, lite) {
     if (!document.body.animate) return;
     var s = document.createElement('div'), size = (12 + Math.random() * 14) * (W / 240);
     s.className = 'pn-trail';
     s.style.width = size.toFixed(1) + 'px';
-    s.innerHTML = starSVG(STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)]);
+    s.innerHTML = starSVG(STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)], lite);
     document.body.appendChild(s);
     var dx = (Math.random() - .5) * 30, dy = 40 + Math.random() * 50, rot = (Math.random() - .5) * 200;
     var a = s.animate([
@@ -214,20 +222,59 @@
 
   /* ---------------- MOVIMIENTO ---------------- */
   var el, W, H, RATIO = 196 / 418;
-  var x, y, tx = 0, ty = 0, mouse = false, angle, dir, sx, tilt, offX, travelled, stopped, raf, hideTimer, t0;
+  var x, y, tx = 0, ty = 0, mouse = false, angle, dir, sx, tilt, offX, travelled, stopped, raf, hideTimer, flight;
 
   function setSize(w) { W = w; H = W * RATIO; if (el) el.style.width = w + 'px'; }
 
+  // Solo en el inicio: el tema pone la clase "template-home" en el <body> (en categorías: "template-category").
+  function esHome() {
+    var c = document.body.className || '';
+    if (/\btemplate-/.test(c)) return /\btemplate-home\b/.test(c);
+    return location.pathname === '/' || location.pathname === '';
+  }
+
   function reset() {
-    stopped = false; mouse = false; dir = 1; sx = 1; tilt = 0; offX = 0; travelled = 0; t0 = performance.now();
-    if (isTouch) { x = -W / 2; y = innerHeight * 0.22; }
-    else { x = innerWidth * 0.15; y = innerHeight * 0.25; angle = Math.PI / 7; }
+    stopped = false;
     el.style.display = '';
     el.style.opacity = 1;
     clearTimeout(hideTimer);
     if (CONFIG.hideAfter > 0) hideTimer = setTimeout(hide, CONFIG.hideAfter * 1000);
     cancelAnimationFrame(raf);
+    if (isTouch) { vueloCelular(); return; }
+    mouse = false; dir = 1; sx = 1; tilt = 0; offX = 0; travelled = 0;
+    x = innerWidth * 0.15; y = innerHeight * 0.25; angle = Math.PI / 7;
     raf = requestAnimationFrame(loop);
+  }
+
+  // Celular: cruza una vez en diagonal (de abajo a la izquierda hacia arriba a la derecha).
+  // El recorrido lo anima el navegador directo en la placa de video (Web Animations), sin trabarse;
+  // el loop solo va soltando las estrellas de la estela.
+  function vueloCelular() {
+    el.classList.add('pn-movil');
+    var dxTot = innerWidth + W + 40;
+    var x0 = -W / 2 - 20, y0 = innerHeight * CONFIG.mobileStartY;
+    var x1 = x0 + dxTot, y1 = y0 - dxTot * CONFIG.mobileRise;
+    var ang = Math.atan2(y1 - y0, x1 - x0);
+    var dur = Math.min(7000, Math.max(3500, Math.sqrt(dxTot * dxTot + (y1 - y0) * (y1 - y0)) / CONFIG.mobileSpeed * 1000));
+    function tf(px, py) { return 'translate3d(' + (px - W / 2).toFixed(1) + 'px,' + (py - H / 2).toFixed(1) + 'px,0) rotate(' + (ang * 180 / Math.PI).toFixed(1) + 'deg)'; }
+    if (flight) flight.cancel();
+    if (!el.animate) { hide(); return; }
+    flight = el.animate([{ transform: tf(x0, y0) }, { transform: tf(x1, y1) }], { duration: dur, easing: 'linear', fill: 'forwards' });
+    var hecho = false;
+    function fin() { if (!hecho) { hecho = true; hide(); } }
+    flight.onfinish = fin;
+    setTimeout(fin, dur + 300);   // respaldo por si el navegador no avisa el final
+    var start = performance.now(), last = 0, back = W * 0.46;
+    raf = requestAnimationFrame(function estela(now) {
+      if (stopped) return;
+      var p = Math.min(1, Math.max(0, (now - start) / dur));
+      if (CONFIG.trail && now - last > 110) {
+        last = now;
+        var cx = x0 + (x1 - x0) * p, cy = y0 + (y1 - y0) * p;
+        spawnStar(cx - Math.cos(ang) * back + (Math.random() - .5) * 8, cy - Math.sin(ang) * back + H * 0.05 + (Math.random() - .5) * 10, true);
+      }
+      if (p < 1) raf = requestAnimationFrame(estela);
+    });
   }
 
   function hide() {
@@ -244,13 +291,7 @@
   function loop(now) {
     if (stopped) return;
     var px = x, py = y;
-    if (isTouch) {
-      // celular: cruza la pantalla una vez, con un vaivén suave
-      x += CONFIG.wanderSpeed * 1.2;
-      y = innerHeight * 0.22 + Math.sin((now - t0) / 700) * 18;
-      dir = 1;
-      if (x > innerWidth + W / 2) { hide(); return; }
-    } else if (mouse) {
+    if (mouse) {
       offX += (-dir * W * 0.42 - offX) * 0.06;           // los renos van adelante del cursor, el trineo atrás
       x += (tx + offX - x) * CONFIG.follow;
       y += (ty + H * 0.12 - y) * CONFIG.follow;
@@ -265,7 +306,7 @@
     sx += (dir - sx) * 0.15;                               // giro suave al cambiar de lado
     var target = Math.max(-16, Math.min(16, vy * 2.2)) * dir;
     tilt += (target - tilt) * 0.1;                         // se inclina al subir/bajar
-    el.style.transform = 'translate(' + (x - W / 2).toFixed(1) + 'px,' + (y - H / 2).toFixed(1) + 'px) rotate(' + tilt.toFixed(2) + 'deg) scaleX(' + sx.toFixed(3) + ')';
+    el.style.transform = 'translate3d(' + (x - W / 2).toFixed(1) + 'px,' + (y - H / 2).toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg) scaleX(' + sx.toFixed(3) + ')';
 
     travelled += Math.sqrt(vx * vx + vy * vy);
     if (CONFIG.trail && travelled > CONFIG.trailEvery) {
@@ -277,6 +318,7 @@
 
   function init() {
     if (document.getElementById('pn-santa')) return;   // por si se cargó dos veces
+    if (!esHome()) return;                              // solo en el inicio
     var style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);
