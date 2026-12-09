@@ -1,0 +1,59 @@
+/* =====================================================================
+   CARGADOR de scripts de la tienda (Indonesiashop)
+   Va en Tiendanube > Configuración > Códigos externos > "Códigos de
+   tracking para la tienda", en una sola línea:
+     <script src="https://mktmitosheet-web.github.io/tienda/cargador.js"></script>
+
+   ACTIVOS: lo que ven todos los clientes.
+   PRUEBA:  lo que se ve SOLO en el navegador que activó el modo prueba.
+            Activar:    entrar a la tienda con  ?prueba=1  al final de la dirección
+            Desactivar: entrar con  ?prueba=0
+   Para agregar algo nuevo: subir el archivo, ponerlo en PRUEBA, probarlo,
+   y cuando funciona bien, pasarlo a ACTIVOS.
+   Para apagar algo: borrarlo de la lista (el archivo puede quedar).
+   ===================================================================== */
+(function () {
+  var ACTIVOS = [
+    "gocuotas.js",
+    "stock-locales.js",
+    "talles.js",
+    "envio-gratis.js",
+    "comprar-ahora.js",
+    "barra-fija.js"
+  ];
+
+  var PRUEBA = [
+  ];
+
+  /* ---------- No hace falta tocar nada de acá para abajo ---------- */
+  if (window.__cargadorTienda) return;   // por si se pegó dos veces
+  window.__cargadorTienda = true;
+
+  var BASE = "https://mktmitosheet-web.github.io/tienda/";
+  var prueba = false;
+  try {
+    var m = location.search.match(/[?&]prueba=([01])/);
+    if (m) {
+      if (m[1] === "1") localStorage.setItem("tiendaPrueba", "1");
+      else localStorage.removeItem("tiendaPrueba");
+    }
+    prueba = localStorage.getItem("tiendaPrueba") === "1";
+  } catch (e) {}
+
+  var lista = ACTIVOS.slice();
+  if (prueba) {
+    PRUEBA.forEach(function (f) { if (lista.indexOf(f) < 0) lista.push(f); });
+    if (window.console) console.info("[tienda] MODO PRUEBA activo. Archivos:", lista.join(", "));
+  }
+
+  // En modo prueba se fuerza la última versión de cada archivo (sin caché).
+  var v = prueba ? "?v=" + Date.now() : "";
+
+  lista.forEach(function (archivo) {
+    var s = document.createElement("script");
+    s.src = BASE + archivo + v;
+    s.async = false;   // respeta el orden de la lista
+    s.onerror = function () { if (window.console) console.warn("[tienda] No se pudo cargar " + archivo); };
+    (document.head || document.documentElement).appendChild(s);
+  });
+})();
