@@ -17,7 +17,7 @@ solo queda esta línea, que carga todo lo demás:
 | `cargador.js` | Lista de qué scripts se cargan (ACTIVOS) y cuáles solo en modo prueba (PRUEBA). |
 | `gocuotas.js` | Muestra las cuotas de GoCuotas en producto y listado. Logos en `img/`. |
 | `stock-locales.js` | Botón "Ver stock en locales" en la página de producto (consulta a Hub Mito). |
-| `talles.js` | Talle argentino en los botones de talle, globito y carrito (guías Pocket). Al terminar pone la clase `ar-listos` en el body: hasta entonces Tiendanube oculta el texto de los botones (máx. 2,5 s). Guarda en el navegador qué guía tiene cada producto. |
+| `talles.js` | Talle argentino en los botones de talle, globito y carrito (guías Pocket). Al terminar pone la clase `ar-listos` en el body (hoy no se usa: ocultar los botones desde Tiendanube llega tarde y parpadea). Guarda en el navegador qué guía tiene cada producto. |
 | `envio-gratis.js` | Etiqueta "Envío gratis" a partir de un precio mínimo (`MINIMO`). |
 | `comprar-ahora.js` | Recuadro + botón "Comprar ahora" al pasar el mouse por las tarjetas (PC). |
 | `barra-fija.js` | Barra fija "Comprar ahora" abajo en el celular + carrito al 85%. |
