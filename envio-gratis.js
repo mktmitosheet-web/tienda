@@ -1,4 +1,4 @@
-/* Etiqueta "EnvÃ­o gratis" desde un mÃ­nimo. Para cambiar el mÃ­nimo: editar MINIMO (en pesos). */
+/* Etiqueta "Envío gratis" desde un mínimo. Para cambiar el mínimo: editar MINIMO (en pesos). */
 (function () {
   var s = document.createElement('style');
   s.textContent = `  .js-free-shipping-minimum-label {

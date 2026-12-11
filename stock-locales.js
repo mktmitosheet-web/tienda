@@ -1,4 +1,4 @@
-/* Stock en locales (consulta a Hub Mito). Solo en pÃ¡ginas de producto. */
+/* Stock en locales (consulta a Hub Mito). Solo en páginas de producto. */
 (function(){
 if(location.pathname.indexOf('/productos/')===-1)return;
 var API='https://hub-mito.vercel.app/api/sql/stock-publico?articulo=';

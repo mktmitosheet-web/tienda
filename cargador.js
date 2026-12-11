@@ -26,6 +26,12 @@
   var PRUEBA = [
   ];
 
+  // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
+  // En modo prueba se carga el nuevo EN LUGAR del actual; los clientes siguen viendo el actual.
+  var REEMPLAZOS = {
+    "talles.js": "talles-nuevo.js"
+  };
+
   /* ---------- No hace falta tocar nada de acá para abajo ---------- */
   if (window.__cargadorTienda) return;   // por si se pegó dos veces
   window.__cargadorTienda = true;
@@ -43,6 +49,7 @@
 
   var lista = ACTIVOS.slice();
   if (prueba) {
+    lista = lista.map(function (f) { return REEMPLAZOS[f] || f; });
     PRUEBA.forEach(function (f) { if (lista.indexOf(f) < 0) lista.push(f); });
     if (window.console) console.info("[tienda] MODO PRUEBA activo. Archivos:", lista.join(", "));
   }
@@ -53,7 +60,9 @@
   lista.forEach(function (archivo) {
     var s = document.createElement("script");
     s.src = BASE + archivo + v;
-    s.async = false;   // respeta el orden de la lista
+    // Cada archivo es independiente: en modo prueba corre apenas llega, sin esperar a los otros.
+    // (Para los clientes, por ahora, se mantiene el orden de la lista.)
+    s.async = prueba;
     s.onerror = function () { if (window.console) console.warn("[tienda] No se pudo cargar " + archivo); };
     (document.head || document.documentElement).appendChild(s);
   });

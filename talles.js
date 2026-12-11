@@ -1,4 +1,4 @@
-/* Talle argentino en botones, globito y carrito, segÃºn la guÃ­a de talles de cada calzado. */
+/* Talle argentino en botones, globito y carrito, según la guía de talles de cada calzado. */
 (function () {
   /* ---------- GUÍAS POCKET (editar acá) ----------
      Cada guía de la app "Tabla de talles Pocket" es una imagen; acá están sus datos TAL CUAL figuran.

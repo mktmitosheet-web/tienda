@@ -1,4 +1,4 @@
-/* Recuadro + botÃ³n "COMPRAR AHORA" al pasar el cursor por las tarjetas de producto (tema Cali). */
+/* Recuadro + botón "COMPRAR AHORA" al pasar el cursor por las tarjetas de producto (tema Cali). */
 (function () {
   var s = document.createElement('style');
   s.textContent = `  @media (hover: hover) {
