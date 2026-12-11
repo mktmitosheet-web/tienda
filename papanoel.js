@@ -2,6 +2,7 @@
    de la vidriera) y deja una estela de estrellas. SOLO en el inicio (home) de la tienda.
    En compu sigue el mouse y se desvanece a los 35 s (si después se mueve el mouse, vuelve); en celular cruza la pantalla en diagonal,
    subiendo, y vuelve a cruzar cada 20 s. No tapa clics. Para apagarlo: sacarlo de cargador.js.
+   El dibujo es papanoel.png (renos con gorras); si la imagen no carga, usa el dibujo en aerosol de este archivo.
    Ajustes: editar CONFIG (ancho, velocidad, segundos hasta desaparecer). */
 (function () {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -20,8 +21,11 @@
     mobileStartY: 0.62,  // celular: altura donde entra (0 = arriba, 1 = abajo)
     mobileRise: 0.42,    // celular: cuánto sube en diagonal (0 = horizontal)
     mobileEvery: 20,     // celular: cada cuántos segundos vuelve a cruzar (0 = una sola vez)
+    image: 'papanoel.png', // dibujo (PNG transparente, en la misma carpeta que este archivo); si no carga, usa el dibujo de abajo
     zIndex: 9999
   };
+  // carpeta desde donde se cargó este archivo (GitHub Pages en la tienda, la carpeta local en las pruebas)
+  var BASE = ((document.currentScript && document.currentScript.src) || 'https://mktmitosheet-web.github.io/tienda/').replace(/[^\/?#]*([?#].*)?$/, '');
 
   var isTouch = !!(window.matchMedia && matchMedia('(hover: none), (pointer: coarse)').matches);
   if (isTouch && !CONFIG.mobile) return;
@@ -46,7 +50,8 @@
     '@keyframes pn-glow{from{opacity:.7}to{opacity:1}}' +
     /* celular: el dibujo queda quieto por dentro (se pinta una sola vez) y todo el movimiento lo hace
        la placa de video, así no se traba */
-    '#pn-santa.pn-movil svg{animation:pn-bob .9s ease-in-out infinite alternate;will-change:transform}' +
+    '#pn-santa img{width:100%;height:auto;display:block;animation:pn-bob .9s ease-in-out infinite alternate;-webkit-user-drag:none;user-select:none}' +
+    '#pn-santa.pn-movil svg,#pn-santa.pn-movil img{animation:pn-bob .9s ease-in-out infinite alternate;will-change:transform}' +
     '#pn-santa.pn-movil .pn-bob,#pn-santa.pn-movil .pn-leg-a,#pn-santa.pn-movil .pn-leg-b,#pn-santa.pn-movil .pn-nose{animation:none}';
 
   var filters =
@@ -222,7 +227,7 @@
   }
 
   /* ---------------- MOVIMIENTO ---------------- */
-  var el, W, H, RATIO = 196 / 418;
+  var el, W, H, RATIO = 196 / 418;   // se ajusta a la proporción del PNG cuando carga
   var x, y, tx = 0, ty = 0, mouse = false, angle, dir, sx, tilt, offX, travelled, stopped, raf, hideTimer, flight, nextPass;
 
   function setSize(w) { W = w; H = W * RATIO; if (el) el.style.width = w + 'px'; }
@@ -351,11 +356,25 @@
     el = document.createElement('div');
     el.id = 'pn-santa';
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = scene();
     document.body.appendChild(el);
     setSize(isTouch ? CONFIG.widthMobile : CONFIG.width);
     addEventListener('pointermove', onMove, { passive: true });
-    reset();
+    // espera a que cargue la imagen para arrancar; si falla, usa el dibujo en aerosol del código
+    var arrancado = false;
+    function arrancar(html, ratio) {
+      if (arrancado) return; arrancado = true;
+      if (ratio) RATIO = ratio;
+      if (typeof html === 'string') el.innerHTML = html; else el.appendChild(html);
+      setSize(W);
+      reset();
+    }
+    if (!CONFIG.image) { arrancar(scene()); return; }
+    var img = new Image();
+    img.alt = ''; img.decoding = 'async'; img.draggable = false;
+    img.onload = function () { arrancar(img, img.naturalHeight / img.naturalWidth); };
+    img.onerror = function () { arrancar(scene()); };
+    setTimeout(function () { if (!img.complete) { img.onload = null; arrancar(scene()); } }, 8000);
+    img.src = /^https?:|^\//.test(CONFIG.image) ? CONFIG.image : BASE + CONFIG.image;
   }
 
   // Solo para la página de prueba local (sin variables globales): se controla con un evento.
