@@ -386,7 +386,9 @@
   /* --- Arranque --- */
   function iniciar() {
     var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
-    aplicar();
+    // Tiendanube oculta el texto de los botones de variante hasta que aparece la clase "ar-listos"
+    // (así no se ve el salto de "5.5" a "38 AR"). Se pone siempre, aunque algo falle.
+    try { aplicar(); } finally { document.body.classList.add("ar-listos"); }
     new MutationObserver(programar).observe(document.body, { childList: true, subtree: true });
     document.addEventListener("click", function (e) {
       var boton = e.target.closest && e.target.closest(".js-insta-variant.ar-ok, .js-insta-variant.ar-solo");
