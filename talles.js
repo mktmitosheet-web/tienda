@@ -1,5 +1,5 @@
 /* Talle argentino en botones, globito y carrito, según la guía de talles de cada calzado.
-   OJO: este archivo va PEGADO en Tiendanube (Códigos externos, dentro de <script>…</script>) para que
+   OJO: este archivo va PEGADO en Tiendanube (Códigos externos, dentro de una etiqueta script) para que
    corra antes de que se vea la página y no haya salto de "3.5" a "36 AR". Si se cambia acá, hay que
    volver a pegarlo allá. No está en ACTIVOS de cargador.js. Si se carga dos veces, la segunda no hace nada. */
 (function () {
