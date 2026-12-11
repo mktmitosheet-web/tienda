@@ -1,5 +1,10 @@
-/* Talle argentino en botones, globito y carrito, según la guía de talles de cada calzado. */
+/* Talle argentino en botones, globito y carrito, según la guía de talles de cada calzado.
+   OJO: este archivo va PEGADO en Tiendanube (Códigos externos, dentro de <script>…</script>) para que
+   corra antes de que se vea la página y no haya salto de "3.5" a "36 AR". Si se cambia acá, hay que
+   volver a pegarlo allá. No está en ACTIVOS de cargador.js. Si se carga dos veces, la segunda no hace nada. */
 (function () {
+  if (document.documentElement.hasAttribute("data-ar-talles")) return;
+  document.documentElement.setAttribute("data-ar-talles", "1");
   /* ---------- GUÍAS POCKET (editar acá) ----------
      Cada guía de la app "Tabla de talles Pocket" es una imagen; acá están sus datos TAL CUAL figuran.
      Clave: nombre del archivo de la imagen de la guía en Pocket.
@@ -400,8 +405,9 @@
     window.addEventListener("resize", posicionar);
   }
 
+  // Pegado al final del <body>, los botones ya existen: arranca en el acto, sin esperar al resto.
   cargarAsignaciones(function () {
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
-    else iniciar();
+    if (document.body && document.head) iniciar();
+    else document.addEventListener("DOMContentLoaded", iniciar);
   });
 })();
