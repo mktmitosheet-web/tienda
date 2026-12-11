@@ -29,7 +29,6 @@
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
   // En modo prueba se carga el nuevo EN LUGAR del actual; los clientes siguen viendo el actual.
   var REEMPLAZOS = {
-    "talles.js": "talles-nuevo.js"
   };
 
   /* ---------- No hace falta tocar nada de acá para abajo ---------- */
@@ -60,9 +59,8 @@
   lista.forEach(function (archivo) {
     var s = document.createElement("script");
     s.src = BASE + archivo + v;
-    // Cada archivo es independiente: en modo prueba corre apenas llega, sin esperar a los otros.
-    // (Para los clientes, por ahora, se mantiene el orden de la lista.)
-    s.async = prueba;
+    // Cada archivo es independiente: corre apenas llega, sin esperar a los otros.
+    s.async = true;
     s.onerror = function () { if (window.console) console.warn("[tienda] No se pudo cargar " + archivo); };
     (document.head || document.documentElement).appendChild(s);
   });

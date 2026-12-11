@@ -31,6 +31,11 @@ solo queda esta línea, que carga todo lo demás:
    (Solo lo ve ese navegador. Para salir: `?prueba=0`.)
 4. Si está bien, pasarlo de PRUEBA a **ACTIVOS**.
 
+Para cambiar algo que **ya está activo** sin que lo vean los clientes: subir la versión nueva con otro
+nombre (ej. `talles-nuevo.js`), anotarla en **REEMPLAZOS** de `cargador.js` (`"talles.js": "talles-nuevo.js"`),
+probar con `?prueba=1`, y cuando está bien, pasar su contenido al archivo original, vaciar REEMPLAZOS
+y borrar el archivo `-nuevo`.
+
 Los cambios tardan 1 o 2 minutos en publicarse, y hasta 10 minutos en llegar a todos los clientes (caché).
 
 ## Reglas

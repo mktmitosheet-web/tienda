@@ -100,7 +100,10 @@
   var NO_CALZADO = /\b(REMERA|MUSCULOSA|CAMISA|CHOMBA|POLO|BUZO|CANGURO|CAMPERA|CHALECO|SWEATER|PANTAL[OÓ]N|JEAN|JOGGER|BERMUDA|SHORT|MALLA|BOXER|MEDIAS?|SOQUETES?|GORRA|GORRO|BEANIE|MOCHILA|RI[ÑN]ONERA|BOLSO|CINTO|BILLETERA|LENTES|ANTEOJOS|BUFANDA|GUANTES?|VESTIDO|POLLERA|CALZA|ROLLERS?|PATINETA|SKATE ?BOARD|TABLA)\b/i;
 
   var POCKET_API = "https://api.apptiendapocket.com.ar/api/tables?store_id=1245791";
-  var CACHE_KEY = "ar_talles_pocket_v3", CACHE_MIN = 30;
+  // Copia de lo que responde Pocket, guardada en el navegador del cliente (dura entre visitas y pestañas).
+  // Hasta CACHE_MIN minutos se usa tal cual; después se usa igual (para no hacer esperar) y se actualiza por detrás.
+  // Pasados CACHE_DIAS días ya no se usa y se espera la respuesta de Pocket.
+  var CACHE_KEY = "ar_talles_pocket_v4", CACHE_MIN = 30, CACHE_DIAS = 7;
 
   var CSS =
     ".ar-talle{display:block;font-size:12px;line-height:1.1;font-weight:700}" +
@@ -143,12 +146,14 @@
     return g.destaca >= 0 ? g : null;
   }
 
-  /* --- 1. Qué guía tiene cada producto (se pide a Pocket apenas carga la página, con caché) --- */
+  /* --- 1. Qué guía tiene cada producto (se pide a Pocket; la copia guardada se usa al instante) --- */
   function cargarAsignaciones(listo) {
-    try {
-      var c = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-      if (c && Date.now() - c.t < CACHE_MIN * 60000) { guiaPorProducto = c.m; return listo(); }
-    } catch (e) {}
+    var c = null, ahora = Date.now();
+    try { c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) {}
+    var usable = !!(c && c.m && ahora - c.t < CACHE_DIAS * 86400000);
+    var fresca = usable && ahora - c.t < CACHE_MIN * 60000;
+    if (usable) { guiaPorProducto = c.m; listo(); }     // sin esperar a Pocket
+    if (fresca) return;
     fetch(POCKET_API).then(function (r) { return r.json(); }).then(function (tablas) {
       var m = {};
       tablas.forEach(function (t) {
@@ -156,10 +161,10 @@
         if (!GUIAS[archivo]) return;                    // solo guías de la lista
         (t.linked_products || []).forEach(function (p) { m[p.value] = archivo; });
       });
-      guiaPorProducto = m;
-      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), m: m })); } catch (e) {}
-      listo();
-    }).catch(function () { listo(); });                 // si Pocket falla, se usa la imagen de la página
+      guiaPorProducto = m;                              // si cambió algo en Pocket, rige desde la próxima página
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), m: m })); } catch (e) {}
+      if (!usable) listo();
+    }).catch(function () { if (!usable) listo(); });     // si Pocket falla, se usa la imagen de la página
   }
 
   function recordar(productId, g) {
