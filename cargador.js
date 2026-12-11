@@ -16,7 +16,7 @@
   var ACTIVOS = [
     "gocuotas.js",
     "stock-locales.js",
-    "talles.js",
+    // talles.js NO va acá: está pegado en Tiendanube para que no haya salto de talles (ver README)
     "envio-gratis.js",
     "comprar-ahora.js",
     "barra-fija.js",

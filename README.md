@@ -17,7 +17,7 @@ solo queda esta línea, que carga todo lo demás:
 | `cargador.js` | Lista de qué scripts se cargan (ACTIVOS) y cuáles solo en modo prueba (PRUEBA). |
 | `gocuotas.js` | Muestra las cuotas de GoCuotas en producto y listado. Logos en `img/`. |
 | `stock-locales.js` | Botón "Ver stock en locales" en la página de producto (consulta a Hub Mito). |
-| `talles.js` | Talle argentino en los botones de talle, globito y carrito (guías Pocket). Al terminar pone la clase `ar-listos` en el body (hoy no se usa: ocultar los botones desde Tiendanube llega tarde y parpadea). Guarda en el navegador qué guía tiene cada producto. |
+| `talles.js` | Talle argentino en los botones de talle, globito y carrito (guías Pocket). **Excepción: no se carga con `cargador.js`, va pegado en Tiendanube** (ver abajo). Guarda en el navegador qué guía tiene cada producto. |
 | `envio-gratis.js` | Etiqueta "Envío gratis" a partir de un precio mínimo (`MINIMO`). |
 | `comprar-ahora.js` | Recuadro + botón "Comprar ahora" al pasar el mouse por las tarjetas (PC). |
 | `barra-fija.js` | Barra fija "Comprar ahora" abajo en el celular + carrito al 85%. |
@@ -32,11 +32,20 @@ solo queda esta línea, que carga todo lo demás:
 4. Si está bien, pasarlo de PRUEBA a **ACTIVOS**.
 
 Para cambiar algo que **ya está activo** sin que lo vean los clientes: subir la versión nueva con otro
-nombre (ej. `talles-nuevo.js`), anotarla en **REEMPLAZOS** de `cargador.js` (`"talles.js": "talles-nuevo.js"`),
+nombre (ej. `envio-gratis-nuevo.js`), anotarla en **REEMPLAZOS** de `cargador.js` (`"envio-gratis.js": "envio-gratis-nuevo.js"`),
 probar con `?prueba=1`, y cuando está bien, pasar su contenido al archivo original, vaciar REEMPLAZOS
 y borrar el archivo `-nuevo`.
 
 Los cambios tardan 1 o 2 minutos en publicarse, y hasta 10 minutos en llegar a todos los clientes (caché).
+
+### La excepción: `talles.js`
+Va pegado completo en Tiendanube (Códigos externos > "Códigos de tracking para la tienda"), dentro de
+una etiqueta script, antes de la línea de `cargador.js`. Así corre apenas se lee la página, sin esperar
+descargas, y el talle AR aparece unas décimas antes (si se carga desde GitHub se ve el salto de "3.5" a "36 AR").
+- El archivo de acá es el original: se cambia acá y después se vuelve a pegar entero en Tiendanube.
+- No puede contener la palabra de cierre de script ni comentarios HTML, porque cortaría el campo.
+- Si se carga dos veces (por ejemplo, alguien lo vuelve a poner en ACTIVOS), la segunda no hace nada.
+- Tiendanube tarda hasta ~10 minutos en mostrar en la tienda lo que se guarda en ese campo.
 
 ## Reglas
 
