@@ -25,6 +25,7 @@
   ];
 
   var PRUEBA = [
+    "galeria-miniaturas.js"  // Miniaturas debajo de la foto en el celular. Al aprobarlo: pegarlo en Tiendanube como talles.js (no en ACTIVOS)
   ];
 
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
