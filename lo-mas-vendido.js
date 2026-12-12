@@ -137,7 +137,10 @@
       btn.style.bottom = visible ? (banner.offsetHeight + 12) + 'px' : '';
     }
     medir();
+    // El tema muestra el aviso unos segundos después: se vuelve a medir un rato y al cerrarlo.
+    [500, 1500, 3000, 6000, 10000].forEach(function (ms) { setTimeout(medir, ms); });
     new MutationObserver(medir).observe(banner, { attributes: true, attributeFilter: ['style', 'class'] });
+    banner.addEventListener('click', function () { setTimeout(medir, 400); });
     window.addEventListener('resize', medir);
   }
 
