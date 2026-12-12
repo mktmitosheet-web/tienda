@@ -11,6 +11,7 @@
   window.__lmvTienda = true;
 
   var TITULO = 'LO MÁS VENDIDO';
+  var ICONO = '\uD83C\uDFC6'; // emoji trofeo (escrito así para que no se rompa la codificación)
   var PRODUCTOS = [
     { codigo: 'CF255118', nombre: 'REMERA DEPORTIVA CAPTAIN FIN ROGER ACTIVE (CF255118)', precio: '$59.000,00',
       url: '/productos/remera-deportiva-captain-fin-roger-active-cf255118-v1czk/',
@@ -36,6 +37,8 @@
     'border-radius:0 8px 0 0;padding:16px 24px;font:400 17px/1 Gabarito,sans-serif;letter-spacing:.3px;cursor:pointer;' +
     'box-shadow:0 2px 8px rgba(0,0,0,.2);transition:bottom .2s}' +
     '.lmv-btn:hover{filter:brightness(.92)}' +
+    '.lmv-btn{display:inline-flex;align-items:center;gap:8px}' +
+    '.lmv-ico{font-size:1.15em;line-height:1}' +
     '.lmv-ov{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:9998}' +
     '.lmv-sheet{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;transform:translateY(100%);' +
     'transition:transform .3s ease;box-shadow:0 -4px 20px rgba(0,0,0,.15);visibility:hidden;font-family:Gabarito,sans-serif;color:#000}' +
@@ -54,7 +57,7 @@
     '.lmv-price{margin-top:4px;font-size:16px;color:#ff0014}' +
     '.lmv-dots{display:none}' +
     '@media (max-width:767px){' +
-      '.lmv-btn{left:14px;bottom:16px;padding:10px 12px;font-size:13px;letter-spacing:0;border-radius:0 6px 0 0}' +
+      '.lmv-btn{left:14px;bottom:16px;padding:10px 12px;font-size:13px;letter-spacing:0;border-radius:0 6px 0 0;gap:6px}' +
       'body.ia-on .lmv-btn{bottom:calc(var(--ia-h,100px) + 12px)}' +
       '.lmv-sheet{border-radius:12px 12px 0 0}' +
       '.lmv-in{padding:10px 0 14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}' +
@@ -159,7 +162,7 @@
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'lmv-btn';
-    btn.textContent = TITULO;
+    btn.innerHTML = '<span class="lmv-ico" aria-hidden="true">' + ICONO + '</span>' + esc(TITULO);
     btn.setAttribute('aria-haspopup', 'dialog');
 
     var ov = document.createElement('div');
