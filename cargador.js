@@ -20,11 +20,11 @@
     "envio-gratis.js",
     "comprar-ahora.js",
     "barra-fija.js",
-    "papanoel.js"        // Navidad 2026: sacar después de las fiestas
+    "papanoel.js",       // Navidad 2026: sacar después de las fiestas
+    "lo-mas-vendido.js"  // Botón "LO MÁS VENDIDO" con 5 productos (activo desde 12/12/2026)
   ];
 
   var PRUEBA = [
-    "lo-mas-vendido.js"  // Botón "LO MÁS VENDIDO" con 5 productos (en prueba desde 12/12/2026)
   ];
 
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
