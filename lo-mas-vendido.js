@@ -133,7 +133,9 @@
     var banner = document.querySelector('.js-notification-cookie-banner');
     if (!banner || document.body.classList.contains('ia-on')) return;
     function medir() {
-      var visible = banner.offsetParent !== null && getComputedStyle(banner).display !== 'none';
+      // (el aviso es position:fixed, por eso no sirve offsetParent)
+      var est = getComputedStyle(banner), r = banner.getBoundingClientRect();
+      var visible = est.display !== 'none' && est.visibility !== 'hidden' && r.height > 0 && r.top < window.innerHeight;
       btn.style.bottom = visible ? (banner.offsetHeight + 12) + 'px' : '';
     }
     medir();
