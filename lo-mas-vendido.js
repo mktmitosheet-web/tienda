@@ -131,12 +131,14 @@
   // Si el aviso de cookies está abajo, el botón se corre para no taparlo.
   function acomodarCookies(btn) {
     var banner = document.querySelector('.js-notification-cookie-banner');
-    if (!banner || document.body.classList.contains('ia-on')) return;
+    if (!banner) return;
     function medir() {
       // (el aviso es position:fixed, por eso no sirve offsetParent)
       var est = getComputedStyle(banner), r = banner.getBoundingClientRect();
       var visible = est.display !== 'none' && est.visibility !== 'hidden' && r.height > 0 && r.top < window.innerHeight;
-      btn.style.bottom = visible ? (banner.offsetHeight + 12) + 'px' : '';
+      // Queda 12 px arriba del borde superior del aviso (en producto/celular el aviso ya está sobre la barra fija).
+      var nuevo = visible ? Math.round(window.innerHeight - r.top + 12) + 'px' : '';
+      if (btn.style.bottom !== nuevo) btn.style.bottom = nuevo;
     }
     medir();
     // El tema muestra el aviso unos segundos después (sin aviso confiable): se revisa una vez por segundo.
