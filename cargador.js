@@ -24,6 +24,7 @@
   ];
 
   var PRUEBA = [
+    "lo-mas-vendido.js"  // Botón "LO MÁS VENDIDO" con 5 productos (en prueba desde 12/12/2026)
   ];
 
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
