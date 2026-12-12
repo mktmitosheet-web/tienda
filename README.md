@@ -21,7 +21,7 @@ solo queda esta línea, que carga todo lo demás:
 | `envio-gratis.js` | Etiqueta "Envío gratis" a partir de un precio mínimo (`MINIMO`). |
 | `comprar-ahora.js` | Recuadro + botón "Comprar ahora" al pasar el mouse por las tarjetas (PC). |
 | `barra-fija.js` | Barra fija "Comprar ahora" abajo en el celular + carrito al 85%. |
-| `lo-mas-vendido.js` | Botón rojo "LO MÁS VENDIDO" abajo a la izquierda (toda la tienda) que abre una hoja con 5 productos TOP 1-5. Los productos se cambian en `PRODUCTOS`; precio y stock se leen de la tienda al tocar el botón y los que no tienen stock se ocultan solos. En celular se desliza (con puntitos) y en la página de producto queda arriba de la barra "Comprar ahora". |
+| `lo-mas-vendido.js` | Botón rojo "LO MÁS VENDIDO" abajo a la izquierda (solo en la home) que abre una hoja con 5 productos TOP 1-5. Los productos se cambian en `PRODUCTOS`; precio y stock se leen de la tienda al tocar el botón y los que no tienen stock se ocultan solos. En celular se desliza (con puntitos). |
 | `papanoel.js` | Navidad: Papá Noel en trineo con renos, solo en el inicio. En PC sigue el cursor y deja estrellas (se va a los 35 s y vuelve al mover el mouse); en celular cruza en diagonal cada 20 s. Usa la imagen `papanoel.png` (renos con gorras); si no carga, dibuja la versión en aerosol del código. |
 
 ## Cómo agregar algo nuevo

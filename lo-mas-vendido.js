@@ -154,6 +154,9 @@
   }
 
   function iniciar() {
+    // Solo en la página de inicio (home)
+    var esHome = document.body.classList.contains('template-home') || location.pathname === '/';
+    if (!esHome) return;
     if (document.querySelector('.lmv-btn')) return;
     var s = document.createElement('style');
     s.textContent = css;
