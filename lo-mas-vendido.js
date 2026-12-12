@@ -33,7 +33,7 @@
 
   var css = '' +
     '.lmv-btn{position:fixed;left:20px;bottom:20px;z-index:9997;background:#e2011b;color:#fff;border:0;' +
-    'border-radius:0 6px 0 0;padding:12px 15px;font:400 14px/1 Gabarito,sans-serif;cursor:pointer;' +
+    'border-radius:0 8px 0 0;padding:16px 24px;font:400 17px/1 Gabarito,sans-serif;letter-spacing:.3px;cursor:pointer;' +
     'box-shadow:0 2px 8px rgba(0,0,0,.2);transition:bottom .2s}' +
     '.lmv-btn:hover{filter:brightness(.92)}' +
     '.lmv-ov{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:9998}' +
@@ -54,7 +54,7 @@
     '.lmv-price{margin-top:4px;font-size:16px;color:#ff0014}' +
     '.lmv-dots{display:none}' +
     '@media (max-width:767px){' +
-      '.lmv-btn{left:14px;bottom:16px;padding:10px 12px;font-size:13px}' +
+      '.lmv-btn{left:14px;bottom:16px;padding:10px 12px;font-size:13px;letter-spacing:0;border-radius:0 6px 0 0}' +
       'body.ia-on .lmv-btn{bottom:calc(var(--ia-h,100px) + 12px)}' +
       '.lmv-sheet{border-radius:12px 12px 0 0}' +
       '.lmv-in{padding:10px 0 14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}' +
