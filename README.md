@@ -22,7 +22,7 @@ solo queda esta línea, que carga todo lo demás:
 | `comprar-ahora.js` | Recuadro + botón "Comprar ahora" al pasar el mouse por las tarjetas (PC). |
 | `barra-fija.js` | Barra fija "Comprar ahora" abajo en el celular + carrito al 85%. |
 | `lo-mas-vendido.js` | Botón rojo "LO MÁS VENDIDO" abajo a la izquierda (solo en la home) que abre una hoja con 5 productos TOP 1-5. Los productos se cambian en `PRODUCTOS`; precio y stock se leen de la tienda al tocar el botón y los que no tienen stock se ocultan solos. En celular se desliza (con puntitos). |
-| `galeria-miniaturas.js` | En el celular, en la página de producto: tira de miniaturas debajo de la foto (en lugar del "‹ 1 / 5 ›") y la foto a todo el ancho, sin la siguiente asomando. **En PRUEBA.** Cuando se apruebe va pegado en Tiendanube como `talles.js`, para que aparezca antes. |
+| `galeria-miniaturas.js` | En el celular, en la página de producto: tira de miniaturas debajo de la foto (en lugar del "‹ 1 / 5 ›") y la foto a todo el ancho, sin la siguiente asomando. **Excepción, igual que `talles.js`: no se carga con `cargador.js`, va pegado en Tiendanube** (desde el 12/12/2026) para que aparezca antes. |
 | `papanoel.js` | Navidad: Papá Noel en trineo con renos, solo en el inicio. En PC sigue el cursor y deja estrellas (se va a los 35 s y vuelve al mover el mouse); en celular cruza en diagonal cada 20 s. Usa la imagen `papanoel.png` (renos con gorras); si no carga, dibuja la versión en aerosol del código. |
 
 ## Cómo agregar algo nuevo
@@ -40,11 +40,12 @@ y borrar el archivo `-nuevo`.
 
 Los cambios tardan 1 o 2 minutos en publicarse, y hasta 10 minutos en llegar a todos los clientes (caché).
 
-### La excepción: `talles.js`
-Va pegado completo en Tiendanube (Códigos externos > "Códigos de tracking para la tienda"), dentro de
-una etiqueta script, antes de la línea de `cargador.js`. Así corre apenas se lee la página, sin esperar
-descargas, y el talle AR aparece unas décimas antes (si se carga desde GitHub se ve el salto de "3.5" a "36 AR").
-- El archivo de acá es el original: se cambia acá y después se vuelve a pegar entero en Tiendanube.
+### Las excepciones: `talles.js` y `galeria-miniaturas.js`
+Van pegados completos en Tiendanube (Códigos externos > "Códigos de tracking para la tienda"), cada uno dentro de
+una etiqueta script, antes de la línea de `cargador.js` (primero talles, después la galería). Así corren apenas
+se lee la página, sin esperar descargas, y aparecen unas décimas antes (si se cargan desde GitHub se ve el salto
+de "3.5" a "36 AR" y el cambio de la galería).
+- Los archivos de acá son el original: se cambian acá y después se vuelven a pegar enteros en Tiendanube.
 - No puede contener la palabra de cierre de script ni comentarios HTML, porque cortaría el campo.
 - Si se carga dos veces (por ejemplo, alguien lo vuelve a poner en ACTIVOS), la segunda no hace nada.
 - Tiendanube tarda hasta ~10 minutos en mostrar en la tienda lo que se guarda en ese campo.

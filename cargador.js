@@ -16,7 +16,7 @@
   var ACTIVOS = [
     "gocuotas.js",
     "stock-locales.js",
-    // talles.js NO va acá: está pegado en Tiendanube para que no haya salto de talles (ver README)
+    // talles.js y galeria-miniaturas.js NO van acá: están pegados en Tiendanube para que aparezcan antes (ver README)
     "envio-gratis.js",
     "comprar-ahora.js",
     "barra-fija.js",
@@ -25,7 +25,6 @@
   ];
 
   var PRUEBA = [
-    "galeria-miniaturas.js"  // Miniaturas debajo de la foto en el celular. Al aprobarlo: pegarlo en Tiendanube como talles.js (no en ACTIVOS)
   ];
 
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
