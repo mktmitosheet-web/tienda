@@ -8,14 +8,17 @@
    - producto: ID del producto (en el administrador, al abrir el producto: .../admin/products/ID)
    - variante: ID de la variante (en la página del producto en la tienda, campo variant_id)
    Una bolsa con producto o variante en 0 no se muestra. Si ninguna tiene ID, no aparece nada.
-   sinFoto: true = el producto no tiene foto; en la lista del carrito se muestra el dibujo de la bolsa
-   en lugar del cuadrado gris de Tiendanube. */
+   foto: dirección de la foto del producto (se muestra en el recuadro). Si cambiás la foto en Tiendanube,
+   copiá la nueva dirección acá (clic derecho en la foto de la tienda > Copiar dirección de imagen).
+   sinFoto: true = el producto no tiene foto; se muestra solo el dibujo de la bolsa, también en la lista
+   del carrito en lugar del cuadrado gris de Tiendanube. */
 (function () {
   if (window.__bolsasRegalo) return;   // por si se carga dos veces
   window.__bolsasRegalo = true;
 
   var BOLSAS = [
-    { producto: 388570908, variante: 1661162406, nombre: 'Bolsa de frizelina', detalle: 'Reutilizable, ideal para regalo', precio: '$1.000 c/u', icono: 'frizelina' },
+    { producto: 388570908, variante: 1661162406, nombre: 'Bolsa de frizelina', detalle: 'Reutilizable, ideal para regalo', precio: '$1.000 c/u', icono: 'frizelina',
+      foto: 'https://acdn-us.mitiendanube.com/stores/001/245/791/products/cfb00a-b56d654303db2d8af217974253019116-480-0.webp' },
     { producto: 388571486, variante: 1661163263, nombre: 'Bolsa de cartón', detalle: 'Sin costo', precio: 'Gratis', icono: 'carton', sinFoto: true }
   ];
   var TITULO = '¿Es para regalo?';
@@ -40,7 +43,9 @@
     '.bolsas-regalo__tit{font-size:14px;font-weight:700}' +
     '.bolsas-regalo__sub{font-size:11px;color:#444}' +
     '.bolsas-regalo__fila{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;background:#fff;border:1px solid #efd3d6;border-radius:6px}' +
-    '.bolsas-regalo__ico{width:40px;height:40px;flex-shrink:0;border-radius:6px;background:#fff0f1;display:flex;align-items:center;justify-content:center}' +
+    '.bolsas-regalo__ico{width:44px;height:44px;flex-shrink:0;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}' +
+    '.bolsas-regalo__ico img{width:100%;height:100%;object-fit:cover;display:block}' +
+    '.bolsas-regalo__ico svg{width:28px;height:28px}' +
     '.bolsas-regalo__txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}' +
     '.bolsas-regalo__nom{font-size:13px;font-weight:700}' +
     '.bolsas-regalo__det{font-size:11px;color:#444}' +
@@ -52,9 +57,9 @@
     '.bolsas-regalo__cant span{font-size:14px;font-weight:700}' +
     '.bolsas-regalo__aviso{margin-top:8px;font-size:12px;color:#b8000f}' +
     '.bolsas-regalo[aria-busy="true"] button{opacity:.5;pointer-events:none}' +
-    '.bolsas-regalo__mini{display:flex;align-items:center;justify-content:center;width:100%;max-width:80px;aspect-ratio:1/1;border-radius:6px;background:#fff0f1}' +
-    '.bolsas-regalo__mini svg{width:45%;height:45%}' +
-    '@media (max-width:480px){.bolsas-regalo__ico{display:none}.bolsas-regalo__fila{padding:8px}}';
+    '.bolsas-regalo__mini{display:flex;align-items:center;justify-content:center;width:100%;max-width:80px;aspect-ratio:1/1}' +
+    '.bolsas-regalo__mini svg{width:55%;height:55%}' +
+    '@media (max-width:480px){.bolsas-regalo__ico{width:36px;height:36px}.bolsas-regalo__ico svg{width:24px;height:24px}.bolsas-regalo__fila{padding:8px;gap:8px}}';
   (document.head || document.documentElement).appendChild(css);
 
   function itemEnCarrito(lista, b) {
@@ -74,7 +79,7 @@
       var it = itemEnCarrito(lista, b);
       var gratis = /gratis/i.test(b.precio);
       html += '<div class="bolsas-regalo__fila">' +
-        '<div class="bolsas-regalo__ico">' + (ICONOS[b.icono] || ICONOS.frizelina) + '</div>' +
+        '<div class="bolsas-regalo__ico">' + (b.foto ? '<img src="' + b.foto + '" alt="" loading="lazy">' : (ICONOS[b.icono] || ICONOS.frizelina)) + '</div>' +
         '<div class="bolsas-regalo__txt"><span class="bolsas-regalo__nom">' + b.nombre + '</span>' +
         '<span class="bolsas-regalo__pre' + (gratis ? ' bolsas-regalo__pre--gratis' : '') + '">' + b.precio + '</span>' +
         '<span class="bolsas-regalo__det">' + b.detalle + '</span></div>';
