@@ -25,7 +25,8 @@
   ];
 
   var PRUEBA = [
-    "bolsas-regalo.js"   // "¿Es para regalo?" con bolsas de frizelina y cartón en el carrito (en prueba desde 15/12/2026)
+    "bolsas-regalo.js",  // "¿Es para regalo?" con bolsas de frizelina y cartón en el carrito (en prueba desde 15/12/2026)
+    "envio-barra.js"     // Barra "Te faltan $X para el envío gratis" en el carrito (en prueba desde 16/12/2026)
   ];
 
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
