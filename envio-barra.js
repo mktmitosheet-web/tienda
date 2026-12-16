@@ -26,16 +26,29 @@
     return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
-  // Subtotal del carrito (sin envío), en pesos. null si no se encuentra.
+  function aPesos(texto) {
+    return parseInt(texto.replace(/[^\d,]/g, '').split(',')[0], 10) || 0;
+  }
+
+  // Subtotal del carrito (sin envío) menos los descuentos de promociones (ej. 4x3), en pesos.
+  // null si no se encuentra.
   function subtotal() {
+    var total = null;
     var el = document.querySelector('.js-cart-subtotal');
     if (el && /\d/.test(el.textContent)) {
-      var t = el.textContent.replace(/[^\d,]/g, '').split(',')[0];
-      return parseInt(t, 10) || 0;
+      total = aPesos(el.textContent);
+    } else {
+      var raw = document.querySelector('.js-subtotal-price[data-priceraw]');
+      if (raw) total = (parseInt(raw.getAttribute('data-priceraw'), 10) || 0) / 100;
     }
-    var raw = document.querySelector('.js-subtotal-price[data-priceraw]');
-    if (raw) return (parseInt(raw.getAttribute('data-priceraw'), 10) || 0) / 100;
-    return null;
+    if (total === null) return null;
+    // Descuentos que muestra Tiendanube: "4x3 en HOMBRE > REMERAS > 4X3 : -$25.000,00"
+    var promos = document.querySelector('.js-total-promotions');
+    if (promos) {
+      var montos = promos.textContent.match(/-\s*\$\s*[\d.]+(,\d+)?/g) || [];
+      montos.forEach(function (m) { total -= aPesos(m); });
+    }
+    return Math.max(0, total);
   }
 
   function armar(total) {
