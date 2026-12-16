@@ -37,7 +37,7 @@
 
   var css = document.createElement('style');
   css.textContent =
-    // Diseño sobrio: sin recuadro de color, para que el único rojo del carrito sea el botón "Iniciar compra".
+    // Diseño sobrio: sin recuadro de color; solo el botón "+ Agregar" va en rojo.
     '.bolsas-regalo{margin:4px 0 12px;padding:14px 0 10px;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;color:#111;text-align:left}' +
     '.bolsas-regalo__tit{font-size:13px;font-weight:600}' +
     '.bolsas-regalo__fila{display:flex;align-items:center;gap:10px;margin-top:4px;padding:6px 0}' +
@@ -48,7 +48,7 @@
     '.bolsas-regalo__nom{font-size:13px;font-weight:500}' +
     '.bolsas-regalo__pre{font-size:12px;color:#555;white-space:nowrap}' +
     '.bolsas-regalo__pre--gratis{color:#1a7f37}' +
-    '.bolsas-regalo__btn{height:32px;padding:0 12px;flex-shrink:0;border:1px solid #ccc;background:#fff;color:#111;font:inherit;font-size:12px;font-weight:500;border-radius:4px;cursor:pointer;white-space:nowrap}' +
+    '.bolsas-regalo__btn{height:32px;padding:0 12px;flex-shrink:0;border:1px solid #d90012;background:#d90012;color:#fff;font:inherit;font-size:12px;font-weight:600;border-radius:4px;cursor:pointer;white-space:nowrap}' +
     '.bolsas-regalo__cant{width:88px;height:32px;flex-shrink:0;box-sizing:border-box;border:1px solid #ccc;border-radius:4px;display:flex;align-items:center;justify-content:space-between}' +
     '.bolsas-regalo__cant button{width:30px;height:30px;border:0;background:transparent;font:inherit;font-size:16px;line-height:1;color:#111;cursor:pointer;padding:0}' +
     '.bolsas-regalo__cant span{font-size:13px;font-weight:600}' +
