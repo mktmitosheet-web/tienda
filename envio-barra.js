@@ -61,11 +61,18 @@
     var listas = document.querySelectorAll('.js-ajax-cart-list');
     for (var i = 0; i < listas.length; i++) {
       var lista = listas[i];
-      var barra = lista.previousElementSibling && lista.previousElementSibling.classList.contains('envio-barra') ? lista.previousElementSibling : null;
+      // La barra va arriba de todo: antes del aviso de remeras 4x3 (si está) y de la lista.
+      var arriba = lista;
+      var barra = null;
+      var ant = lista.previousElementSibling;
+      while (ant && (ant.classList.contains('remeras-4x3') || ant.classList.contains('envio-barra'))) {
+        if (ant.classList.contains('envio-barra')) barra = ant; else arriba = ant;
+        ant = ant.previousElementSibling;
+      }
       if (!barra) {
         barra = document.createElement('div');
         barra.className = 'envio-barra';
-        lista.insertAdjacentElement('beforebegin', barra);
+        arriba.insertAdjacentElement('beforebegin', barra);
       }
       var hayProductos = !!lista.querySelector('.js-cart-item');
       barra.style.display = (hayProductos && total !== null) ? '' : 'none';
