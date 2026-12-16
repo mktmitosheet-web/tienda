@@ -10,8 +10,8 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.cuotas-carrito{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:4px;font-size:12px;line-height:1.3;color:#111;text-align:right}' +
-    '.cuotas-carrito img{height:18px;width:auto}' +
+    '.cuotas-carrito{display:block;margin-top:4px;font-size:12px;line-height:1.4;color:#111;text-align:right}' +
+    '.cuotas-carrito img{display:inline-block;height:16px;width:auto;margin-right:5px;vertical-align:-4px}' +
     '.cuotas-carrito strong{font-weight:700}' +
     '.cuotas-carrito__sin{color:#EE2A7B;font-weight:700}';
   (document.head || document.documentElement).appendChild(css);

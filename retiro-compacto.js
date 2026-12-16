@@ -31,8 +31,9 @@
   function nombreCorto(texto) {
     var partes = texto.split(' - ');
     var corto = (partes.length > 1 ? partes[1] : partes[0]).replace(/\s*\(.*?\)\s*/g, ' ').trim();
-    // Primera letra de cada palabra en mayúscula ("Paseo libertad lugones" -> "Paseo Libertad Lugones")
-    return corto.replace(/(^|\s)([a-záéíóúñ])/g, function (m, esp, letra) { return esp + letra.toUpperCase(); });
+    // Mayúscula en las palabras de 4 letras o más ("Paseo libertad lugones" -> "Paseo Libertad Lugones"),
+    // sin tocar "de", "del", "la"...
+    return corto.replace(/(^|\s)([a-záéíóúñ])(?=[a-záéíóúñ]{3})/g, function (m, esp, letra) { return esp + letra.toUpperCase(); });
   }
 
   function achicar(item) {
