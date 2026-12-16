@@ -23,6 +23,7 @@ solo queda esta línea, que carga todo lo demás:
 | `barra-fija.js` | Barra fija "Comprar ahora" abajo en el celular + carrito al 85%. |
 | `lo-mas-vendido.js` | Botón rojo "LO MÁS VENDIDO" abajo a la izquierda (solo en la home) que abre una hoja con 5 productos TOP 1-5. Los productos se cambian en `PRODUCTOS`; precio y stock se leen de la tienda al tocar el botón y los que no tienen stock se ocultan solos. En celular se desliza (con puntitos). |
 | `galeria-miniaturas.js` | En el celular, en la página de producto: tira de miniaturas debajo de la foto (en lugar del "‹ 1 / 5 ›") y la foto a todo el ancho, sin la siguiente asomando. **Excepción, igual que `talles.js`: no se carga con `cargador.js`, va pegado en Tiendanube** (desde el 12/12/2026) para que aparezca antes. |
+| `bolsas-regalo.js` | En el carrito (panel lateral y página del carrito), debajo de los productos: recuadro "¿Es para regalo?" con bolsa de frizelina ($1.000) y bolsa de cartón (gratis). Se pueden sumar las dos y elegir la cantidad. Las bolsas son productos de Tiendanube: sus IDs se cargan en `BOLSAS`; si no hay IDs, no aparece nada. **En PRUEBA.** |
 | `papanoel.js` | Navidad: Papá Noel en trineo con renos, solo en el inicio. En PC sigue el cursor y deja estrellas (se va a los 35 s y vuelve al mover el mouse); en celular cruza en diagonal cada 20 s. Usa la imagen `papanoel.png` (renos con gorras); si no carga, dibuja la versión en aerosol del código. |
 
 ## Cómo agregar algo nuevo
