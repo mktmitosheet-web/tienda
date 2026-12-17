@@ -61,6 +61,10 @@
     '.bolsas-regalo__mini{display:flex;align-items:center;justify-content:center;width:100%;max-width:80px;aspect-ratio:1/1}' +
     '.bolsas-regalo__mini svg{width:55%;height:55%}' +
     '@media (max-width:480px){.bolsas-regalo__ico{width:36px;height:36px}.bolsas-regalo__ico svg{width:22px;height:22px}.bolsas-regalo__fila{gap:8px}}';
+  // En la lista del carrito, las bolsas no muestran la variante "(UNICO, UNICO)".
+  css.textContent += activas.map(function (b) {
+    return '.js-cart-item[data-store="cart-item-' + b.producto + '"] [data-component="name.short-variant-name"]';
+  }).join(',') + '{display:none!important}';
   (document.head || document.documentElement).appendChild(css);
 
   function itemEnCarrito(lista, b) {
