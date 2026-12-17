@@ -13,6 +13,9 @@
     '.cuotas-carrito{display:block;margin-top:4px;font-size:12px;line-height:1.4;color:#111;text-align:center}' +
     // La línea "O $X con Transferencia Bancaria" también va centrada, igual que las cuotas.
     '.js-cart-total-container .payment-discount-price-cart-container{text-align:center!important}' +
+    // "Total:" y el monto juntos y centrados, alineados con las líneas de pago de abajo.
+    '.js-cart-total-container>.row{justify-content:center}' +
+    '.js-cart-total-container>.row>span.col{flex:0 0 auto;width:auto;max-width:none;text-align:center!important;padding-left:4px!important;padding-right:4px!important}' +
     '.cuotas-carrito img{display:inline-block;height:16px;width:auto;margin-right:5px;vertical-align:-4px}' +
     '.cuotas-carrito strong{font-weight:700}' +
     '.cuotas-carrito__sin{color:#EE2A7B;font-weight:700}';
