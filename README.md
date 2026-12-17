@@ -29,6 +29,7 @@ solo queda esta línea, que carga todo lo demás:
 | `remeras-4x3.js` | En el carrito, arriba de los productos: aviso de la promo "Llevá 4 y pagá 3" según cuántas remeras de la promo hay ("Sumá 1 remera más y te la llevás gratis", "¡Promo 4x3 aplicada!"). Qué remeras entran lo lee del cartel de promo de cada producto en Tiendanube. Link en `CATEGORIA`. Activo desde 17/12/2026. |
 | `cuotas-carrito.js` | Debajo del total del carrito: logo GO + "o 8 cuotas sin interés de $X con débito". Cuotas en `CUOTAS` (igual que en `gocuotas.js`). Activo desde 17/12/2026. |
 | `papanoel.js` | Navidad: Papá Noel en trineo con renos, solo en el inicio. En PC sigue el cursor y deja estrellas (se va a los 35 s y vuelve al mover el mouse); en celular cruza en diagonal cada 20 s. Usa la imagen `papanoel.png` (renos con gorras); si no carga, dibuja la versión en aerosol del código. |
+| `looks.js` | Navidad: looks armados (foto del modelo + 4 prendas con precio y stock reales) dentro de la tienda, en lugar del inicio. Solo aparece con `?look=paths`, `?look=arken` o `?look=arty` al final de la dirección; sin eso no hace nada. Fotos en `img/looks/`. Lo usan los botones del email de Navidad (Perfit). Activo desde 17/12/2026. |
 
 ## Cómo agregar algo nuevo
 
