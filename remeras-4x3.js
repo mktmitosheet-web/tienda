@@ -2,7 +2,7 @@
    Si hay remeras de la promo en el carrito, arriba de los productos muestra:
    - 1 o 2 remeras: "Remeras 4x3: sumá 2 más y la 4ª te sale gratis"
    - 3 remeras:     "¡Sumá 1 remera más y te la llevás gratis!"
-   - 4, 8...:       "¡Promo 4x3 aplicada! Te llevás 1 remera gratis"
+   - 4, 8...:       "¡Promo 4x3 aplicada! Te llevás 1 remera gratis + 4 tote bags de regalo"
    Qué remeras entran lo dice Tiendanube: se lee el cartel "¡Llevá 4 y pagá 3!" de la página
    de cada remera (se guarda 12 horas en el navegador para no volver a consultarlo).
    La promo en sí la aplica Tiendanube; esto solo la avisa. */
@@ -14,6 +14,7 @@
   var PALABRA = /remera/i;                               // solo se consultan productos con esta palabra en el nombre
   var CLAVE = 'promo4x3';
   var DURACION = 12 * 60 * 60 * 1000;                    // 12 horas
+  var TOTES_POR_PROMO = 4;                               // tote bags de regalo por cada 4 remeras (Navidad 2026; 0 = no mostrar)
 
   var css = document.createElement('style');
   css.textContent =
@@ -67,7 +68,10 @@
     var resto = n % 4;
     if (resto === 0) {
       var gratis = n / 4;
-      return { ok: true, html: '🎁 <b>¡Promo 4x3 aplicada!</b> Te llevás ' + gratis + (gratis === 1 ? ' remera gratis' : ' remeras gratis') };
+      // Promo Navidad: cada 4 remeras van 4 tote bags de regalo (TOTES_POR_PROMO; poner 0 para sacarlo).
+      var totes = gratis * TOTES_POR_PROMO;
+      return { ok: true, html: '🎁 <b>¡Promo 4x3 aplicada!</b> Te llevás ' + gratis + (gratis === 1 ? ' remera gratis' : ' remeras gratis') +
+        (totes ? ' <b>+ ' + totes + ' tote bags de regalo</b>' : '') };
     }
     var faltan = 4 - resto;
     if (faltan === 1) return { ok: false, html: '🎁 <b>¡Sumá 1 remera más y te la llevás gratis!</b>' };
