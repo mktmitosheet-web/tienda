@@ -68,9 +68,11 @@
     '.lk-kick{color:#e2011b;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin:0}' +
     '.lk-h1{font:400 68px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:12px 0 16px;color:#fff}' +
     '.lk-lead{font-size:17px;line-height:1.5;color:rgba(255,255,255,.8);max-width:430px;margin:0}' +
-    '.lk-total{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:15px}' +
-    '.lk-total b{display:block;font:400 44px/1.1 Anton,Impact,sans-serif;margin-top:4px}' +
-    '.lk-total small{display:block;font-size:13px;color:rgba(255,255,255,.65);margin-top:6px}' +
+    '.lk-total{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:15px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.85)}' +
+    '.lk-total b{font-weight:700;color:#fff}' +
+    '.lk-cuotas{margin-top:12px;background:#e2011b;color:#fff;padding:14px 18px;border-radius:0 8px 0 0}' +
+    '.lk-cuotas strong{display:block;font:400 40px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}' +
+    '.lk-cuotas small{display:block;font-size:13px;margin-top:4px;color:#ffe3e4}' +
     '.lk-cta{display:inline-block;margin-top:24px;background:#e2011b;color:#fff!important;font-size:15px;font-weight:700;' +
       'letter-spacing:1px;text-transform:uppercase;padding:15px 28px;border-radius:0 8px 0 0}' +
     '.lk-cta:hover{filter:brightness(.92)}' +
@@ -98,6 +100,7 @@
       '.lk-hero-txt{padding:0 16px}' +
       '.lk-kick{font-size:11px;letter-spacing:2px}' +
       '.lk-h1{font-size:48px}' +
+      '.lk-cuotas strong{font-size:28px}' +
       '.lk-sec{padding:32px 16px 0}' +
       '.lk-h2{font-size:21px}' +
       '.lk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}' +
@@ -112,6 +115,7 @@
     });
   }
   function aNumero(p) { return parseInt(String(p).replace(/,\d{1,2}\s*$/, '').replace(/\D/g, ''), 10) || 0; }
+  function aCuota(n) { return n % 1 ? '$' + n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : aPrecio(n); }
   function aPrecio(n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
   var raiz, prendas = look.prendas.map(function (p) {
@@ -129,6 +133,7 @@
     }).join('');
     var total = prendas.reduce(function (s, p) { return s + aNumero(p.precio); }, 0);
     raiz.querySelector('.lk-total b').textContent = aPrecio(total);
+    raiz.querySelector('.lk-cuotas strong').textContent = '8 cuotas sin inter\u00e9s de ' + aCuota(total / 8);
   }
 
   // Precio y stock reales desde la búsqueda de la tienda (igual que lo-mas-vendido.js).
@@ -187,7 +192,8 @@
           '<p class="lk-kick">' + esc(KICKER) + '</p>' +
           '<h1 class="lk-h1">Look ' + look.num + '<br>' + esc(look.nombre) + '</h1>' +
           '<p class="lk-lead">Armado de pies a cabeza. Entrá a cada prenda, elegí tu talle y sumala al carrito.</p>' +
-          '<div class="lk-total">Look completo<b></b><small>8 cuotas sin interés con GOcuotas · Envío gratis desde $159.999</small></div>' +
+          '<div class="lk-total">Look completo <b></b></div>' +
+          '<div class="lk-cuotas"><strong></strong><small>con débito vía GOcuotas · Envío gratis desde $159.999</small></div>' +
           '<a class="lk-cta" href="#lk-prendas">Armá tu look ↓</a>' +
         '</div></div></section>' +
       '<section class="lk-sec" id="lk-prendas"><h2 class="lk-h2">Las prendas</h2><div class="lk-grid"></div></section>' +
