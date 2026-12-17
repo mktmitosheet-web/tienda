@@ -1,11 +1,10 @@
 /* LO MÁS VENDIDO: botón flotante abajo a la izquierda que abre una hoja desde abajo con 5 productos
-   (TOP 1 a TOP 5). Aparece en toda la tienda.
+   (TOP 1 a TOP 5). Aparece solo en la página de inicio (home).
    - Para cambiar los productos: editar PRODUCTOS (en orden). "codigo" es el SKU entre paréntesis del nombre.
      nombre/precio/url/img se muestran al instante; después se actualizan solos con la tienda
      (precio real y, si un producto se queda sin stock, se oculta y se renumera).
      "img" es el código de la foto en el CDN de Tiendanube (lo que va entre /products/ y -320-0.webp).
-   - Precio y stock se consultan recién cuando el cliente toca (o apoya el mouse en) el botón, ~30 KB por producto.
-   - En el celular, en la página de producto, el botón queda arriba de la barra "Comprar ahora" (barra-fija.js). */
+   - Precio y stock se consultan recién cuando el cliente toca (o apoya el mouse en) el botón, ~30 KB por producto. */
 (function () {
   if (window.__lmvTienda) return;
   window.__lmvTienda = true;
@@ -13,22 +12,23 @@
   var TITULO = 'LO MÁS VENDIDO';
   var ICONO = '\uD83C\uDFC6'; // emoji trofeo (escrito así para que no se rompa la codificación)
   var PRODUCTOS = [
-    { codigo: 'CF255118', nombre: 'REMERA DEPORTIVA CAPTAIN FIN ROGER ACTIVE (CF255118)', precio: '$59.000,00',
-      url: '/productos/remera-deportiva-captain-fin-roger-active-cf255118-v1czk/',
-      img: '68851726-44f7-44f7-89ef-040ecca11fb1-270ce8e148b9b44a8117635914703801' },
-    { codigo: 'CF255601', nombre: 'MUSCULOSA DEPORTIVA CAPTAIN FIN BRADY ACTIVE (CF255601)', precio: '$45.000,00',
-      url: '/productos/musculosa-deportiva-captain-fin-brady-active-cf255601-utw3d/',
-      img: 'e57d12e2-0472-4691-aab8-541867aa86a0-f8a6c1a9d205b17f5017635915065603' },
-    { codigo: 'YW067701', nombre: 'SKATE PENNY COLOURS (YW067701)', precio: '$65.000,00',
-      url: '/productos/skate-penny-colours-yw067701-1s1vv/',
-      img: '60b9b718-e510-440e-a347-abde8a15e1f4-8c02bfb09badb98bdf17969443342146' },
-    { codigo: 'YW069202', nombre: 'MONOPATÍN SCOOTER STUNT (YW069202)', precio: '$149.999,00',
-      url: '/productos/monopatin-scooter-stunt-yw069202-1u8it/',
-      img: '6ddb9548-2571-4587-84b3-e3c660aec3fd-405887f5592d2d44d217969443715858' },
+    { codigo: 'RF261301', nombre: 'OJOTAS REEF FANNING BLACK AND TAN (RF261301)', precio: '$149.990,00',
+      url: '/productos/ojotas-reef-fanning-black-and-tan-rf261301-1vu5a/',
+      // Foto 2 del producto (fondo blanco); la 1 es una foto ambientada.
+      img: '0135267d-538b-4703-8822-788d1bebef30-40243db6963b15e73617958867850821' },
+    { codigo: 'KA069209', nombre: 'SCOOTER STARK BAGGY VERDE (KA069209)', precio: '$226.999,00',
+      url: '/productos/scooter-stark-baggy-verde-ka069209-6gavy/',
+      img: '000f3283-e2b3-45d2-96e4-4a39a3011d3f-9100d9f4a1b5ac468e17974611419594' },
     { codigo: 'C118015B', nombre: 'ZAPATILLAS CONVERSE CHUCK TAYLOR ALL STAR LONA BLANCA (C118015B)', precio: '$119.500,00',
       url: '/productos/zapatillas-converse-chuck-taylor-all-star-lona-blanca-c118015b/',
       // Foto 2 del producto (zapatilla sola); la 1 es una foto de modelos.
-      img: '77d9af60-d0fd-48c6-9f40-ceca5e3f833c-d8b23fdd987db7546317347938628788' }
+      img: '77d9af60-d0fd-48c6-9f40-ceca5e3f833c-d8b23fdd987db7546317347938628788' },
+    { codigo: 'ADID7056', nombre: 'ZAPATILLAS ADIDAS GAZELLE BOLD W CWHITE/CGREEN/MAGBEI (ADID7056)', precio: '$199.999,00',
+      url: '/productos/zapatillas-adidas-gazelle-bold-w-cwhite-cgreen-magbei-adid7056-1d1ja/',
+      img: '542f3057-0c71-41b3-82f3-04ddd2606ef1-f957884b194084f5e717973769853461' },
+    { codigo: 'YW069202', nombre: 'MONOPATÍN SCOOTER STUNT (YW069202)', precio: '$149.999,00',
+      url: '/productos/monopatin-scooter-stunt-yw069202-1u8it/',
+      img: '6ddb9548-2571-4587-84b3-e3c660aec3fd-405887f5592d2d44d217969443715858' }
   ];
   var CDN = 'https://acdn-us.mitiendanube.com/stores/001/245/791/products/';
 
