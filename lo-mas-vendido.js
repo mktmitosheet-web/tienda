@@ -30,6 +30,7 @@
       url: '/productos/monopatin-scooter-stunt-yw069202-1u8it/',
       img: '6ddb9548-2571-4587-84b3-e3c660aec3fd-405887f5592d2d44d217969443715858' }
   ];
+  var CUOTAS = 8; // debajo del precio: "8 cuotas de $X" (el detalle lo ven en el producto). 0 = no mostrar.
   var CDN = 'https://acdn-us.mitiendanube.com/stores/001/245/791/products/';
 
   var css = '' +
@@ -55,6 +56,7 @@
     '.lmv-rank{position:absolute;top:0;left:0;background:#000;color:#fff;font:400 11px/14px Gabarito,sans-serif;padding:6px;border-radius:0 6px 0 0}' +
     '.lmv-name{margin-top:8px;font-size:14px;line-height:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
     '.lmv-price{margin-top:4px;font-size:16px;color:#ff0014}' +
+    '.lmv-cuota{margin-top:3px;font-size:13px;line-height:16px;color:#000}' +
     '.lmv-dots{display:none}' +
     '@media (max-width:767px){' +
       '.lmv-btn{left:14px;bottom:16px;padding:10px 12px;font-size:13px;letter-spacing:0;border-radius:0 6px 0 0;gap:6px}' +
@@ -65,7 +67,7 @@
       '.lmv-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 16px;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}' +
       '.lmv-row::-webkit-scrollbar{display:none}' +
       '.lmv-card{flex:0 0 38%;scroll-snap-align:start}' +
-      '.lmv-name{font-size:13px;line-height:15px}.lmv-price{font-size:15px}' +
+      '.lmv-name{font-size:13px;line-height:15px}.lmv-price{font-size:15px}.lmv-cuota{font-size:12px;line-height:15px}' +
       '.lmv-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}' +
       '.lmv-dots span{width:6px;height:6px;border-radius:50%;background:#ccc;transition:background .2s}' +
       '.lmv-dots span.on{background:#000}' +
@@ -82,6 +84,14 @@
   });
   var fila, puntos, consultado = false;
 
+  // "$149.990,00" -> "8 cuotas de $18.748,75" (si el precio no se puede leer, no muestra nada)
+  function cuota(precio) {
+    var v = parseFloat(String(precio).replace(/[^\d,]/g, '').replace(',', '.'));
+    if (!CUOTAS || !v) return '';
+    var monto = (v / CUOTAS).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return '<div class="lmv-cuota">' + CUOTAS + ' cuotas de $' + esc(monto) + '</div>';
+  }
+
   function pintar() {
     var visibles = lista.filter(function (p) { return p.stock; });
     fila.innerHTML = visibles.map(function (p, k) {
@@ -89,7 +99,7 @@
         '<div class="lmv-img"><img loading="lazy" src="' + CDN + esc(p.img) + '-320-0.webp" alt="' + esc(p.nombre) + '">' +
         '<span class="lmv-rank">TOP ' + (k + 1) + '</span></div>' +
         '<div class="lmv-name">' + esc(p.nombre) + '</div>' +
-        '<div class="lmv-price">' + esc(p.precio) + '</div></a>';
+        '<div class="lmv-price">' + esc(p.precio) + '</div>' + cuota(p.precio) + '</a>';
     }).join('');
     puntos.innerHTML = visibles.map(function (_, k) { return '<span' + (k ? '' : ' class="on"') + '></span>'; }).join('');
     marcarPunto();
