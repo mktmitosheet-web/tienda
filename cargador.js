@@ -30,7 +30,8 @@
   ];
 
   var PRUEBA = [
-  ];
+  "looks.js" // Looks de Navidad dentro de la tienda (?look=paths / arken / arty), en prueba desde 17/12/2026
+];
 
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
   // En modo prueba se carga el nuevo EN LUGAR del actual; los clientes siguen viendo el actual.
