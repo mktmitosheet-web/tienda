@@ -20,8 +20,8 @@
 
   var BOLSAS = [
     // Artículo de Dragon EM163: en Tiendanube se llama "(EM163) - BOLSA FRISELINA CAPTAIN FIN (CFB)"
-    { producto: 388712817, variante: 1661539750, nombre: 'Bolsa friselina Captain Fin', precio: '$1.000 c/u', icono: 'frizelina',
-      nombreTienda: '(EM163) - BOLSA FRISELINA CAPTAIN FIN (CFB)', nombreCarrito: 'BOLSA FRISELINA CAPTAIN FIN',
+    { producto: 388712817, variante: 1661539750, nombre: 'Tote bag Captain Fin', precio: '$1.000 c/u', icono: 'frizelina',
+      nombreTienda: '(EM163) - BOLSA FRISELINA CAPTAIN FIN (CFB)', nombreCarrito: 'TOTE BAG CAPTAIN FIN',
       foto: 'https://acdn-us.mitiendanube.com/stores/001/245/791/products/c6e4b479-5a37-4aad-afbc-80c035394f91-99912a127dfdeec85617974525453428-480-0.webp' },
     { producto: 388571486, variante: 1661163263, nombre: 'Bolsa de papel', precio: 'Gratis', icono: 'carton', sinFoto: true,
       nombreTienda: 'BOLSA DE CARTON', nombreCarrito: 'BOLSA DE PAPEL' }

@@ -71,7 +71,7 @@
       // Promo Navidad: cada 4 remeras van 4 tote bags de regalo (TOTES_POR_PROMO; poner 0 para sacarlo).
       var totes = gratis * TOTES_POR_PROMO;
       return { ok: true, html: '🎁 <b>¡Promo 4x3 aplicada!</b> Te llevás ' + gratis + (gratis === 1 ? ' remera gratis' : ' remeras gratis') +
-        (totes ? ' <b>+ ' + totes + ' tote bags de regalo</b>' : '') };
+        (totes ? ' <b>+ ' + totes + ' tote bags Captain Fin de regalo</b>' : '') };
     }
     var faltan = 4 - resto;
     if (faltan === 1) return { ok: false, html: '🎁 <b>¡Sumá 1 remera más y te la llevás gratis!</b>' };
