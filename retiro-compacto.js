@@ -14,6 +14,9 @@
 
   var css = document.createElement('style');
   css.textContent =
+    // En el carrito lateral la fila "Envío: Calculalo para verlo" se salía 20px de cada lado: la alineamos con Subtotal y Total.
+    // Solo en compu (en el celular ya estaba bien).
+    '@media (min-width:768px){#modal-cart .js-shipping-cost-table,#modal-cart .js-shipping-discount-row{margin-left:0;margin-right:0}}' +
     '.retiro-compacto__tit{margin:12px 0 6px}' +
     '.retiro-compacto__tit b{display:block;font-size:13px;color:#111}' +
     '.retiro-compacto__tit span{display:block;font-size:12px;color:#666;margin-top:2px}' +
