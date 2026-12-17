@@ -11,14 +11,18 @@
    foto: dirección de la foto del producto (se muestra en el recuadro). Si cambiás la foto en Tiendanube,
    copiá la nueva dirección acá (clic derecho en la foto de la tienda > Copiar dirección de imagen).
    sinFoto: true = el producto no tiene foto; se muestra solo el dibujo de la bolsa, también en la lista
-   del carrito en lugar del cuadrado gris de Tiendanube. */
+   del carrito en lugar del cuadrado gris de Tiendanube.
+   nombreTienda / nombreCarrito: en la lista del carrito cambia el nombre que viene de Dragon
+   (nombreTienda) por uno simple (nombreCarrito). En el checkout y en el pedido queda el de Tiendanube. */
 (function () {
   if (window.__bolsasRegalo) return;   // por si se carga dos veces
   window.__bolsasRegalo = true;
 
   var BOLSAS = [
-    { producto: 388570908, variante: 1661162406, nombre: 'Bolsa de frizelina', precio: '$1.000 c/u', icono: 'frizelina',
-      foto: 'https://acdn-us.mitiendanube.com/stores/001/245/791/products/cfb00a-b56d654303db2d8af217974253019116-480-0.webp' },
+    // Artículo de Dragon EM163: en Tiendanube se llama "(EM163) - BOLSA FRISELINA CAPTAIN FIN (CFB)"
+    { producto: 388712817, variante: 1661539750, nombre: 'Bolsa friselina Captain Fin', precio: '$1.000 c/u', icono: 'frizelina',
+      nombreTienda: '(EM163) - BOLSA FRISELINA CAPTAIN FIN (CFB)', nombreCarrito: 'BOLSA FRISELINA CAPTAIN FIN',
+      foto: 'https://acdn-us.mitiendanube.com/stores/001/245/791/products/c6e4b479-5a37-4aad-afbc-80c035394f91-99912a127dfdeec85617974525453428-480-0.webp' },
     { producto: 388571486, variante: 1661163263, nombre: 'Bolsa de cartón', precio: 'Gratis', icono: 'carton', sinFoto: true }
   ];
   var TITULO = '¿Es para regalo?';
@@ -167,11 +171,26 @@
     });
   }
 
+  // Nombre simple en la lista del carrito: "(EM163) - BOLSA FRISELINA CAPTAIN FIN (CFB)" -> "BOLSA FRISELINA CAPTAIN FIN".
+  function renombrar(lista) {
+    activas.forEach(function (b) {
+      if (!b.nombreTienda || !b.nombreCarrito) return;
+      var el = lista.querySelector('.js-cart-item[data-store="cart-item-' + b.producto + '"]');
+      if (!el) return;
+      var recorrido = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+      var nodo;
+      while ((nodo = recorrido.nextNode())) {
+        if (nodo.nodeValue.indexOf(b.nombreTienda) >= 0) nodo.nodeValue = nodo.nodeValue.replace(b.nombreTienda, b.nombreCarrito);
+      }
+    });
+  }
+
   function revisar() {
     var listas = document.querySelectorAll('.js-ajax-cart-list');
     for (var i = 0; i < listas.length; i++) {
       var lista = listas[i];
       sinFotos(lista);
+      renombrar(lista);
       var caja = lista.nextElementSibling && lista.nextElementSibling.classList.contains('bolsas-regalo') ? lista.nextElementSibling : null;
       if (!caja) {
         caja = document.createElement('div');
