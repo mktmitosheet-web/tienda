@@ -107,7 +107,7 @@
       '.lk-top{font-size:12px;letter-spacing:4px}.lk-top img{height:14px}' +
       '.lk-nb{width:78%;margin-top:16px}' +
       '.lk-h1{font-size:60px}' +
-      '.lk-cuo-row{flex-wrap:nowrap;gap:10px}.lk-ult{font-size:16px;letter-spacing:3px}.lk-de{font-size:22px}.lk-monto{font-size:52px}' +
+      '.lk-cuo-row{flex-wrap:nowrap;gap:10px}.lk-ult,.lk-de{white-space:nowrap}.lk-ult{font-size:15px;letter-spacing:3px}.lk-de{font-size:21px}.lk-monto{font-size:44px;white-space:nowrap}' +
       '.lk-sec{padding:36px 16px 0}' +
       '.lk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}' +
       '.lk-name{font-size:14px;line-height:17px;min-height:34px}.lk-price{font-size:15px}' +
