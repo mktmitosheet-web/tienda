@@ -16,6 +16,9 @@
       url: '/productos/ojotas-reef-fanning-black-and-tan-rf261301-1vu5a/',
       // Foto 2 del producto (fondo blanco); la 1 es una foto ambientada.
       img: '0135267d-538b-4703-8822-788d1bebef30-40243db6963b15e73617958867850821' },
+    { codigo: 'YW069202', nombre: 'MONOPATÍN SCOOTER STUNT (YW069202)', precio: '$149.999,00',
+      url: '/productos/monopatin-scooter-stunt-yw069202-1u8it/',
+      img: '6ddb9548-2571-4587-84b3-e3c660aec3fd-405887f5592d2d44d217969443715858' },
     { codigo: 'KA069209', nombre: 'SCOOTER STARK BAGGY VERDE (KA069209)', precio: '$226.999,00',
       url: '/productos/scooter-stark-baggy-verde-ka069209-6gavy/',
       img: '000f3283-e2b3-45d2-96e4-4a39a3011d3f-9100d9f4a1b5ac468e17974611419594' },
@@ -25,10 +28,7 @@
       img: '77d9af60-d0fd-48c6-9f40-ceca5e3f833c-d8b23fdd987db7546317347938628788' },
     { codigo: 'ADID7056', nombre: 'ZAPATILLAS ADIDAS GAZELLE BOLD W CWHITE/CGREEN/MAGBEI (ADID7056)', precio: '$199.999,00',
       url: '/productos/zapatillas-adidas-gazelle-bold-w-cwhite-cgreen-magbei-adid7056-1d1ja/',
-      img: '542f3057-0c71-41b3-82f3-04ddd2606ef1-f957884b194084f5e717973769853461' },
-    { codigo: 'YW069202', nombre: 'MONOPATÍN SCOOTER STUNT (YW069202)', precio: '$149.999,00',
-      url: '/productos/monopatin-scooter-stunt-yw069202-1u8it/',
-      img: '6ddb9548-2571-4587-84b3-e3c660aec3fd-405887f5592d2d44d217969443715858' }
+      img: '542f3057-0c71-41b3-82f3-04ddd2606ef1-f957884b194084f5e717973769853461' }
   ];
   var CUOTAS = 8; // debajo del precio: "8 cuotas de $X" (el detalle lo ven en el producto). 0 = no mostrar.
   var CDN = 'https://acdn-us.mitiendanube.com/stores/001/245/791/products/';
