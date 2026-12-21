@@ -1,7 +1,6 @@
 /* Stock en locales (consulta a Hub Mito). Solo en páginas de producto.
-   v2: renglón verde debajo de los talles con el stock ONLINE del talle elegido
-   ("✓ Talle 38 disponible online · Comprá ahora y te llega a tu casa"), para empujar la compra en la web.
-   El botón "Ver stock en locales" queda igual que en la v1 (discreto, debajo de "Agregar al carrito"). */
+   v2: mismo funcionamiento que stock-locales.js; solo cambia el botón "Ver stock en locales",
+   que pasa a ser un recuadro con borde e ícono rojo para que se note más. Sigue debajo de "Agregar al carrito". */
 (function(){
 if(location.pathname.indexOf('/productos/')===-1)return;
 var API='https://hub-mito.vercel.app/api/sql/stock-publico?articulo=';
@@ -24,8 +23,7 @@ var LOCS={
 var me=null;
 function km(a,b){var R=6371,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180,x=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
 function fmtKm(d){return d<1?Math.round(d*1000)+' m':(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km';}
-var CSS='.gcs-btn{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid #e6e6e6;border-bottom:1px solid #e6e6e6;padding:14px 2px;margin:8px 0 16px;cursor:pointer;font:inherit;font-size:15px;font-weight:600;color:#111;text-align:left}.gcs-btn svg{flex:none}.gcs-btn .gcs-chev{margin-left:auto}.gcs-btn small{display:block;font-weight:400;font-size:12px;color:#666;margin-top:2px}'
-+'.gcs-linew{margin:2px 0 8px}.gcs-line{display:flex;align-items:flex-start;gap:8px;background:#eef8f1;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.4;color:#111}.gcs-ck{color:#1d9a4a;font-weight:700;flex:none}.gcs-linew[hidden]{display:none}'
+var CSS='.gcs-btn{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1.5px solid #111;border-radius:8px;padding:12px 14px;margin:6px 0 16px;cursor:pointer;font:inherit;font-size:15px;font-weight:700;color:#111;text-align:left;transition:background .15s}.gcs-btn:hover{background:#fafafa}.gcs-btn svg{flex:none}.gcs-ico{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#ffecee;color:#ff0014;flex:none}.gcs-btn .gcs-chev{margin-left:auto}.gcs-btn small{display:block;font-weight:400;font-size:12px;color:#666;margin-top:2px}'
 +'.gcs-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2147483646;opacity:0;transition:opacity .2s}.gcs-ov.on{opacity:1}'
 +'.gcs-panel{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;z-index:2147483647;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;font-size:14px;color:#111}.gcs-panel.on{transform:none}'
 +'@media(max-width:767px){.gcs-panel{top:auto;bottom:0;height:88%;width:100%;border-radius:14px 14px 0 0;transform:translateY(100%)}}'
@@ -36,7 +34,7 @@ var CSS='.gcs-btn{display:flex;align-items:center;gap:10px;width:100%;background
 +'.gcs-sumrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 8px}.gcs-sumrow .gcs-sum{margin:0}.gcs-geo{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid #111;border-radius:20px;padding:5px 10px;font:inherit;font-size:12px;font-weight:600;color:#111;cursor:pointer;white-space:nowrap}.gcs-geomsg{font-size:12px;color:#b25e00}.gcs-geomsg:empty{display:none}'
 +'.gcs-loc{display:flex;flex-direction:column;gap:2px;min-width:0}.gcs-loc b{font-weight:600}.gcs-loc em{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#111;border-radius:10px;padding:1px 7px;margin-left:4px;vertical-align:1px}.gcs-loc small{color:#666;font-size:12px}.gcs-loc a{font-size:12px;color:#111;text-decoration:underline;width:max-content}'
 +'.gcs-empty{color:#666;padding:12px 0}.gcs-note{display:flex;gap:8px;background:#f2f2f2;border-radius:6px;padding:10px 12px;margin-top:18px;font-size:12px;color:#444}';
-var STORE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5h3C14.9 11.5 16 10.4 16 9c0 1.4 1.1 2.5 2.5 2.5S21 10.4 21 9"/><path d="M4.5 11.3V20h15v-8.7"/><path d="M10 20v-5h4v5"/></svg>';
+var STORE='<span class="gcs-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.4 1.1 2.5 2.5 2.5S8 10.4 8 9c0 1.4 1.1 2.5 2.5 2.5h3C14.9 11.5 16 10.4 16 9c0 1.4 1.1 2.5 2.5 2.5S21 10.4 21 9"/><path d="M4.5 11.3V20h15v-8.7"/><path d="M10 20v-5h4v5"/></svg></span>';
 var PIN='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 var CHEV='<svg class="gcs-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -47,7 +45,7 @@ function groupIdx(word){var gs=[].slice.call(document.querySelectorAll('.js-prod
 function selected(i){var gs=document.querySelectorAll('.js-product-variants-group');var g=gs[i];if(!g)return null;var s=g.querySelector('.js-insta-variant.selected');if(s)return s.getAttribute('data-option');var sel=g.querySelector('select');return sel?sel.value:null;}
 // Arma la lista de variantes de Tiendanube con su color y talle de Hub Mito (sacados del SKU "02-_-XS")
 function model(){var ci=groupIdx('COLOR'),ti=groupIdx('TALLE');if(ti<0)ti=ci===0?1:0;var out=[];variants().forEach(function(v){var p=String(v.sku||'').split('-_-');if(p.length<2)return;out.push({c:p[0],t:p[1],cl:ci>-1?v['option'+ci]:'',tl:v['option'+ti]||p[1]});});return {v:out,ci:ci,ti:ti};}
-var data=null,M=null,col=null,tal=null,btn,ov,pn,lw,ln;
+var data=null,M=null,col=null,tal=null,btn,ov,pn;
 function stockOf(c,t){if(!data||!data.locales)return [];var r=[];for(var k in data.locales){if(!LOCS[k])continue;var n=0;data.locales[k].forEach(function(x){if((!c||x.color===c)&&(!t||x.talle===t))n+=x.stock;});if(n>0)r.push([k,n]);}if(r.some(function(e){return !LOCS[e[0]].x;}))r=r.filter(function(e){return !LOCS[e[0]].x;});return r.sort(function(a,b){return b[1]-a[1];});}
 function uniq(arr,key){var s={},o=[];arr.forEach(function(x){if(!s[x[key]]){s[x[key]]=1;o.push(x);}});return o;}
 function render(msg){var b=pn.querySelector('.gcs-body');var h='<p class="gcs-sub">Elegí color y talle para ver en qué locales lo tenemos.</p>';
@@ -64,13 +62,6 @@ return '<li><div class="gcs-loc"><b>'+esc(L.n)+(me&&i===0&&r[2]!=null?' <em>Más
 else h+='<div class="gcs-empty">Elegí un talle para ver los locales.</div>';
 h+='<div class="gcs-note"><span>ⓘ</span><span>El stock es orientativo y se actualiza durante el día.</span></div>';b.innerHTML=h;}
 function preselect(){M=model();var cl=M.ci>-1?selected(M.ci):null,tl=selected(M.ti);col=null;tal=null;M.v.forEach(function(x){if(cl&&x.cl===cl)col=x.c;if(tl&&x.tl===tl)tal=x.t;});if(!col&&M.v.length)col=M.v[0].c;}
-// Renglón debajo de los talles: stock de la TIENDA ONLINE (Tiendanube) del talle elegido. Se actualiza solo.
-// Si el talle no tiene stock online no muestra nada (el botón del talle ya aparece tachado).
-function talleTxt(ti){var gs=document.querySelectorAll('.js-product-variants-group'),g=gs[ti];var s=g&&g.querySelector('.js-insta-variant.selected');if(s){var a=s.querySelector('.ar-talle');return (a||s).textContent.replace(/\s+/g,' ').trim();}var sel=g&&g.querySelector('select');return sel?sel.value:'';}
-function updateLine(){if(!ln)return;var ci=groupIdx('COLOR'),ti=groupIdx('TALLE');if(ti<0){lw.hidden=true;return;}
-var tl=selected(ti),cl=ci>-1?selected(ci):null,v=null;variants().forEach(function(x){if(x['option'+ti]===tl&&(ci<0||x['option'+ci]===cl))v=x;});
-if(!tl||!v||!v.available||(v.stock!=null&&v.stock<1)){lw.hidden=true;return;}
-ln.innerHTML='<span class="gcs-ck">✓</span><span><b>Talle '+esc(talleTxt(ti)||tl)+'</b> disponible online · Comprá ahora y te llega a tu casa</span>';lw.hidden=false;}
 function open(){preselect();ov.hidden=pn.hidden=false;requestAnimationFrame(function(){ov.classList.add('on');pn.classList.add('on');});document.documentElement.style.overflow='hidden';
 if(data){render();return;}render('Consultando stock…');
 fetchData().then(function(){if(!pn.hidden)render();}).catch(function(){req=null;if(!pn.hidden)render('No pudimos consultar el stock en este momento. Probá de nuevo en unos minutos.');});}
@@ -82,14 +73,11 @@ function close(){ov.classList.remove('on');pn.classList.remove('on');document.do
 function init(){if(btn||!articulo())return;var a=document.querySelector('#product_form .js-addtocart');var row=a&&a.closest('.form-row');if(!row)return;
 var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
 btn=document.createElement('button');btn.type='button';btn.className='gcs-btn';btn.innerHTML=STORE+'<span>Ver stock en locales<small>Consultá en qué sucursal está tu talle</small></span>'+CHEV;row.parentNode.insertBefore(btn,row.nextSibling);
-var gs=document.querySelectorAll('.js-product-variants-group'),tg=gs[(model().ti)]||gs[gs.length-1];
-if(tg){lw=document.createElement('div');lw.className='gcs-linew col-12';lw.hidden=true;ln=document.createElement('div');ln.className='gcs-line';lw.appendChild(ln);tg.parentNode.insertBefore(lw,tg.nextSibling);updateLine();
-var up=function(e){if(e.target.closest&&e.target.closest('.js-product-variants-group'))setTimeout(updateLine,60);};document.addEventListener('click',up);document.addEventListener('change',up);}
 ov=document.createElement('div');ov.className='gcs-ov';ov.hidden=true;pn=document.createElement('div');pn.className='gcs-panel';pn.hidden=true;pn.setAttribute('role','dialog');pn.setAttribute('aria-modal','true');pn.setAttribute('aria-label','Stock en locales');
 pn.innerHTML='<div class="gcs-head"><h3>Stock en locales</h3><button type="button" class="gcs-x" aria-label="Cerrar">×</button></div><div class="gcs-body"></div>';document.body.appendChild(ov);document.body.appendChild(pn);
 pn.addEventListener('click',function(e){var b=e.target.closest('.gcs-opt');if(b&&!b.disabled){if(b.getAttribute('data-c')){col=b.getAttribute('data-c');if(!stockOf(col,tal).length)tal=null;}else tal=b.getAttribute('data-t');render();}if(e.target.closest('.gcs-x'))close();
 if(e.target.closest('.gcs-geo')&&!me){var m=pn.querySelector('.gcs-geomsg');m.textContent='Buscando tu ubicación…';navigator.geolocation.getCurrentPosition(function(p){me=[p.coords.latitude,p.coords.longitude];render();},function(){m.textContent='No pudimos acceder a tu ubicación. Revisá el permiso de ubicación del navegador.';},{enableHighAccuracy:false,timeout:10000,maximumAge:600000});}});
 ov.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pn.hidden)close();});btn.addEventListener('click',open);
-prefetch();}
+if(document.readyState==='complete')prefetch();else window.addEventListener('load',prefetch);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
