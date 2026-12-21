@@ -22,6 +22,7 @@ solo queda esta línea, que carga todo lo demás:
 | `envio-gratis.js` | Etiqueta "Envío gratis" a partir de un precio mínimo (`MINIMO`). |
 | `comprar-ahora.js` | Recuadro + botón "Comprar ahora" al pasar el mouse por las tarjetas (PC). |
 | `barra-fija.js` | Barra fija "Comprar ahora" abajo en el celular + carrito al 85%. |
+| `barra-fija-nuevo.js` | **En PRUEBA** (reemplaza a `barra-fija.js` con `?prueba=1`): igual, pero el botón "Comprar ahora" en rojo. |
 | `lo-mas-vendido.js` | Botón rojo "LO MÁS VENDIDO" abajo a la izquierda (solo en la home) que abre una hoja con 5 productos TOP 1-5. Los productos se cambian en `PRODUCTOS`; precio y stock se leen de la tienda al tocar el botón y los que no tienen stock se ocultan solos. En celular se desliza (con puntitos). |
 | `galeria-miniaturas.js` | En el celular, en la página de producto: tira de miniaturas debajo de la foto (en lugar del "‹ 1 / 5 ›") y la foto a todo el ancho, sin la siguiente asomando. **Excepción, igual que `talles.js`: no se carga con `cargador.js`, va pegado en Tiendanube** (desde el 12/12/2026) para que aparezca antes. |
 | `bolsas-regalo.js` | En el carrito (panel lateral y página del carrito), debajo de los productos: sección "¿Es para regalo?" (diseño sobrio, sin recuadro de color; frizelina con su foto, papel con un dibujo) con tote bag Captain Fin de friselina ($1.000) y bolsa de papel (gratis). Se pueden sumar las dos y elegir la cantidad. Las bolsas son productos de Tiendanube: sus IDs se cargan en `BOLSAS`; si no hay IDs, no aparece nada. Activo desde 17/12/2026. |

@@ -36,6 +36,7 @@
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
   // En modo prueba se carga el nuevo EN LUGAR del actual; los clientes siguen viendo el actual.
   var REEMPLAZOS = {
+    "barra-fija.js": "barra-fija-nuevo.js" // botón COMPRAR AHORA del celular en rojo (en prueba desde 21/12/2026)
   };
 
   /* ---------- No hace falta tocar nada de acá para abajo ---------- */
