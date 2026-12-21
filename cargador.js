@@ -36,7 +36,7 @@
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
   // En modo prueba se carga el nuevo EN LUGAR del actual; los clientes siguen viendo el actual.
   var REEMPLAZOS = {
-    "stock-locales.js": "stock-locales-v2.js" // renglón "Talle X: disponible en N locales" debajo de los talles + botón con borde (en prueba desde 21/12/2026)
+    "stock-locales.js": "stock-locales-v2.js" // renglón "✓ Talle X disponible online" debajo de los talles (en prueba desde 21/12/2026)
   };
 
   /* ---------- No hace falta tocar nada de acá para abajo ---------- */
