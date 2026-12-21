@@ -17,6 +17,7 @@ solo queda esta línea, que carga todo lo demás:
 | `cargador.js` | Lista de qué scripts se cargan (ACTIVOS) y cuáles solo en modo prueba (PRUEBA). |
 | `gocuotas.js` | Muestra las cuotas de GoCuotas en producto y listado. Logos en `img/`. |
 | `stock-locales.js` | Botón "Ver stock en locales" en la página de producto (consulta a Hub Mito). |
+| `stock-locales-v2.js` | **En PRUEBA** (reemplaza a `stock-locales.js` con `?prueba=1`): agrega debajo de los talles el renglón "Talle X: disponible en N locales · Ver cuáles", que cambia solo con el talle elegido, y le pone borde al botón "Ver stock en locales". |
 | `talles.js` | Talle argentino en los botones de talle, globito y carrito (guías Pocket). **Excepción: no se carga con `cargador.js`, va pegado en Tiendanube** (ver abajo). Guarda en el navegador qué guía tiene cada producto. |
 | `envio-gratis.js` | Etiqueta "Envío gratis" a partir de un precio mínimo (`MINIMO`). |
 | `comprar-ahora.js` | Recuadro + botón "Comprar ahora" al pasar el mouse por las tarjetas (PC). |
