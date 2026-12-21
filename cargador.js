@@ -19,7 +19,7 @@
     // talles.js y galeria-miniaturas.js NO van acá: están pegados en Tiendanube para que aparezcan antes (ver README)
     "envio-gratis.js",
     "comprar-ahora.js",
-    "barra-fija.js",
+    "barra-fija.js",     // botón COMPRAR AHORA en rojo desde 21/12/2026
     "papanoel.js",       // Navidad 2026: sacar después de las fiestas
     "lo-mas-vendido.js", // Botón "LO MÁS VENDIDO" con 5 productos (activo desde 12/12/2026)
     "bolsas-regalo.js",  // "¿Es para regalo?" con bolsas de frizelina y cartón en el carrito (activo desde 17/12/2026)
@@ -36,7 +36,6 @@
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
   // En modo prueba se carga el nuevo EN LUGAR del actual; los clientes siguen viendo el actual.
   var REEMPLAZOS = {
-    "barra-fija.js": "barra-fija-nuevo.js" // botón COMPRAR AHORA del celular en rojo (en prueba desde 21/12/2026)
   };
 
   /* ---------- No hace falta tocar nada de acá para abajo ---------- */
