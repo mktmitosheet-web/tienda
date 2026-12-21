@@ -15,7 +15,7 @@
 (function () {
   var ACTIVOS = [
     "gocuotas.js",
-    "stock-locales.js",
+    "stock-locales-v2.js", // botón "Ver stock en locales" con recuadro e ícono rojo (activo desde 21/12/2026; reemplaza a stock-locales.js)
     // talles.js y galeria-miniaturas.js NO van acá: están pegados en Tiendanube para que aparezcan antes (ver README)
     "envio-gratis.js",
     "comprar-ahora.js",
@@ -36,7 +36,6 @@
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
   // En modo prueba se carga el nuevo EN LUGAR del actual; los clientes siguen viendo el actual.
   var REEMPLAZOS = {
-    "stock-locales.js": "stock-locales-v2.js" // botón "Ver stock en locales" más visible: recuadro con borde e ícono rojo (en prueba desde 21/12/2026)
   };
 
   /* ---------- No hace falta tocar nada de acá para abajo ---------- */
