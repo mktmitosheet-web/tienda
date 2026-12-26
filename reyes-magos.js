@@ -10,8 +10,8 @@
 
   /* ---------------- CONFIG ---------------- */
   var CONFIG = {
-    width: 320,          // ancho en compu (px)
-    widthMobile: 200,    // ancho en celular (px)
+    width: 260,          // ancho en compu (px)
+    widthMobile: 160,    // ancho en celular (px)
     follow: 0.055,       // qué tan rápido persigue al cursor (0.02 lento – 0.15 rápido)
     wanderSpeed: 2.2,    // velocidad cuando vuela solo
     trail: true,         // estela de estrellas
