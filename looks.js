@@ -138,7 +138,7 @@
     }).join('');
     var total = prendas.reduce(function (s, p) { return s + aNumero(p.precio); }, 0);
     raiz.querySelector('.lk-total').textContent = aPrecio(total);
-    raiz.querySelector('.lk-monto').textContent = aCuota(total / 8);
+    raiz.querySelector('.lk-monto').textContent = aCuota(total / 6);
   }
 
   // Precio y stock reales desde la búsqueda de la tienda (igual que lo-mas-vendido.js).
@@ -198,7 +198,7 @@
           '<img class="lk-nb" src="' + BASE + 'noches-buenas.png" alt="Noches Buenas">' +
           '<h1 class="lk-h1">' + esc(look.nombre) + '</h1>' +
           '<p class="lk-lead">Armado de pies a cabeza. Entrá a cada prenda, elegí tu talle y sumala al carrito.</p>' +
-          '<div class="lk-cuo"><div class="lk-cuo-row"><div><div class="lk-ult">Últimos días</div><div class="lk-de">8 cuotas de</div></div>' +
+          '<div class="lk-cuo"><div class="lk-cuo-row"><div><div class="lk-ult">Últimos días</div><div class="lk-de">6 cuotas de</div></div>' +
             '<div class="lk-monto"></div></div>' +
             '<small>Sin interés con débito vía GOcuotas · Look completo <span class="lk-total"></span></small></div>' +
           '<div class="lk-envio">Envío gratis desde $159.999</div>' +
