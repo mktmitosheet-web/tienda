@@ -5,7 +5,7 @@
   if (window.__cuotasCarrito) return;   // por si se carga dos veces
   window.__cuotasCarrito = true;
 
-  var CUOTAS = 8;
+  var CUOTAS = 6;
   var LOGO = 'https://mktmitosheet-web.github.io/tienda/img/gocuotas-logo.svg';
 
   var css = document.createElement('style');
