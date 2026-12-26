@@ -12,25 +12,26 @@
   var TITULO = 'LO MÁS VENDIDO';
   var ICONO = '\uD83C\uDFC6'; // emoji trofeo (escrito así para que no se rompa la codificación)
   var PRODUCTOS = [
+    { codigo: 'CF265127', nombre: 'REMERA CAPTAIN FIN STORM ACTIVE (CF265127)', precio: '$59.000,00',
+      url: '/productos/remera-captain-fin-storm-active-cf265127-bz5by/',
+      img: 'a0beed37-0b57-45a5-a8b4-a668d8e667fe-da24c037018d8720e117926971571260' },
     { codigo: 'RF261301', nombre: 'OJOTAS REEF FANNING BLACK AND TAN (RF261301)', precio: '$149.990,00',
       url: '/productos/ojotas-reef-fanning-black-and-tan-rf261301-1vu5a/',
       // Foto 2 del producto (fondo blanco); la 1 es una foto ambientada.
       img: '0135267d-538b-4703-8822-788d1bebef30-40243db6963b15e73617958867850821' },
-    { codigo: 'YW069202', nombre: 'MONOPATÍN SCOOTER STUNT (YW069202)', precio: '$149.999,00',
-      url: '/productos/monopatin-scooter-stunt-yw069202-1u8it/',
-      img: '6ddb9548-2571-4587-84b3-e3c660aec3fd-405887f5592d2d44d217969443715858' },
-    { codigo: 'KA069209', nombre: 'SCOOTER STARK BAGGY VERDE (KA069209)', precio: '$226.999,00',
-      url: '/productos/scooter-stark-baggy-verde-ka069209-6gavy/',
-      img: '000f3283-e2b3-45d2-96e4-4a39a3011d3f-9100d9f4a1b5ac468e17974611419594' },
-    { codigo: 'C118015B', nombre: 'ZAPATILLAS CONVERSE CHUCK TAYLOR ALL STAR LONA BLANCA (C118015B)', precio: '$119.500,00',
-      url: '/productos/zapatillas-converse-chuck-taylor-all-star-lona-blanca-c118015b/',
-      // Foto 2 del producto (zapatilla sola); la 1 es una foto de modelos.
-      img: '77d9af60-d0fd-48c6-9f40-ceca5e3f833c-d8b23fdd987db7546317347938628788' },
-    { codigo: 'ADID7056', nombre: 'ZAPATILLAS ADIDAS GAZELLE BOLD W CWHITE/CGREEN/MAGBEI (ADID7056)', precio: '$199.999,00',
-      url: '/productos/zapatillas-adidas-gazelle-bold-w-cwhite-cgreen-magbei-adid7056-1d1ja/',
-      img: '542f3057-0c71-41b3-82f3-04ddd2606ef1-f957884b194084f5e717973769853461' }
+    { codigo: 'CF263601', nombre: 'SHORT CAPTAIN FIN NORRIS ACTIVE (CF263601)', precio: '$69.000,00',
+      url: '/productos/short-captain-fin-norris-active-cf263601-1s1si/',
+      img: 'e12a0499-8364-4cbd-8c9e-61fc85f0cc69-2eeb0d099fc51260fb17922461769856' },
+    { codigo: 'RF292110', nombre: 'OJOTA REEF FANNING (RF292110)', precio: '$149.990,00',
+      url: '/productos/ojota-reef-fanning-rf292110/',
+      // Foto 3 del producto (fondo blanco); la 1 es una foto ambientada.
+      img: '771c0845-9d19-4713-9627-9aa5606d77ae-c871d64aae8199a32917583720167489' },
+    { codigo: 'CF235600', nombre: 'MUSCULOSA CAPTAIN FIN ATION ACTIVE (CF235600)', precio: '$45.000,00',
+      url: '/productos/musculosa-captain-fin-ation-active-cf235600/',
+      // Foto 3 del producto (color en venta); la 1 es blanca y ese color no se vende.
+      img: '79921595-0797-4d73-9989-5318806a50f4-ea3392a0563b51869817618472479958' }
   ];
-  var CUOTAS = 6; // debajo del precio: "8 cuotas de $X" (el detalle lo ven en el producto). 0 = no mostrar.
+  var CUOTAS = 6; // debajo del precio: "6 cuotas de $X" (el detalle lo ven en el producto). 0 = no mostrar.
   var CDN = 'https://acdn-us.mitiendanube.com/stores/001/245/791/products/';
 
   var css = '' +
