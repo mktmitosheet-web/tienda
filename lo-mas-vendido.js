@@ -30,7 +30,7 @@
       url: '/productos/zapatillas-adidas-gazelle-bold-w-cwhite-cgreen-magbei-adid7056-1d1ja/',
       img: '542f3057-0c71-41b3-82f3-04ddd2606ef1-f957884b194084f5e717973769853461' }
   ];
-  var CUOTAS = 8; // debajo del precio: "8 cuotas de $X" (el detalle lo ven en el producto). 0 = no mostrar.
+  var CUOTAS = 6; // debajo del precio: "8 cuotas de $X" (el detalle lo ven en el producto). 0 = no mostrar.
   var CDN = 'https://acdn-us.mitiendanube.com/stores/001/245/791/products/';
 
   var css = '' +
