@@ -20,7 +20,7 @@
     "envio-gratis.js",
     "comprar-ahora.js",
     "barra-fija.js",     // botón COMPRAR AHORA en rojo desde 21/12/2026
-    "papanoel.js",       // Navidad 2026: sacar después de las fiestas
+    "reyes-magos.js",    // Reyes Magos en la home (activo desde 26/12/2026, reemplaza a papanoel.js). SACAR DESPUÉS DEL 6 DE ENERO DE 2027
     "lo-mas-vendido.js", // Botón "LO MÁS VENDIDO" con 5 productos (activo desde 12/12/2026)
     "bolsas-regalo.js",  // "¿Es para regalo?" con bolsas de frizelina y cartón en el carrito (activo desde 17/12/2026)
     "envio-barra.js",    // Barra "Te faltan $X para el envío gratis" en el carrito (activo desde 17/12/2026)
