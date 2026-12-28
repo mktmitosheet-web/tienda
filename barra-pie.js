@@ -16,10 +16,10 @@
     ]
   };
 
-  var F = 'Figtree,Gabarito,Arial,sans-serif';
+  var F = 'var(--body-font,Gabarito,sans-serif)';
   var CSS =
     '.en-pie{background:#000;color:#fff;margin-top:0!important;padding-top:56px;font-family:' + F + '}.en-pie>.container-fluid{max-width:1360px;margin:0 auto;padding-left:40px;padding-right:40px}.en-pie a{color:#fff}.en-pie svg{fill:currentColor}' +
-    '.en-cols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:48px;margin-bottom:48px}.en-cols h2{margin:0 0 8px;font:700 22px/1 "Barlow Condensed",Impact,sans-serif;color:#fff}.en-cols .en-mail h2{font-size:30px;margin-bottom:16px}' +
+    '.en-cols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:48px;margin-bottom:48px}.en-cols h2{margin:0 0 8px;font:700 17px/1.2 var(--heading-font,Roboto,sans-serif);color:#fff}.en-cols .en-mail h2{font-size:22px;margin-bottom:16px}' +
     '.en-cols>div:not(.en-mail)>a,.en-cols>div>span{display:block;width:auto;margin:0;padding:7px 0;font-size:15px;line-height:1.4;color:#fff;text-decoration:none;overflow-wrap:anywhere}' +
     '.en-mail form{padding:0!important}.en-mail .newsletter-form{display:flex;margin:0}.en-mail .form-group{flex:1;min-width:0;margin:0}.en-mail .form-control{width:100%;height:46px;margin:0;border:0;border-radius:0;background:#fff;padding:0 14px;font:400 16px ' + F + ';color:#111}.en-mail .form-control::placeholder{color:#555!important;opacity:1!important}' +
     '.en-mail .btn{position:static;width:auto;height:46px;margin:0;border:0;border-radius:0;padding:0 18px;background:#d9040f;color:#fff;font:700 16px/1 ' + F + ';text-transform:none;letter-spacing:0;opacity:1!important;text-indent:0}.en-mail .newsletter-form>svg,.en-mail .newsletter-form>:not(.form-group):not(input):not(.winnie-pooh){display:none}' +
@@ -29,11 +29,6 @@
 
 
   function iniciar() {
-    if (!document.getElementById('hn-letras')) {
-      var l = document.createElement('link'); l.id = 'hn-letras'; l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Figtree:wght@400;500;600;700;800&display=swap';
-      document.head.appendChild(l);
-    }
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
     pie();

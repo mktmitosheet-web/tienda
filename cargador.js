@@ -65,7 +65,7 @@
   }
 
   /* Home nueva: para que no se vea el salto, lo que cambia del inicio queda oculto (sin mover
-     nada) hasta que llegan sus archivos y las letras, y aparece todo junto. El slider se ve siempre.
+     nada) hasta que llegan sus archivos, y aparece todo junto. El slider se ve siempre.
      Solo corre si home-nueva.js está en la lista. Si algo falla o tarda, se muestra igual a los 2,5 s. */
   var DEL_INICIO = /^(home-nueva|barra-pie|looks-active[\w-]*)\.js$/;
   var faltan = 0, yaLlego = function () {};
@@ -83,22 +83,11 @@
         setTimeout(function () { v0.remove(); }, 400);
       };
       yaLlego = function () { if (--faltan <= 0) mostrar(); };
-      faltan = lista.filter(function (f) { return DEL_INICIO.test(f); }).length + 1;   // + 1 por las letras
+      faltan = lista.filter(function (f) { return DEL_INICIO.test(f); }).length;
       document.head.appendChild(velo);
       raiz.classList.add("tienda-velo");
       setTimeout(mostrar, 2500);
 
-      // Letras: el mismo enlace que usan home-nueva.js y barra-pie.js, pedido antes. Se esperan como mucho 1 segundo.
-      var letrasListas = false, letras = function () { if (!letrasListas) { letrasListas = true; yaLlego(); } };
-      setTimeout(letras, 1000);
-      var l = document.createElement("link");
-      l.id = "hn-letras"; l.rel = "stylesheet";
-      l.href = "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Figtree:wght@400;500;600;700;800&display=swap";
-      l.onerror = letras;
-      l.onload = function () {
-        Promise.all(['700 36px "Barlow Condensed"', "400 16px Figtree", "700 16px Figtree"].map(function (x) { return document.fonts.load(x); })).then(letras, letras);
-      };
-      document.head.appendChild(l);
     } catch (e) { document.documentElement.classList.remove("tienda-velo"); }
   }
 
