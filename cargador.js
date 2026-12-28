@@ -33,11 +33,14 @@
   ];
 
   var PRUEBA = [
+    "barra-pie.js",        // Home nueva (opción A): barra de arriba y pie negro, en todas las páginas
+    "home-nueva.js"        // Home nueva (opción A): orden y aspecto del inicio
   ];
 
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
   // En modo prueba se carga el nuevo EN LUGAR del actual; los clientes siguen viendo el actual.
   var REEMPLAZOS = {
+    "looks-active.js": "looks-active-nuevo.js" // Home nueva (opción A): suma Armá tu look y cambia los de Active
   };
 
   /* ---------- No hace falta tocar nada de acá para abajo ---------- */
