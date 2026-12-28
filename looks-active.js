@@ -4,7 +4,8 @@
    elegir los talles y mandar todo el look junto al carrito.
    Aparece en:
    - el inicio, arriba de la sección que dice ANTES_DE;
-   - /activewear/, arriba de la landing (antes de la foto grande).
+   - /activewear/, debajo del video de la landing. La landing (Vercel) deja un hueco y
+     esta sección se ubica encima; si no responde, va arriba de la landing.
    Precio, foto de cada prenda, talles y stock se leen solos de cada producto.
    Un look desaparece solo si se agota la remera o el short.
 
@@ -240,10 +241,43 @@
     document.documentElement.style.overflow = 'hidden';
   }
 
+  // La landing es un iframe: se le pide un hueco del alto de esta sección y la sección se pone encima.
+  function enLanding(ancla, f) {
+    var caja = document.createElement('div'), y = null, origen = new URL(f.src).origin, vueltas = 0;
+    caja.style.cssText = 'position:relative;z-index:1;height:0';
+    raiz.style.cssText = 'position:absolute;visibility:hidden';
+    caja.appendChild(raiz);
+    ancla.parentNode.insertBefore(caja, ancla);
+    function pedir() { f.contentWindow.postMessage({ cfaHueco: raiz.offsetHeight }, origen); }
+    function ubicar() {
+      if (y === null) return;
+      var c = caja.getBoundingClientRect(), r = f.getBoundingClientRect();
+      raiz.style.left = r.left - c.left + 'px'; raiz.style.width = r.width + 'px'; raiz.style.top = r.top - c.top + y + 'px';
+      raiz.style.visibility = '';
+    }
+    function ajustar() { ubicar(); pedir(); }
+    window.addEventListener('message', function (e) {
+      if (e.source !== f.contentWindow || e.origin !== origen || !e.data) return;
+      if (typeof e.data.cfaHuecoY === 'number') { y = e.data.cfaHuecoY; caja.style.height = '0'; raiz.style.position = 'absolute'; ubicar(); }
+      else if (e.data.cfaHeight && y === null) pedir();
+    });
+    window.addEventListener('resize', ajustar);
+    window.addEventListener('load', ajustar);
+    f.addEventListener('load', pedir);   // la landing puede redirigir sola a otra versión
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(ajustar); ro.observe(raiz); ro.observe(f); }
+    // Hasta que la landing responda se insiste; a los 8 segundos se muestra arriba.
+    var iv = setInterval(function () {
+      if (y !== null) { clearInterval(iv); return; }
+      if (++vueltas < 16) { pedir(); return; }
+      clearInterval(iv);
+      caja.style.height = ''; raiz.style.cssText = '';
+    }, 500);
+  }
+
   function iniciar() {
-    var ancla = null, antes = null;
+    var ancla = null, antes = null, f = null;
     if (enInicio) antes = document.querySelector(ANTES_DE);
-    else { var f = document.querySelector('iframe[src*="captainfin-active"]'); ancla = f && f.closest('section'); }
+    else { f = document.querySelector('iframe[src*="captainfin-active"]'); ancla = f && f.closest('section'); }
     if (!antes && !ancla) return;
 
     var l = document.createElement('link'); l.rel = 'stylesheet';
@@ -256,8 +290,8 @@
         return '<button type="button" class="lka-look" data-look="' + i + '"><span class="lka-foto"><img loading="lazy" src="' + FOTOS + l.foto + '.jpg" alt="Look ' + l.nombre + '"></span>' +
           '<span class="lka-nom">' + l.nombre + '<b></b></span><span class="lka-cuo"></span><span class="lka-que"></span><span class="lka-ver">Elegir talles</span></button>';
       }).join('') + '</div>';
-    var lugar = antes || ancla;
-    lugar.parentNode.insertBefore(raiz, lugar);
+    if (antes) antes.parentNode.insertBefore(raiz, antes);
+    else enLanding(ancla, f);
 
     panel = document.createElement('dialog');
     panel.className = 'lka-panel';
