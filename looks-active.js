@@ -4,7 +4,7 @@
    elegir los talles y mandar todo el look junto al carrito.
    Aparece en:
    - el inicio, arriba de la sección que dice ANTES_DE;
-   - /activewear/, debajo de la landing (con un botón arriba que baja hasta ahí).
+   - /activewear/, arriba de la landing (antes de la foto grande).
    Precio, foto de cada prenda, talles y stock se leen solos de cada producto.
    Un look desaparece solo si se agota la remera o el short.
 
@@ -50,7 +50,7 @@
   var T = '"Bebas Neue",Oswald,Impact,sans-serif', C = 'Gabarito,Roboto,Arial,sans-serif';
   // Negro y crudo: los colores de la landing de Captain Fin Active
   var CSS =
-    '.lka,.lka-panel,.lka-franja{--ink:#141413;--cr:#F3F1EC;--ar:#E4DCC8;--g:#a9a598;font-family:' + C + '}.lka *,.lka-panel *{box-sizing:border-box}' +
+    '.lka,.lka-panel{--ink:#141413;--cr:#F3F1EC;--ar:#E4DCC8;--g:#a9a598;font-family:' + C + '}.lka *,.lka-panel *{box-sizing:border-box}' +
     '.lka{background:var(--ink);color:var(--cr);padding:52px 0 56px;scroll-margin-top:80px}' +
     '.lka-cab{max-width:1320px;margin:0 auto 28px;padding:0 24px;text-align:center}' +
     '.lka-cab img{display:block;height:40px;width:auto;margin:0 auto 16px}' +
@@ -85,7 +85,6 @@
     '.lka-btn{display:block;width:100%;min-height:52px;border:0;border-radius:0;background:var(--ink);color:var(--cr);padding:3px 0 0;font:400 22px/1 ' + T + ';letter-spacing:.05em;cursor:pointer}.lka-btn:disabled{opacity:.5;cursor:default}' +
     '.lka-msg{font-size:14px;font-weight:600;color:#c8102e;margin:8px 0 0}.lka-msg:empty{display:none}' +
     '.lka button:focus-visible,.lka-x:focus-visible{outline:2px solid var(--ar);outline-offset:2px}.lka-cuerpo :focus-visible,.lka-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}' +
-    '.lka-franja{display:flex;justify-content:center;align-items:center;gap:16px;padding:10px 16px;font-size:15px;background:var(--ar);color:var(--ink)}.lka-franja button{border:0;border-radius:0;background:var(--ink);padding:11px 16px 8px;font:400 18px/1 ' + T + ';letter-spacing:.05em;color:var(--cr);cursor:pointer;white-space:nowrap}' +
     '@media(max-width:767px){.lka{padding:36px 0 40px;scroll-margin-top:60px}.lka-cab{padding:0 16px;margin-bottom:20px}.lka-cab img{height:32px;margin-bottom:12px}.lka-cab h2{font-size:42px}.lka-tira{padding:0 16px;scroll-padding:0 16px;gap:10px;scroll-snap-type:x mandatory}.lka-look{flex:0 0 74vw}' +
     '.lka-panel{width:100%;margin:auto 0 0;height:auto;max-height:88dvh}}' +
     '@media(prefers-reduced-motion:reduce){.lka-foto img,.lka-ver{transition:none}}';
@@ -252,23 +251,13 @@
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     raiz = document.createElement('section');
     raiz.className = 'lka';
-    raiz.innerHTML = '<div class="lka-cab"><img src="' + FOTOS + 'logo.png" alt="Captain Fin"><h2>Captain Fin Active</h2><p>Looks completos para entrenar. Elegí tus talles y llevate todo junto, en ' + CUOTAS + ' cuotas sin interés con tarjeta de débito.</p></div><div class="lka-tira">' +
+    raiz.innerHTML = '<div class="lka-cab"><img src="' + FOTOS + 'logo.png" alt="Captain Fin"><h2>' + (enActive ? 'Comprá el look' : 'Captain Fin Active') + '</h2><p>Looks completos para entrenar. Elegí tus talles y llevate todo junto, en ' + CUOTAS + ' cuotas sin interés con tarjeta de débito.</p></div><div class="lka-tira">' +
       LOOKS.map(function (l, i) {
         return '<button type="button" class="lka-look" data-look="' + i + '"><span class="lka-foto"><img loading="lazy" src="' + FOTOS + l.foto + '.jpg" alt="Look ' + l.nombre + '"></span>' +
           '<span class="lka-nom">' + l.nombre + '<b></b></span><span class="lka-cuo"></span><span class="lka-que"></span><span class="lka-ver">Elegir talles</span></button>';
       }).join('') + '</div>';
-    if (antes) antes.parentNode.insertBefore(raiz, antes);
-    else {
-      ancla.parentNode.insertBefore(raiz, ancla.nextSibling);
-      // Saca los renglones vacíos entre la landing y esta sección
-      ancla.style.setProperty('padding-bottom', '0', 'important');
-      [].forEach.call(ancla.querySelectorAll('p'), function (p) { if (!p.children.length && !p.textContent.trim()) p.style.display = 'none'; });
-      var franja = document.createElement('div');
-      franja.className = 'lka-franja';
-      franja.innerHTML = '<span>Looks completos para entrenar</span><button type="button">Ver looks</button>';
-      ancla.parentNode.insertBefore(franja, ancla);
-      franja.querySelector('button').addEventListener('click', function () { raiz.scrollIntoView({ behavior: 'smooth' }); });
-    }
+    var lugar = antes || ancla;
+    lugar.parentNode.insertBefore(raiz, lugar);
 
     panel = document.createElement('dialog');
     panel.className = 'lka-panel';
