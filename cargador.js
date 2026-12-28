@@ -28,19 +28,18 @@
     "remeras-4x3.js",    // Aviso "Sumá 1 remera más y te la llevás gratis" en el carrito (activo desde 17/12/2026)
     "cuotas-carrito.js", // "o 8 cuotas sin interés de $X" debajo del total del carrito (activo desde 17/12/2026)
     "ocultar-shop-the-look.js", // Oculta la app Shop the Look en el inicio (28/12/2026). Para volver a mostrarla: borrar esta línea
-    "looks-active.js",  // Looks de Captain Fin Active en el inicio y en /activewear/ (activo desde 28/12/2026). Para apagarlo: borrar esta línea
+    "looks-active-nuevo.js", // Home nueva: "Armá tu look" y looks de Captain Fin Active (activo desde 28/12/2026, reemplaza a looks-active.js)
+    "barra-pie.js",     // Home nueva: barra de arriba y pie negro, en todas las páginas (activo desde 28/12/2026)
+    "home-nueva.js",    // Home nueva: orden y aspecto del inicio (activo desde 28/12/2026). PARA VOLVER A LA HOME ANTERIOR: borrar esta línea y la de barra-pie.js, y cambiar looks-active-nuevo.js por looks-active.js
     "looks.js"           // Looks de Navidad dentro de la tienda: solo con ?look=paths / arken / arty (activo desde 17/12/2026, email Navidad)
   ];
 
   var PRUEBA = [
-    "barra-pie.js",        // Home nueva (opción A): barra de arriba y pie negro, en todas las páginas
-    "home-nueva.js"        // Home nueva (opción A): orden y aspecto del inicio
   ];
 
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
   // En modo prueba se carga el nuevo EN LUGAR del actual; los clientes siguen viendo el actual.
   var REEMPLAZOS = {
-    "looks-active.js": "looks-active-nuevo.js" // Home nueva (opción A): suma Armá tu look y cambia los de Active
   };
 
   /* ---------- No hace falta tocar nada de acá para abajo ---------- */
