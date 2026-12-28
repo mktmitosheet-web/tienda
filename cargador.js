@@ -32,6 +32,7 @@
   ];
 
   var PRUEBA = [
+    "looks-active.js" // Looks de Captain Fin Active en el inicio y en /activewear/ (en prueba desde 28/12/2026)
   ];
 
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
