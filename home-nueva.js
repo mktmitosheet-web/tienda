@@ -83,7 +83,9 @@
     '.hn a:focus-visible{outline:3px solid #2b7bff;outline-offset:2px}' +
     '@media(max-width:767px){.hn .container,.hn .container-fluid,.hn-benef>div{padding-left:16px;padding-right:16px}.hn h2.hn-t{font-size:24px}.hn' + CAT + ' h2.hn-t{font-size:22px}' +
       SLI + ' .swiper-button-prev{left:8px}' + SLI + ' .swiper-button-next{right:8px}' +
-      '.hn-benef>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding-top:18px;padding-bottom:18px}.hn-benef a,.hn-benef span.hn-b{gap:10px}.hn-benef svg{width:24px;height:24px}.hn-benef strong{font-size:15px}' +
+      // beneficios en celular: una sola fila que se desliza con el dedo
+      '.hn-benef>div{display:flex;gap:26px;padding-top:12px;padding-bottom:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:16px;scrollbar-width:none}.hn-benef>div::-webkit-scrollbar{display:none}' +
+      '.hn-benef a,.hn-benef span.hn-b{flex:none;gap:9px;align-items:center;scroll-snap-align:start;white-space:nowrap}.hn-benef svg{width:22px;height:22px}.hn-benef strong{font-size:14px;line-height:1.2}.hn-benef small{margin-top:1px;font-size:12px}' +
       CAT + '{padding-top:28px!important}' + PRO + '{padding-top:40px!important}' + CAT + ' .row-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}' + PRO + ' .row-grid{grid-template-columns:minmax(0,1fr);gap:20px}' +
       NEW + ',' + SAL + '{padding-top:44px!important}' + DEP + '{padding:44px 0!important}.hn' + DEP + ' .container{padding:0 16px}.hn' + DEP + ' .container-fluid{padding:0}' +
       '.hn-pr{height:216px;padding-left:18px;gap:8px}.hn-pr h3{font-size:26px}.hn-pr p{margin-top:8px;font-size:15px}.hn-pr b{margin-top:14px;padding:12px 14px;font-size:15px}.hn-pr img.hn-pie{height:196px;margin-right:6px}.hn-pr img:not(.hn-pie){width:54%;margin-right:12px}' +
