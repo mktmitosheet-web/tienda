@@ -83,13 +83,13 @@
     var h = sec && sec.querySelector('h2');
     if (h) { h.textContent = texto; h.className = 'hn-t'; }
   }
-  // Título a la izquierda y "Ver todo" a la derecha, arriba del carrusel de Tiendanube
+  // Título a la izquierda y "Ver todo" a la derecha (si se pasa la dirección), arriba del carrusel de Tiendanube
   function cabecera(sec, texto, todo, extra) {
     var cont = sec && sec.querySelector('.container-fluid, .container');
     if (!cont) return;
     var viejo = sec.querySelector('h2'); if (viejo) viejo.remove();
     var d = document.createElement('div');
-    d.innerHTML = '<div class="hn-cab"><h2 class="hn-t">' + texto + '</h2><a href="' + todo + '" aria-label="Ver todo: ' + texto + '">Ver todo</a></div>' + (extra || '');
+    d.innerHTML = '<div class="hn-cab"><h2 class="hn-t">' + texto + '</h2>' + (todo ? '<a href="' + todo + '" aria-label="Ver todo: ' + texto + '">Ver todo</a>' : '') + '</div>' + (extra || '');
     cont.insertBefore(d, cont.firstChild);
   }
 
@@ -117,7 +117,7 @@
 
     titulo(q(CAT), '¿Qué te gustaría comprar?');
     titulo(q(DEP), 'Equipate para ser el mejor');
-    cabecera(q(NEW), 'New in', '/productos/');
+    cabecera(q(NEW), 'New in');   // sin "Ver todo"
     cabecera(q(SAL), REMERAS.titulo, REMERAS.todo, '<p class="hn-baj">' + REMERAS.bajada + '</p><div class="hn-bot">' +
       REMERAS.botones.map(function (x) { return '<a href="' + x[1] + '">' + x[0] + '</a>'; }).join('') + '</div>');
 
