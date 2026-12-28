@@ -24,7 +24,7 @@
   var F = 'Figtree,Gabarito,Arial,sans-serif';
   var CSS =
     '.en-barra{padding:0 16px;text-align:center;font:500 14px/1.4 ' + F + ';color:#fff}.en-barra .en-cel{display:none}' +
-    '.section-adbar.en-lista{background:#111;min-height:0;padding:9px 0}.section-adbar.en-lista .js-swiper-adbar{display:none}' +
+    '.section-adbar.en-lista{display:flex;align-items:center;justify-content:center;background:#111;padding:0}.section-adbar.en-lista .js-swiper-adbar{display:none}' +
     '.en-pie{background:#000;color:#fff;margin-top:0!important;padding-top:56px;font-family:' + F + '}.en-pie>.container-fluid{max-width:1360px;margin:0 auto;padding-left:40px;padding-right:40px}.en-pie a{color:#fff}.en-pie svg{fill:currentColor}' +
     '.en-cols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:48px;margin-bottom:48px}.en-cols h2{margin:0 0 8px;font:700 22px/1 "Barlow Condensed",Impact,sans-serif;color:#fff}.en-cols .en-mail h2{font-size:30px;margin-bottom:16px}' +
     '.en-cols>div:not(.en-mail)>a,.en-cols>div>span{display:block;width:auto;margin:0;padding:7px 0;font-size:15px;line-height:1.4;color:#fff;text-decoration:none;overflow-wrap:anywhere}' +
@@ -47,6 +47,7 @@
     if (ad) {
       var b = document.createElement('div'); b.className = 'en-barra';
       b.innerHTML = '<span class="en-compu">' + BARRA.compu + '</span><span class="en-cel">' + BARRA.celular + '</span>';
+      ad.style.minHeight = ad.offsetHeight + 'px';   // mismo alto que tenía: la página no se corre
       ad.appendChild(b); ad.classList.add('en-lista');
     }
 
