@@ -31,18 +31,17 @@
     cf060033: ['Gorra Trailhead', 50000, 'gorra-captain-fin-trailhead-active-cf060033-te3xf', true],
     cf255118: ['Remera Roger', 59000, 'remera-deportiva-captain-fin-roger-active-cf255118-v1czk'],
     cf265127: ['Remera Storm', 59000, 'remera-captain-fin-storm-active-cf265127-bz5by'],
-    cf255601: ['Musculosa Brady', 45000, 'musculosa-deportiva-captain-fin-brady-active-cf255601-utw3d'],
+    cf255101: ['Remera Williams', 59000, 'remera-deportiva-captain-fin-williams-active-cf255101-btv3v'],
     cf235600: ['Musculosa Ation', 45000, 'musculosa-captain-fin-ation-active-cf235600'],
     cf255504: ['Musculosa Tide Tested', 35000, 'musculosa-captain-fin-tide-tested-active-cf255504-c8ugy'],
     cf263605: ['Short Blaze', 69000, 'short-captain-fin-blaze-active-cf263605-1y004'],
     cf263604: ['Short Spyke', 69000, 'short-captain-fin-spyke-active-cf263604-347oz'],
-    cf253601: ['Short Bolt', 55000, 'short-deportivo-captain-fin-bolt-active-cf253601-kv6j0'],
     cf263601: ['Short Norris', 69000, 'short-captain-fin-norris-active-cf263601-1s1si']
   };
   // [foto, nombre, prendas "código COLOR"]
   var LOOKS = [
     ['running', 'Running', ['cf255118 GRIS', 'cf263605 NEGRO', 'cf060038 NEGRO']],
-    ['gym', 'Gym', ['cf255601 NEGRO', 'cf253601 VERDE']],
+    ['padel', 'P\u00e1del', ['cf255101 NEGRO', 'cf263604 BEIGE']],
     ['playa', 'Playa', ['cf235600 GRIS', 'cf263601 GRIS', 'cf060033 NEGRO']],
     ['training', 'Training', ['cf265127 BEIGE', 'cf263604 NEGRO']],
     ['urbano', 'Urbano',['cf255504 MELANGE GRIS', 'cf263605 GRIS', 'cf060038 GRIS']]
