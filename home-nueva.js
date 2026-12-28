@@ -18,6 +18,14 @@
   var SACAR = [s('institutional-message'), s('welcome-message'), s('products-featured'), '[data-store="banner-services"]'];   // banner-services: lo reemplazan los beneficios
   var BANNER_REPETIDO = '/hombre1/remeras-ynyro/4x3-uyriu';   // ya está en las categorías
 
+  // Banners de promos: se arman con texto, botón y foto. El link es el del banner de Tiendanube.
+  // [parte de la dirección del banner, título, bajada, botón, foto (en img/promos/)]. Un banner que no esté acá se ve con su imagen.
+  var PROMOS = [
+    ['/accesorios/boxers/5x4', '5x4 en<br>boxers', 'Llevás 5, pagás 4', 'Ver boxers', 'boxers.jpg'],
+    ['/nino/remeras2/4x3', '4x3 en<br>remeras<br>kids', 'Llevás 4, pagás 3', 'Ver remeras', 'remeras-kids.jpg']
+  ];
+  var IMG = 'https://mktmitosheet-web.github.io/tienda/img/promos/';
+
   var BENEFICIOS = [
     ['<path d="M2 6h12v10H2zM14 10h4l4 3v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>', 'Envío gratis', 'Desde $159.999 (Córdoba $125.000)', '/politicadeenvios/'],
     ['<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>', '6 cuotas sin interés', 'Con tarjeta de débito'],
@@ -52,6 +60,11 @@
     CAT + ' .row-grid,' + PRO + ' .row-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}' + PRO + ' .row-grid{grid-template-columns:repeat(2,minmax(0,1fr))}' +
     CAT + ' .col-grid,' + PRO + ' .col-grid{width:100%;max-width:none;flex:none}' + CAT + ' .textbanner,' + PRO + ' .textbanner{margin:0}' +
     PRO + ' .textbanner-image{aspect-ratio:2.6/1;overflow:hidden}' + PRO + ' .textbanner-image img{height:100%!important;object-fit:cover}' +
+    '.hn-pr{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;height:280px;padding-left:36px;box-sizing:border-box;overflow:hidden;background:#efedea;color:#111!important;text-decoration:none!important}' +
+    '.hn-pr h3{margin:0;font:700 54px/.95 ' + T + ';letter-spacing:0;text-transform:none;color:#111}.hn-pr p{margin:10px 0 0;font-size:18px;line-height:1.3;color:#111}' +
+    '.hn-pr b{display:inline-block;margin-top:18px;padding:13px 22px;background:#d9040f;color:#fff;font-size:16px;line-height:1.2;font-weight:700}.hn-pr:hover b{background:#111}' +
+    '.hn-pr span{flex:none}.hn-pr img{flex:0 1 auto;min-width:0;object-fit:contain}.hn-pr img.hn-pie{align-self:flex-end;height:260px;object-position:right bottom;margin-right:14px}.hn-pr img:not(.hn-pie){width:52%;margin-right:22px}' +
+    '@media(max-width:991px){' + PRO + ' .row-grid{grid-template-columns:minmax(0,1fr)}}' +
     // productos
     NEW + ',' + SAL + '{padding:72px 0 0!important}' + NEW + ' .row,' + SAL + ' .row{margin-bottom:0!important;padding-bottom:0!important}' +
     '.hn-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}' +
@@ -67,8 +80,9 @@
     '@media(max-width:767px){.hn .container,.hn .container-fluid,.hn-benef>div{padding-left:16px;padding-right:16px}.hn h2.hn-t{font-size:32px}.hn' + CAT + ' h2.hn-t{font-size:28px}' +
       SLI + ' .swiper-button-prev{left:8px}' + SLI + ' .swiper-button-next{right:8px}' +
       '.hn-benef>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding-top:18px;padding-bottom:18px}.hn-benef a,.hn-benef span.hn-b{gap:10px}.hn-benef svg{width:24px;height:24px}.hn-benef strong{font-size:15px}' +
-      CAT + '{padding-top:28px!important}' + PRO + '{padding-top:40px!important}' + CAT + ' .row-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}' + PRO + ' .row-grid{grid-template-columns:1fr;gap:20px}' +
+      CAT + '{padding-top:28px!important}' + PRO + '{padding-top:40px!important}' + CAT + ' .row-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}' + PRO + ' .row-grid{grid-template-columns:minmax(0,1fr);gap:20px}' +
       NEW + ',' + SAL + '{padding-top:44px!important}' + DEP + '{padding:44px 0!important}.hn' + DEP + ' .container{padding:0 16px}.hn' + DEP + ' .container-fluid{padding:0}' +
+      '.hn-pr{height:216px;padding-left:18px;gap:8px}.hn-pr h3{font-size:36px}.hn-pr p{margin-top:8px;font-size:15px}.hn-pr b{margin-top:14px;padding:12px 14px;font-size:15px}.hn-pr img.hn-pie{height:196px;margin-right:6px}.hn-pr img:not(.hn-pie){width:54%;margin-right:12px}' +
       '.hn-cab{margin-bottom:16px}.hn-baj{margin:-6px 0 16px}}';
 
   function q(x) { return document.querySelector(x); }
@@ -127,6 +141,9 @@
       [].forEach.call(promo.querySelectorAll('.col-grid'), function (c) {
         var a = c.querySelector('a');
         if (a && a.getAttribute('href').replace(/\/$/, '').slice(-BANNER_REPETIDO.length) === BANNER_REPETIDO) c.classList.add('hn-sacar');
+        var p = a && PROMOS.filter(function (x) { return a.getAttribute('href').indexOf(x[0]) >= 0; })[0];
+        if (p) c.innerHTML = '<a class="hn-pr" href="' + a.getAttribute('href') + '"><span><h3>' + p[1] + '</h3><p>' + p[2] + '</p><b>' + p[3] + '</b></span>' +
+          '<img src="' + IMG + p[4] + '" alt="" loading="lazy"' + (p[4] === 'remeras-kids.jpg' ? ' class="hn-pie"' : '') + '></a>';
       });
     }
     ordenar();
