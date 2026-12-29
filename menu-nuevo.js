@@ -17,26 +17,29 @@
   var NUEVO = "?sort_by=created-descending";
   function b(marca) { return "/search/?q=" + encodeURIComponent(marca); }
 
+  var ABAJO = true;   // la columna va debajo de la anterior, con su propio título
   /* ---------- Contenido del menú: [texto, dirección] ---------- */
   var MENU = [
     { t: "Hombre", u: H, foto: ["looks-home/remera-escape.jpg", "Remeras 4x3", H + "remeras-ynyro/4x3-uyriu/"], cols: [
       ["Destacados", [["Lo nuevo", H + NUEVO], ["Remeras 4x3", H + "remeras-ynyro/4x3-uyriu/"], ["Active", "/activewear"], ["Ver todo hombre", H]]],
-      ["Indumentaria", [["Remeras", H + "remeras-ynyro/"], ["Remeras oversize", H + "remeras-ynyro/oversize-mgwy4/"], ["Remeras manga larga", H + "remeras-ynyro/mangas-largas-12veo/"], 
-        ["Chombas", H + "remeras-ynyro/chombas-1bdiz/"], ["Musculosas", H + "musculosas-fg3km/"], ["Camisas", H + "camisas/"], ["Buzos", H + "buzos1/"], ["Camperas y abrigos", H + "abrigos/"],
-        ["Bermudas y shorts", H + "pants-short1/bermudas-short/"], ["Jeans", H + "pants-short1/jeans1/"], ["Pantalones", H + "pants-short1/pantalones2/"], ["Cargo", H + "pants-short1/cargo1/"], ["Joggings", H + "pants-short1/jogging-jogger1/"], ["Boardshorts", H + "trajes-de-bano/shorts-de-bano/"], ["Híbridos", H + "trajes-de-bano/hibridas/"], ["Remeras UV", H + "trajes-de-bano/uv/"]]],
-      ["Calzado y accesorios", [["Zapatillas", C + "zapatillas/"], ["Ojotas de hombre", C + "chanclas-ojotas/hombre7/"], ["Gorras", A + "gorras/"], ["Boxers", A + "boxers/"], ["Medias", A + "medias/"], ["Billeteras", A + "billeteras/hombre2/"], ["Mochilas", A + "mochilas/"], ["Riñoneras", A + "rinoneras-bandoleras/"]]]
+      ["Remeras", [["Corte estándar", H + "remeras-ynyro/estandar-14y1t/"], ["Corte oversize", H + "remeras-ynyro/oversize-mgwy4/"], ["Corte boxy", H + "remeras-ynyro/boxy-oqk4s/"], ["Manga larga", H + "remeras-ynyro/mangas-largas-12veo/"], ["Chombas", H + "remeras-ynyro/chombas-1bdiz/"], ["Todas las remeras", H + "remeras-ynyro/"]]],
+      ["Indumentaria", [["Camisas", H + "camisas/"], ["Buzos", H + "buzos1/"], ["Camperas y abrigos", H + "abrigos/"], ["Bermudas y shorts", H + "pants-short1/bermudas-short/"], ["Jeans", H + "pants-short1/jeans1/"], ["Pantalones", H + "pants-short1/pantalones2/"], ["Cargo", H + "pants-short1/cargo1/"], ["Joggings", H + "pants-short1/jogging-jogger1/"]]],
+      ["Verano", [["Boardshorts", H + "trajes-de-bano/shorts-de-bano/"], ["Híbridos", H + "trajes-de-bano/hibridas/"], ["Remeras UV", H + "trajes-de-bano/uv/"], ["Musculosas", H + "musculosas-fg3km/"], ["Ojotas", C + "chanclas-ojotas/hombre7/"]]],
+      ["Calzado", [["Zapatillas", C + "zapatillas/"], ["Borcegos", C + "borcegos/"]]],
+      ["Accesorios", [["Gorras", A + "gorras/"], ["Boxers", A + "boxers/"], ["Medias", A + "medias/"], ["Billeteras", A + "billeteras/hombre2/"], ["Mochilas", A + "mochilas/"], ["Riñoneras", A + "rinoneras-bandoleras/"]], ABAJO]
     ] },
     { t: "Mujer", u: M, foto: ["looks-home/corpino-cedar.jpg", "Trajes de baño", M + "trajes-de-bano-1nrl4/"], cols: [
-      ["Destacados", [["Lo nuevo", M + NUEVO], ["Trajes de baño", M + "trajes-de-bano-1nrl4/"], ["Vestidos", M + "vestidos/"], ["Ver todo mujer", M]]],
-      ["Indumentaria", [["Remeras", M + "remeras/mangas-cortas1/"], ["Tops y musculosas", M + "remeras/tops-musculosas/"], ["Manga larga", M + "remeras/mangas-largas-ut2zy/"], ["Camisas", M + "camisas-98yel/"], ["Buzos", M + "buzos-9k5oj/"], ["Camperas y abrigos", M + "abrigos-1mqvf/"],
-        ["Shorts y bermudas", M + "pants-short/bermudas-short1/"], ["Polleras", M + "pants-short/polleras/"], ["Jeans", M + "pants-short/jeans/"], ["Todos los pantalones", M + "pants-short/"]]],
-      ["Calzado y accesorios", [["Zapatillas", C + "zapatillas/"], ["Ojotas de mujer", C + "chanclas-ojotas/mujer5/"], ["Borcegos", C + "borcegos/"], ["Carteras", A + "carteras/"], ["Mochilas", A + "mochilas/"], ["Gorras", A + "gorras/"], ["Medias", A + "medias/"]]]
+      ["Destacados", [["Lo nuevo", M + NUEVO], ["Ver todo mujer", M]]],
+      ["Indumentaria", [["Remeras", M + "remeras/mangas-cortas1/"], ["Manga larga", M + "remeras/mangas-largas-ut2zy/"], ["Camisas", M + "camisas-98yel/"], ["Buzos", M + "buzos-9k5oj/"], ["Camperas y abrigos", M + "abrigos-1mqvf/"], ["Shorts y bermudas", M + "pants-short/bermudas-short1/"], ["Polleras", M + "pants-short/polleras/"], ["Jeans", M + "pants-short/jeans/"], ["Todos los pantalones", M + "pants-short/"]]],
+      ["Verano", [["Trajes de baño", M + "trajes-de-bano-1nrl4/"], ["Tops y musculosas", M + "remeras/tops-musculosas/"], ["Vestidos", M + "vestidos/"], ["Ojotas", C + "chanclas-ojotas/mujer5/"]]],
+      ["Calzado", [["Zapatillas", C + "zapatillas/"], ["Borcegos", C + "borcegos/"]]],
+      ["Accesorios", [["Carteras", A + "carteras/"], ["Mochilas", A + "mochilas/"], ["Gorras", A + "gorras/"], ["Medias", A + "medias/"]]]
     ] },
     { t: "Niños", u: N, foto: ["promos/remeras-kids.jpg", "Remeras 4x3 kids", N + "remeras2/4x3-1jj08/"], cols: [
       ["Destacados", [["Lo nuevo", N + NUEVO], ["Remeras 4x3", N + "remeras2/4x3-1jj08/"], ["Ver todo niños", N]]],
-      ["Indumentaria", [["Remeras", N + "remeras2/"], ["Manga larga", N + "remeras2/mangas-largas-13mon/"], ["Musculosas", N + "musculosas-1ewc2/"], ["Buzos", N + "buzos-1gnv4/"], ["Abrigos", N + "abrigos-34sym/"],
-        ["Shorts y pantalones", N + "pants-short2/"], ["Trajes de baño", N + "trajes-de-bano1/"]]],
-      ["Calzado", [["Zapatillas de niño", C + "zapatillas-de-nino/"], ["Ojotas de niño", C + "chanclas-ojotas/nino5/"], ["Crocs", C + "crocs/"]]],
+      ["Indumentaria", [["Remeras", N + "remeras2/"], ["Manga larga", N + "remeras2/mangas-largas-13mon/"], ["Shorts y pantalones", N + "pants-short2/"], ["Buzos", N + "buzos-1gnv4/"], ["Abrigos", N + "abrigos-34sym/"]]],
+      ["Verano", [["Trajes de baño", N + "trajes-de-bano1/"], ["Remeras UV", N + "trajes-de-bano1/uv-1nxfk/"], ["Musculosas", N + "musculosas-1ewc2/"], ["Ojotas", C + "chanclas-ojotas/nino5/"]]],
+      ["Calzado", [["Zapatillas de niño", C + "zapatillas-de-nino/"], ["Crocs", C + "crocs/"]]],
       ["Para jugar", [["Monopatines", D + "rodados/monopatines/"], ["Rollers", D + "rodados/roller-patines/"], ["Skates completos", D + "skate/skate-completos/"], ["Tech Deck", D + "patinetas-juguetes/fingerboards-tech-deck/"], ["Cartucheras", A + "cartucheras/"]]]
     ] },
     { t: "Calzado", u: C, foto: ["looks-home/zapatillas-old-skool.jpg", "Zapatillas Vans", C + "zapatillas/vans2/"], cols: [
@@ -79,6 +82,9 @@
   // Foto que se muestra al pasar por cada categoría (de un producto de la tienda). Si una categoría no está acá, o la foto ya no existe, se usa la de su primer producto
   var CDN = "https://acdn-us.mitiendanube.com/stores/001/245/791/products/";
   var FOTOS = {
+    "/hombre1/remeras-ynyro/estandar-14y1t/": "a3f184bc-2b47-4c58-bd33-1e0e014e577d-590dd957a108547dc717404136096532",
+    "/hombre1/remeras-ynyro/boxy-oqk4s/": "a09dd742-fbad-40fa-bde2-81728690b4ee-b4d22c4e82ff20f34817975077137741",
+    "/nino/trajes-de-bano1/uv-1nxfk/": "ce776007-9c11-4529-803c-fc20f28d8c8e-4d76a90ce23505974917973772223984",
     "/activewear/": "6c7ef28b-39cb-4e10-aa23-070a1d757f26-37757931fcc819b19a17640805226318",
     "/hombre1/": "c78b9b2a-1f59-401b-90b8-71bff4353fe0-276f6a8de3c4a5c83b17908030456082",
     "/hombre1/remeras-ynyro/4x3-uyriu/": "aa6e2e7c-bee5-4fc8-af6f-9a9aa6472b54-9ab0f33d74f396010a17907797601679",
@@ -174,6 +180,10 @@
     "/deporte/tecnologia/accesorios-gopro/": "fad6e7e8-86a9-4882-997b-6ea8dbfc5e52-c33f287e5afe09c0d017791116817809",
     "/accesorios/boxers/5x4-vtunw/": "1441df80-31f1-48b6-b587-23b360a875d8-759241fc03d5f3ba5217585718030591"
   };
+  // Remeras por corte: las 4x3 tienen un solo código en Dragon (4X3) y no figuran en su corte. La página de cada corte las suma
+  // mirando el 4º número del código del producto: 1 = estándar, 7 = oversize, 9 = boxy. Ej.: ZH255905 -> 9 -> boxy
+  var CORTES = { desde: H + "remeras-ynyro/4x3-uyriu/" };
+  CORTES[H + "remeras-ynyro/estandar-14y1t/"] = "1"; CORTES[H + "remeras-ynyro/oversize-mgwy4/"] = "7"; CORTES[H + "remeras-ynyro/boxy-oqk4s/"] = "9";
   // Repetidas y promos: si se quedan sin productos, el link se oculta (o pasa a la otra de la pareja)
   var PUEDEN_ESTAR_VACIAS = [H + "chombas-h6r7r/", H + "remeras-manga-larga-e6uuv/", H + "remeras-ynyro/musculosas-om1xu/", H + "remeras-ynyro/chombas-1bdiz/", H + "musculosas-fg3km/", N + "remeras2/musculosas-pvdjx/", N + "musculosas-1ewc2/", A + "boxers/5x4-vtunw/"];
   // Categorías que ya existían el 29/12/2026 y no se muestran a propósito (se llega desde "Ver todo" o están vacías)
@@ -193,15 +203,15 @@
     ".mn-barra a,.mn-barra button{display:block;background:none;border:0;border-bottom:3px solid transparent;color:#fff;font-size:clamp(14px,1.15vw,16px);line-height:1;padding:14px 0 11px;white-space:nowrap;cursor:pointer}" +
     ".mn-barra [aria-expanded=true],.mn-barra a:hover{border-color:#e3061b;color:#fff}.mn-barra .mn-promo{color:#ff5a66;font-weight:700}" +
     ".mn-panel{position:absolute;left:0;right:0;top:100%;background:#fff;color:#111;box-shadow:0 18px 30px rgba(0,0,0,.18);max-height:calc(100vh - 130px);overflow:auto;display:none}.mn-panel.mn-ver{display:block}" +
-    ".mn-int{max-width:1280px;margin:0 auto;padding:30px 40px 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:32px}" +
+    ".mn-int{max-width:1280px;margin:0 auto;padding:30px 40px 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:24px}.mn-pila>.mn-col+.mn-col{margin-top:20px}.mn-logos{gap:12px}" +
     ".mn-col b{display:block;font:700 17px/1.2 var(--heading-font,Roboto,sans-serif);margin-bottom:10px;color:#111}.mn-col a{display:block;padding:6px 0;font-size:15px;line-height:1.3;color:#111}.mn-col a:hover,.mn-col a:focus{color:#c80416;text-decoration:underline}" +
-    ".mn-doble{grid-column:span 2}.mn-doble .mn-links{columns:2;column-gap:32px}.mn-doble a{break-inside:avoid}" +
+    ".mn-marca{text-align:center;font-size:15px;color:#444;padding:14px 0;min-height:1px}.mn-doble{grid-column:span 2}.mn-doble .mn-links{columns:2;column-gap:32px}.mn-doble a{break-inside:avoid}" +
     ".mn-foto{display:block;background:#f1f1f1;align-self:start;max-width:230px}.mn-foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.mn-foto img.mn-prod{object-fit:contain;background:#fff}.mn-foto{border:1px solid #e2e2e2}.mn-foto span{display:block;background:#111;color:#fff;font-weight:700;font-size:15px;padding:10px 12px}" +
     ".mn-logos{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}.mn-logos a{display:flex;align-items:center;justify-content:center;height:92px;padding:12px;border:1px solid #d5d5d5;color:#111;font-weight:700;font-size:16px;text-align:center;line-height:1.15}.mn-logos a:hover{border-color:#111}.mn-logos img{max-width:100%;max-height:52px;object-fit:contain}.mn-logos img[alt=Vulk],.mn-logos img[alt=Vans]{max-width:78%}" +
     "@media(max-width:1150px){.mn-logos{grid-template-columns:repeat(4,minmax(0,1fr))}.mn-barra{gap:12px}.mn-int{padding:24px}}" +
     ".mn-cel form{display:flex;border:1px solid #bbb;margin:0 0 10px}.mn-cel input{flex:1;min-width:0;border:0;background:#fff;color:#111;height:46px;padding:0 14px;font:400 16px var(--body-font,Gabarito,sans-serif)}.mn-cel form button{border:0;background:#111;color:#fff;padding:0 16px;font-size:15px}" +
     ".mn-cel .mn-it{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid #e6e6e6;background:none;color:#111;font-size:17px;font-weight:600;text-align:left;line-height:1.25}.mn-cel .mn-it.mn-promo{color:#c80416}.mn-cel .mn-it i{font-style:normal;font-size:22px;line-height:1}" +
-    ".mn-cel .mn-volver{font-weight:400;font-size:15px}.mn-cel .mn-int{padding:16px 0;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}.mn-cel .mn-col a{padding:9px 0;font-size:16px}.mn-cel .mn-logos a{height:80px}.mn-cel .mn-foto{display:none}" +
+    ".mn-cel .mn-volver{font-weight:400;font-size:15px}.mn-cel .mn-int{padding:16px 0;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}.mn-cel .mn-col a{padding:9px 0;font-size:16px}.mn-cel .mn-logos a{height:80px}.mn-cel .mn-foto{display:none}.mn-cel .mn-pila{display:contents}.mn-cel .mn-pila>.mn-col+.mn-col{margin-top:0}" +
     ".mn-ayuda{display:flex;flex-wrap:wrap;gap:4px 20px;padding:18px 0}.mn-ayuda a{color:#111;font-size:15px;padding:8px 0;text-decoration:underline}";
 
   function ruta(u) { try { return new URL(u, location.href).pathname.replace(/\/?$/, "/"); } catch (e) { return ""; } }
@@ -275,7 +285,8 @@
         g.appendChild(a);
       });
       else {
-        s.cols.forEach(function (c) { var d = el("div", "mn-col"); d.appendChild(el("b", "", c[0])); var ls = el("div", "mn-links"); c[1].forEach(function (l) { ls.appendChild(link(l[0], l[1])); }); d.appendChild(ls); if (c[1].length > 9) d.className += " mn-doble"; g.appendChild(d); });
+        var pila;
+        s.cols.forEach(function (c) { var d = el("div", "mn-col"); d.appendChild(el("b", "", c[0])); var ls = el("div", "mn-links"); c[1].forEach(function (l) { ls.appendChild(link(l[0], l[1])); }); d.appendChild(ls); if (c[1].length > 9) d.className += " mn-doble"; if (c[2] && pila) pila.appendChild(d); else { pila = el("div", "mn-pila"); if (c[1].length > 9) pila.className += " mn-doble"; pila.appendChild(d); g.appendChild(pila); } });
         if (s.foto) g.appendChild(cuadroFoto(s, g));
       }
       return g;
@@ -367,9 +378,39 @@
     document.documentElement.classList.add("mn-si");   // recién acá se oculta el menú anterior
   }
 
+  /* Página de un corte: suma las 4x3 de ese corte a medida que se baja, de a una página por vez */
+  function sumarCorte(grilla, corte) {
+    var pag = 1, ocupado = false, fin = false, fallas = 0, hay = {}, marca = el("div", "mn-marca");
+    grilla.querySelectorAll("[data-product-id]").forEach(function (x) { hay[x.getAttribute("data-product-id")] = 1; });
+    grilla.parentNode.insertBefore(marca, grilla.nextSibling);
+    function cerca() { return marca.getBoundingClientRect().top < window.innerHeight + 1400; }
+    function traer(n) {
+      var q = new URLSearchParams(location.search); q.delete("prueba"); q.set("mpage", "1"); q.set("page", n);
+      return fetch(CORTES.desde + "?" + q).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) { return new DOMParser().parseFromString(h, "text/html"); });
+    }
+    function sumar(d) {
+      var todos = d.querySelectorAll(".js-product-table > .js-item-product");
+      todos.forEach(function (x) {
+        var id = x.getAttribute("data-product-id"), m = x.textContent.match(/\(\s*[A-Z]{1,3}\s*\d{3}(\d)\d{2}[A-Z]?\s*\)/i);
+        if (hay[id] || !m || m[1] !== corte) return;
+        hay[id] = 1; x.classList.add("is-inViewport"); grilla.appendChild(document.importNode(x, true));
+      });
+      if (!todos.length || d.querySelector(".last-page")) fin = true;
+    }
+    function seguir() {
+      if (ocupado || fin || !cerca()) return;
+      ocupado = true; marca.textContent = "Cargando más remeras…";
+      Promise.all([traer(pag), traer(pag + 1)]).then(function (ds) { ds.forEach(function (d) { if (!fin) sumar(d); }); pag += 2; fallas = 0; })
+        .catch(function () { if (++fallas > 4) fin = true; })
+        .then(function () { if (fin || !cerca()) marca.textContent = ""; setTimeout(function () { ocupado = false; seguir(); }, fallas ? 2000 * fallas : 200); });
+    }
+    window.addEventListener("scroll", seguir, { passive: true }); seguir();
+  }
+
   /* Página de una categoría repetida: agrega al final los productos de su pareja (respeta orden y filtros elegidos) */
   function juntar() {
-    var par = otra(ruta(location.pathname)), grilla = document.querySelector(".js-product-table");
+    var aca = ruta(location.pathname), par = otra(aca), grilla = document.querySelector(".js-product-table"), corte = CORTES[aca];
+    if (corte && grilla) { document.querySelectorAll(".visible-when-content-ready").forEach(function (c) { if (!c.children.length && /^\s*\d+ productos?\s*$/.test(c.textContent)) c.textContent = ""; }); return alFinal(function () { sumarCorte(grilla, corte); }); }
     if (!par || !grilla) return;
     function agregar() {
       fetch(par + location.search).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
@@ -382,9 +423,12 @@
         if (n) document.querySelectorAll(".visible-when-content-ready").forEach(function (c) { if (!c.children.length && /^\s*\d+ productos?\s*$/.test(c.textContent)) c.textContent = parseInt(c.textContent, 10) + n + " productos"; });
       }).catch(function () {});
     }
-    if (grilla.querySelector(".last-page")) return agregar();
-    var ob = new MutationObserver(function () { if (grilla.querySelector(".last-page")) { ob.disconnect(); agregar(); } });   // espera a que carguen todas las de esta categoría
-    ob.observe(grilla, { childList: true });
+    alFinal(agregar);
+    function alFinal(f) {   // espera a que carguen todas las de esta categoría
+      if (grilla.querySelector(".last-page")) return f();
+      var ob = new MutationObserver(function () { if (grilla.querySelector(".last-page")) { ob.disconnect(); f(); } });
+      ob.observe(grilla, { childList: true });
+    }
   }
 
   function seguro() { try { iniciar(); if (document.documentElement.classList.contains("mn-si")) juntar(); } catch (e) { document.documentElement.classList.remove("mn-si"); document.querySelectorAll(".mn").forEach(function (x) { x.remove(); }); if (window.console) console.warn("[tienda] menu-nuevo:", e); } }
