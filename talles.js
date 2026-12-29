@@ -15,11 +15,11 @@
      Si el producto ya viene en AR, el botón no cambia: solo se suma el globito con AR y CM. */
   var GUIAS = {
     "image-1785421030382-353688180.jpg": { n: "387 ZAPAS CONVERSE ESTANDAR", cols: ["US", "AR", "CM"],
-      filas: "3 35 23|3.5 36 23.5|4 36.5 24|4.5 37 24.5|5 37.5 25|5.5 38.5 25.1|6 39 26|6.5 39.5 26.1|7 40.5 26.5|7.5 41 27|8 41.5 27.5|8.5 42 27.5|9 43 28|9.5 43.5 28.4|10 44 28.5|10.5 44.5 29|11 45.5 30|11.5 46 30.1|12 46.5 30.5" },
+      filas: "3 35 23|3.5 36 23.5|4 36.5 24|4.5 37 24.5|5 37.5 25|5.5 38.5 25.1|6 39 26|6.5 39.5 26.1|7 40.5 26.5|7.5 41 27|8 41.5 27.5|8.5 42 27.5|9 43 28|9.5 43.5 28.4|10 44 28.5|10.5 44.5 29|11 45.5 30|11.5 46 30.1|12 46.5 30.5|13 48 31.5" },
     "image-1753979812347-730719800.jpg": { n: "386 ZAPAS CONVERSE MUJER", cols: ["USA", "AR", "CM"],
-      filas: "4 35 22|4.5 36 22.5|5 36.5 23|5.5 37 23.5|6 37.5 24|6.5 38 24.5|7 39 25|7.5 39.5 25.5|8 40 26|8.5 41 26.5|9 41.5 27|9.5 42 27.5|10 42.5 28|10.5 43 28.5|11 44 29|11.5 44.5 29.5|12 45 30" },
+      filas: "3 34 21|4 35 22|4.5 36 22.5|5 36.5 23|5.5 37 23.5|6 37.5 24|6.5 38 24.5|7 39 25|7.5 39.5 25.5|8 40 26|8.5 41 26.5|9 41.5 27|9.5 42 27.5|10 42.5 28|10.5 43 28.5|11 44 29|11.5 44.5 29.5|12 45 30" },
     "image-1754948145496-681129391.jpg": { n: "464 CONVERSE ZAPAS 4 (35) 11.5 (45)", cols: ["USA", "AR", "CM"],
-      filas: "4 35 22|4.5 36 22.5|5.5 37 23.5|6.5 38 24.5|7 39 25|7.5 39.5 25.5|8 40 26|8.5 41 26.5|9 41.5 27|9.5 42 27.5|10 43 28|10.5 43.5 28.5|11 44 29.5|11.5 45 30" },
+      filas: "3 34 21|4 35 22|4.5 36 22.5|5.5 37 23.5|6.5 38 24.5|7 39 25|7.5 39.5 25.5|8 40 26|8.5 41 26.5|9 41.5 27|9.5 42 27.5|10 43 28|10.5 43.5 28.5|11 44 29.5|11.5 45 30" },
     "image-1755023526390-421379238.jpg": { n: "467 CONVERSE ZAPAS LIF HI", cols: ["USA", "AR", "CM"],
       filas: "5 35 22|5.5 36 22.5|6 36.5 23|6.5 37 23.5|7 37.5 24|7.5 38 24.5|8 39 24.5|8.5 39.5 25|9 40 25.5|9.5 41 26|10 41.5 26.5|10.5 42 27" },
     "image-1793401944719-252399467.jpg": { n: "7540 zapa converse", cols: ["USA", "AR", "CM"],
@@ -49,7 +49,7 @@
     "image-1755637439071-323250330.jpg": { n: "537 ZAPA LACOSTE MUJER", cols: ["UK", "AR", "CM"],
       filas: "3 35 22|3.5 35.5 22.5|4 36 23|4.5 36.5 23.5|5 37 24|5.5 37.5 24.5|6 38 25|6.5 38.5 25.5|7 39 26|7.5 39.5 26.5|8 40 27" },
     "image-1758654952267-632943465.jpg": { n: "757 H14 (CHANCLAS COCO LA)", cols: ["UK", "AR", "CM"],
-      filas: "6 39 24.5|7 40 25.4|8 41 26.2|9 42 27.1|10 43 27.9" },
+      filas: "6 39 24.5|7 40 25.4|8 41 26.2|9 42 27.1|10 43 27.9|11 44 28.8" },
     "image-1753979239496-539872200.jpg": { n: "385 DR.MARTENS (por categoría)", cols: ["UK", "EUR", "CM"],
       filas: "3 36 22|4 37 23|5 38 24|6 39 25|6.5 40 25.5|7 41 26|8 42 27|9 43 28|9.5 44 28.5|10 45 29|11 46 30|12 47 31|13 48 32" },
     "image-1758746748699-894421558.jpg": { n: "778 B14 (SANDALIA MA NIÑA)", cols: ["EUR", "AR", "CM"],
@@ -92,7 +92,15 @@
     "image-1758559499553-299692301.jpg": { n: "743 N13 (OJOTAS CB - HA NIÑO)", cols: ["AR", "CM"],
       filas: "25 14|26 14|27 16|28 16|29 18|30 18|31 20|32 20|33 22|34 22|35 24|36 24" },
     "image-1758648472875-604931365.jpg": { n: "754 H14 (CHANCLAS TH ADULTO)", cols: ["AR", "CM"],
-      filas: "34 23|35 23|36 24|37 24|38 25|39 25|40 26.5|41 26.5|42 28|43 28|44 29|45 29" }
+      filas: "34 23|35 23|36 24|37 24|38 25|39 25|40 26.5|41 26.5|42 28|43 28|44 29|45 29" },
+
+    /* --- Guías por nombre del producto (no son de Pocket; ver POR_MARCA) --- */
+    // Havaianas: los botones vienen en talle de Brasil. AR = BR + 1, según la tabla oficial que está en las descripciones.
+    // CM "-" = la tabla de niños no trae centímetros (no se muestra).
+    "havaianas": { n: "HAVAIANAS", cols: ["BR", "AR", "CM"],
+      filas: "23/24 24/25 -|25/26 26/27 -|27/28 28/29 -|29/30 30/31 -|31/32 32/33 -|33/34 34/35 21.1-22.3|35/36 36/37 22.2-23.6|37/38 38/39 23.7-25|39/40 40/41 25.1-26.3|41/42 42/43 26.4-27.6|43/44 44/45 27.7-29|45/46 46/47 29.1-30.3" },
+    // Crocs: el nombre del talle ya trae todo ("M8W10 > 39/40 > 255 mm"); las filas se arman solas en guiaCrocs().
+    "crocs": { n: "CROCS", cols: ["US", "AR", "CM"], filas: "" }
   };
   /* ---------- FIN GUÍAS ---------- */
 
@@ -175,6 +183,11 @@
   // Guías asignadas en Pocket a una categoría entera: se reconocen por el nombre del producto.
   var POR_NOMBRE = [[/MARTENS/i, "image-1753979239496-539872200.jpg"], [/\bQIX\b/i, "image-1754424328565-581538274.jpg"], [/FREEDAY/i, "image-1760361634200-683865837.jpg"]];
 
+  // Guías que mandan sobre Pocket y sobre la descripción, por nombre o código del producto.
+  var POR_MARCA = [[/HAVAIANA|\(HA\d{6}\)/i, "havaianas"], [/CROCS|\(CO\d{6}\)/i, "crocs"]];
+  // Guías fijas para un producto puntual (id de producto -> guía), también por encima de Pocket.
+  var FIJAS = { "295305172": "image-1762536129938-110878876.jpg" };   // NB041171: la tabla de su descripción no llega al US 13
+
   var guiaPorProducto = {};   // id de producto -> archivo de imagen de su guía Pocket
   var globo = null, botonActivo = null, pendiente = false;
 
@@ -211,7 +224,7 @@
       for (var f in MAPA) MAPA[f].split(" ").forEach(function (id) { guiaPorProducto[id] = f; });
       var pid = window.LS && LS.product && LS.product.id;
       // Producto nuevo que no está en la copia: se espera a Pocket, como mucho 1,5 s.
-      if (!pid || guiaPorProducto[pid] || porNombre()) usable = true;
+      if (!pid || guiaPorProducto[pid] || FIJAS[pid] || porMarca(LS.product.name) || porNombre()) usable = true;
       else setTimeout(function () { if (!usable) { usable = true; listo(); } }, 1500);
       if (usable) listo();
     } else { guiaPorProducto = c.m; listo(); }          // sin esperar a Pocket
@@ -244,8 +257,23 @@
     return null;
   }
 
+  function porMarca(nombre) {
+    for (var i = 0; i < POR_MARCA.length; i++) if (POR_MARCA[i][0].test(nombre || "")) return POR_MARCA[i][1];
+    return null;
+  }
+
+  // Crocs: "C4C5 >  19/21 >  115 - 123 mm" -> ["C4/C5", "19/21", "11.5-12.3"]
+  function leerCrocs(v) {
+    var m = String(v).match(/^\s*([A-Z0-9\/ ]+?)\s*>\s*(\d+\/\d+)\s*>\s*(\d+)(?:\s*-\s*(\d+))?\s*mm\s*$/i);
+    return m && [m[1].replace(/([A-Z]\d+)(?=[A-Z])/gi, "$1/"), m[2], m[3] / 10 + (m[4] ? "-" + m[4] / 10 : "")];
+  }
+  function guiaCrocs(valores) {
+    var filas = valores.map(leerCrocs).filter(Boolean);
+    return filas.length ? { cols: GUIAS.crocs.cols, boton: 0, pref: 0, destaca: 1, filas: filas } : null;
+  }
+
   function guiaDe(productId, enFicha) {
-    var a = guiaPorProducto[productId] || (enFicha && porNombre());
+    var a = FIJAS[productId] || guiaPorProducto[productId] || (enFicha && porNombre());
     if (a && prepararPocket(a)) return prepararPocket(a);
     if (enFicha) {
       var imgs = document.querySelectorAll('img[src*="apptiendapocket"]');
@@ -324,6 +352,8 @@
   }
 
   function filaDe(guia, valor) {
+    var crocs = leerCrocs(valor);
+    if (crocs) valor = crocs[0];
     for (var f = 0; f < guia.filas.length; f++) if (guia.filas[f][guia.boton] === valor) return guia.filas[f];
     return null;
   }
@@ -332,9 +362,11 @@
   function aplicarFicha() {
     var pid = window.LS && LS.product && LS.product.id;
     if (!pid) return;
-    if (NO_CALZADO.test(LS.product.name || "")) return;            // ropa / accesorios: no se toca
-    var base = guiaDe(pid, true);
-    if (!base) return;
+    var marca = porMarca(LS.product.name), crocs = marca === "crocs";
+    // Ropa / accesorios: no se toca. Crocs se reconoce por el formato del talle (una se llama "BLUE JEAN").
+    if (!crocs && NO_CALZADO.test(LS.product.name || "")) return;
+    var base = crocs ? null : marca ? prepararPocket(marca) : guiaDe(pid, true);
+    if (!base && !crocs) return;
     var grupos = document.querySelectorAll(".js-product-variants-group:not([data-ar-listo])");
     for (var g = 0; g < grupos.length; g++) {
       var grupo = grupos[g];
@@ -347,11 +379,12 @@
       var valores = todos.filter(function (v) { return !/^(UNICO|ÚNICO|U)$/i.test(v); });
       if (!valores.length) continue;
       // Solo talles numéricos de calzado (1 a 50). Ropa con S/M/L queda afuera.
-      if (valores.some(function (v) {
+      // Havaianas (35/36) y Crocs tienen su propio formato: ahí alcanza con que estén en su guía.
+      if (!marca && valores.some(function (v) {
         var n = parseFloat(v);
         return !/^\d+(\.5)?$/.test(v) || n < 1 || n > 50;
       })) continue;
-      var guia = elegirColumnaBoton(base, valores);
+      var guia = crocs ? guiaCrocs(valores) : elegirColumnaBoton(base, valores);
       if (!guia) continue;
       // Al menos la mitad de los talles tiene que estar en la guía (si no, la guía no corresponde).
       var encontrados = valores.filter(function (v) { return filaDe(guia, v); }).length;
@@ -372,6 +405,7 @@
         // Ya en AR: el número queda igual, solo se le suma el globito.
         if (soloAR) { sp.parentNode.classList.add("ar-solo"); continue; }
         var fila = filaDe(guia, v);
+        if (!fila && marca) continue;                                // talle mal cargado: queda como está
         // Talle que no figura en la guía: se aclara el sistema pero no se inventa el AR.
         // El talle original (US, UK…) se ve en el globito.
         sp.innerHTML = fila ? fila[guia.destaca] : '<span class="ar-otro">' + guia.cols[guia.boton] + " " + v + "</span>";
@@ -387,13 +421,16 @@
       var pid = items[i].getAttribute("data-store").replace("cart-item-", "");
       var guia = null;
       try { guia = JSON.parse(sessionStorage.getItem("ar_guia_" + pid) || "null"); } catch (e) {}
-      if (!guia) {
+      var marca = porMarca(items[i].textContent);
+      if (marca === "havaianas") { guia = prepararPocket(marca); guia = { cols: guia.cols, boton: 0, destaca: guia.destaca, filas: guia.filas }; }
+      else if (!guia && marca !== "crocs") {
         var b = guiaDe(pid, false);
         if (b && b.boton < 0 && b.pref >= 0) guia = { cols: b.cols, boton: b.pref, destaca: b.destaca, filas: b.filas };
         else guia = b;
       }
+      if (marca === "crocs") guia = GUIAS.crocs;                     // la fila sale del mismo texto del talle
       // Sin guía, o producto que ya viene en AR: el carrito queda igual.
-      if (!guia || guia.boton < 0 || guia.boton === guia.destaca) continue;
+      else if (!guia || guia.boton < 0 || guia.boton === guia.destaca) continue;
       var hojas = items[i].querySelectorAll("small, span, p, div");
       for (var h = 0; h < hojas.length; h++) {
         var el = hojas[h];
@@ -401,8 +438,10 @@
         var m = el.textContent.trim().match(/^\((.*)\)$/);
         if (!m) continue;
         var partes = m[1].split(",").map(function (s) { return s.trim(); });
-        var fila = filaDe(guia, partes[partes.length - 1]);   // el talle es el último valor
+        var talle = partes[partes.length - 1];                // el talle es el último valor
+        var fila = marca === "crocs" ? leerCrocs(talle) : filaDe(guia, talle);
         if (!fila) continue;
+        if (marca === "crocs") { partes[partes.length - 1] = fila[1] + " AR · US " + fila[0]; el.textContent = "(" + partes.join(", ") + ")"; el.setAttribute("data-ar-listo", "1"); continue; }
         partes[partes.length - 1] = fila[guia.destaca] + " " + guia.cols[guia.destaca] +
                                     " · " + guia.cols[guia.boton] + " " + fila[guia.boton];
         el.textContent = "(" + partes.join(", ") + ")";
@@ -422,7 +461,7 @@
     if (!globo) { globo = document.createElement("div"); globo.className = "ar-globo"; document.body.appendChild(globo); }
     var otros = "";
     for (var c = 0; c < guia.cols.length; c++) {
-      if (c === guia.destaca) continue;
+      if (c === guia.destaca || fila[c] === "-") continue;
       otros += guia.cols[c] + ": " + fila[c] + "<br>";
     }
     globo.innerHTML =
