@@ -21,6 +21,7 @@ solo queda esta línea, que carga todo lo demás:
 | `talles.js` | Talle argentino en los botones de talle (todos iguales, el elegido en negro), globito con US/UK/EUR/CM según la guía, y carrito (guías Pocket). Trae en `MAPA` una copia de qué guía tiene cada producto. **Excepción: no se carga con `cargador.js`, va pegado en Tiendanube** (ver abajo). Guarda en el navegador qué guía tiene cada producto. |
 | `talles-tiendanube.css` | Forma de los botones de talle desde que abre la página, para que no salten. **Va pegado al final del CSS del diseño de Tiendanube**, no se carga con `cargador.js`. Si se cambian tamaños en `talles.js`, cambiar también acá y volver a pegar los dos. |
 | `talles-prueba.js` | Ya no se usa (fue la prueba del 29/12/2026). Se puede borrar. |
+| `sin-salto-talle.js` | En computadora, al elegir un talle la página ya no sube sola hasta la foto (lo hacía el tema). Al elegir un color sigue yendo a la foto de ese color. Activo desde 29/12/2026. |
 | `envio-gratis.js` | Etiqueta "Envío gratis" a partir de un precio mínimo (`MINIMO`). |
 | `comprar-ahora.js` | Recuadro + botón "Comprar ahora" al pasar el mouse por las tarjetas (PC). |
 | `barra-fija.js` | Barra fija "Comprar ahora" abajo en el celular (botón rojo desde 21/12/2026) + carrito al 85%. |

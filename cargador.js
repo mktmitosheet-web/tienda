@@ -17,6 +17,7 @@
     "gocuotas.js",
     "stock-locales-v2.js", // botón "Ver stock en locales" con recuadro e ícono rojo (activo desde 21/12/2026; reemplaza a stock-locales.js)
     // talles.js y galeria-miniaturas.js NO van acá: están pegados en Tiendanube para que aparezcan antes (ver README)
+    "sin-salto-talle.js", // Al elegir un talle en computadora la página no sube a la foto (activo desde 29/12/2026)
     "envio-gratis.js",
     "comprar-ahora.js",
     "barra-fija.js",     // botón COMPRAR AHORA en rojo desde 21/12/2026
