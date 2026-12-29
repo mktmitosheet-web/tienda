@@ -96,6 +96,10 @@
     '.lka-que{display:block;font-size:15px;line-height:1.35;color:#333}.lka-cuo{display:block;margin-top:10px;font-size:20px;line-height:1.2;font-weight:700}.lka-sin{display:block;margin-top:3px;font-size:14px;color:#444}' +
     '.lka-ver{display:grid;place-items:center;min-height:48px;margin-top:auto;background:#d9040f;color:#fff;font-size:16px;font-weight:700;transition:opacity .2s}.lka-sin{margin-bottom:14px}' +
     '@media(hover:hover){.lka-look:hover .lka-ver,.lka-todo:hover{opacity:.85}}' +
+    // flechas y puntos: solo se ven cuando los looks no entran todos en la pantalla
+    '.lka-car{position:relative}.lka-fl{position:absolute;z-index:2;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:50%;background:#fff;color:#111;box-shadow:0 1px 6px rgba(0,0,0,.3);cursor:pointer}' +
+    '.lka-fl[hidden],.lka-pun[hidden]{display:none}.lka-fl.ant{left:8px}.lka-fl.sig{right:8px}.lka-fl svg{display:block}' +
+    '.lka-pun{display:flex;justify-content:center;gap:8px;margin-top:18px}.lka-pun i{width:8px;height:8px;border-radius:4px;background:#c4c4c4;transition:width .2s,background .2s}.lka-pun i.on{width:24px;background:#d9040f}.lka .lka-pun i{background:#5c5c5c}.lka .lka-pun i.on{background:#fff}' +
     // Captain Fin Active
     '.lka{background:#111;color:#fff}.lka-arriba{padding:64px 0 32px;margin-top:72px}.lka-looks{padding:0 0 64px}.lka-sola{padding:56px 0 64px}' +
     '.lka-cab{display:flex;align-items:center;justify-content:space-between;gap:16px}.lka-cab h2{margin:0;line-height:0}.lka-cab img{display:block;height:72px;width:auto}' +
@@ -129,11 +133,12 @@
     '.lka-msg{font-size:14px;font-weight:600;color:#d9040f;margin:8px 0 0}.lka-msg:empty{display:none}' +
     '.lka :focus-visible,.lkh :focus-visible,.lka-panel :focus-visible{outline:3px solid #2b7bff;outline-offset:2px}.lka-tira .lka-look:focus-visible{outline-offset:-3px}' +
     '@media(max-width:1023px) and (min-width:768px){.lkh .lka-tira{grid-auto-columns:300px}}' +
-    '@media(max-width:767px){.lk-in{padding:0 16px}.lkh{padding-top:44px}.lkh-cab{margin-bottom:16px}.lkh-cab h2{font-size:24px}.lkh .lka-tira{grid-auto-columns:84%}' +
-      '.lka-tira{gap:12px;margin-right:-16px;padding-right:16px;scroll-snap-type:x mandatory}.lka .lka-look{flex:0 0 70%}.lkh .lka-tira{scroll-padding:0}' +
+    '@media(max-width:767px){.lk-in{padding:0 16px}.lkh{padding-top:44px}.lkh-cab{margin-bottom:16px}.lkh-cab h2{font-size:24px}.lkh .lka-tira{grid-auto-columns:100%}' +
+      // un look entero por vez, sin el siguiente cortado
+      '.lka-tira{gap:16px;margin:0 -16px;padding:0 16px;scroll-padding:0 16px;scroll-snap-type:x mandatory}.lka-look{scroll-snap-stop:always}.lka .lka-look{flex:0 0 100%}' +
       '.lka-arriba{padding:36px 0 20px;margin-top:44px}.lka-looks{padding-bottom:40px}.lka-sola{padding:36px 0 40px}.lka-cab img{height:44px}.lka-todo{padding:0 24px}.lka-pre img{height:44px}.lka-pre h2{font-size:24px}.lka-video{padding:0 16px 20px}' +
       '.lka-panel{width:100%;margin:auto 0 0;height:auto;max-height:88dvh}}' +
-    '@media(prefers-reduced-motion:reduce){.lka-ver{transition:none}}';
+    '@media(prefers-reduced-motion:reduce){.lka-ver,.lka-pun i{transition:none}}';
 
   var prods = {}, elegido = {}, abierto = null, ocupado = false, panel, grupos = [];
   Object.keys(PRENDAS).forEach(function (c) {
@@ -178,6 +183,7 @@
         b.querySelector('.lka-sin').textContent = 'Sin interés. Total ' + plata(total);
       });
       g.raiz.style.display = quedan ? '' : 'none';
+      g.mover();
     });
   }
 
@@ -365,8 +371,44 @@
   function boton(i, arriba) {
     return '<button type="button" class="lka-look" data-look="' + i + '">' + arriba + '<span class="lka-que"></span><span class="lka-cuo"></span><span class="lka-sin"></span><span class="lka-ver">COMPRAR LOOK</span></button>';
   }
+  // Flechas y puntos de una tira. Devuelve la función que los actualiza.
+  function carrusel(tira) {
+    var car = document.createElement('div'), pun = document.createElement('div'), fl = {};
+    car.className = 'lka-car'; tira.parentNode.insertBefore(car, tira); car.appendChild(tira);
+    [['ant', 'Look anterior', 'M15 5l-7 7 7 7', -1], ['sig', 'Look siguiente', 'M9 5l7 7-7 7', 1]].forEach(function (x) {
+      var b = fl[x[0]] = document.createElement('button');
+      b.type = 'button'; b.className = 'lka-fl ' + x[0]; b.hidden = true; b.setAttribute('aria-label', x[1]);
+      b.innerHTML = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + x[2] + '"/></svg>';
+      b.addEventListener('click', function () {
+        var v = visibles(), k = v[Math.max(0, Math.min(v.length - 1, actual(v) + x[3]))];
+        if (k) tira.scrollTo({ left: k.offsetLeft - v[0].offsetLeft, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      });
+      car.appendChild(b);
+    });
+    pun.className = 'lka-pun'; pun.setAttribute('aria-hidden', 'true'); car.appendChild(pun);
+    function visibles() { return [].filter.call(tira.children, function (c) { return !c.hidden; }); }
+    function actual(v) {
+      var n = 0;
+      v.forEach(function (c, i) { if (Math.abs(c.offsetLeft - v[0].offsetLeft - tira.scrollLeft) < Math.abs(v[n].offsetLeft - v[0].offsetLeft - tira.scrollLeft)) n = i; });
+      return n;
+    }
+    function mover() {
+      var v = visibles(), sobra = tira.scrollWidth - tira.clientWidth, n = actual(v), foto = v[0] && v[0].firstElementChild;
+      fl.ant.hidden = sobra < 8 || tira.scrollLeft < 8;
+      fl.sig.hidden = sobra < 8 || tira.scrollLeft > sobra - 8;
+      if (foto) fl.ant.style.top = fl.sig.style.top = foto.offsetHeight / 2 + 'px';
+      pun.hidden = sobra < 8 || !v[1] || v[0].offsetWidth < tira.clientWidth * .8;   // solo de a un look
+      if (pun.children.length !== v.length) pun.innerHTML = v.map(function () { return '<i></i>'; }).join('');
+      [].forEach.call(pun.children, function (p, i) { p.className = i === n ? 'on' : ''; });
+    }
+    tira.addEventListener('scroll', mover, { passive: true });
+    window.addEventListener('resize', mover);
+    if ('ResizeObserver' in window) new ResizeObserver(mover).observe(tira);
+    return mover;
+  }
   function grupo(raiz, looks) {
     var g = { raiz: raiz, looks: looks, tira: raiz.querySelector('.lka-tira') };
+    g.mover = carrusel(g.tira);
     grupos.push(g);
     raiz.addEventListener('click', function (e) {
       var b = e.target.closest('[data-look]');
