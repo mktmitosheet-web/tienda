@@ -68,9 +68,9 @@
       ["Rodados", [["Monopatines", D + "rodados/monopatines/"], ["Rollers y patines", D + "rodados/roller-patines/"], ["Bicicletas", D + "rodados/bicicletas/"], ["Triciclos", D + "rodados/triciclos/"]]],
       ["Nieve y tecnología", [["Snow", D + "snow/"], ["Térmicas", D + "snow/termicas-ch906/"], ["Accesorios GoPro", D + "tecnologia/accesorios-gopro/"], ["Ver todo deportes", D]]]
     ] },
-    { t: "Promos", promo: true, foto: ["promos/boxers.jpg", "Boxers 5x4", A + "boxers/5x4-vtunw/"], cols: [
-      ["Llevá más, pagá menos", [["Remeras 4x3 hombre", H + "remeras-ynyro/4x3-uyriu/"], ["Remeras 4x3 niños", N + "remeras2/4x3-1jj08/"], ["Boxers 5x4", A + "boxers/5x4-vtunw/"]]],
-      ["Pagos y envíos", [["Formas de pago", "/formas-de-pago/"], ["Envíos", "/politicadeenvios/"]]]
+    { t: "Promos", promo: true, foto: ["", "Todos los descuentos", "/sale/"], cols: [
+      ["Con descuento", [["Todos los descuentos", "/sale/"], ["Calzado", "/sale/?ver=calzado"], ["Ropa", "/sale/?ver=ropa"], ["Accesorios y deportes", "/sale/?ver=accesorios"]]],
+      ["Llevá más, pagá menos", [["Remeras 4x3 hombre", H + "remeras-ynyro/4x3-uyriu/"], ["Remeras 4x3 niños", N + "remeras2/4x3-1jj08/"], ["Boxers 5x4", A + "boxers/5x4-vtunw/"]]]
     ] }
   ];
   var AYUDA = [["Sucursales", "/nuestrassucursales/"], ["Cambios", "/politica-de-devolucion/"], ["Preguntas frecuentes", "/preguntasfrecuentes/"], ["Mi cuenta", "/account/login/"]];
@@ -85,6 +85,7 @@
   // Foto que se muestra al pasar por cada categoría (de un producto de la tienda). Si una categoría no está acá, o la foto ya no existe, se usa la de su primer producto
   var CDN = "https://acdn-us.mitiendanube.com/stores/001/245/791/products/";
   var FOTOS = {
+    "/sale/": "251fe71b-263d-4725-b980-7cd99f17d326-9c32bd029653e6a5f717791125586439",
     "/hombre1/remeras-ynyro/estandar-14y1t/": "a3f184bc-2b47-4c58-bd33-1e0e014e577d-590dd957a108547dc717404136096532",
     "/hombre1/remeras-ynyro/boxy-oqk4s/": "a09dd742-fbad-40fa-bde2-81728690b4ee-b4d22c4e82ff20f34817975077137741",
     "/nino/trajes-de-bano1/uv-1nxfk/": "ce776007-9c11-4529-803c-fc20f28d8c8e-4d76a90ce23505974917973772223984",
@@ -241,7 +242,7 @@
         c[1] = c[1].filter(function (l) { var p = ruta(l[1]); usadas[p] = 1; if (!actuales[p] && otra(p) && actuales[otra(p)]) l[1] = p = otra(p); return !esCategoria(p) || actuales[p]; });
       });
       if (s.cols) s.cols = s.cols.filter(function (c) { return c[1].length; });
-      if (s.foto && !actuales[ruta(s.foto[2])]) s.foto = null;
+      if (s.foto && esCategoria(ruta(s.foto[2])) && !actuales[ruta(s.foto[2])]) s.foto = null;
     });
     Object.keys(actuales).forEach(function (p) {
       if (usadas[p]) return;
@@ -445,6 +446,58 @@
     limpiar(); new MutationObserver(limpiar).observe(grilla, { childList: true });
   }
 
+  /* Página de descuentos (/sale/): muestra solo lo que tiene el precio rebajado en este momento.
+     1. De la categoría SALE oculta lo que no tiene descuento. 2. Suma los rebajados que no están en SALE:
+     los busca por código (REBAJADOS = código:id) y los muestra solo si siguen con descuento.
+     Lo que se cargue en SALE con precio rebajado aparece solo, sin tocar esta lista. */
+  var REBAJADOS = "TH010004:383849991 CN265101:383825969 CN263103:383825756 CN263101:383825545 CN169701:383825119 CN169104:383824926 CN165701:383824712 CN162109:383824612 CN162105:383824585 CN159105:383824334 CN269101:382517612 CN265601:382517597 CN263701:382517577 CN263102:382517552 CN262103:382517524 CN262102:382517507 CN262101:382517474 CN169105:382517459 VK252101:378016995 RU152105:378016967 ZH252101:359758070 VK152112:359741148 CN169101:359717313 CN152110:359716843 PT017209:358746252 CN162103:342861451 RK241106:342760951 TH020026:342689262 CF169612:339424679 CF252101:325301122 MI241402:320886980 NB041140:305576103 VS041114:304951096 VS041108:304950954 NB041141:304949495 RY241405:299867546 RU231404:295312794 MA221408:295304533 LE041183:295304083 KA039004:295303694 FN041208:295237667 CO071502:295045476 BG094102:294978474 FR034004:283550912 DM051704:281263862 DM051706:280142365 TH010005:277338895 VS051268:276277137 CF152101:273278610 VS051219:273170059 VS131102:272110343 VS051110:256531215 FR024002:253507146 FR012003:253507080 PT017207:247561780 FR024001:240055889 VS041137:238149052 NB041145:238148458 FR025011:234734224 FR023003:234732235 FR022004:234731274 QX031241:225530814 QX031240:224969232 CF017201:221970894 CA01304C:219843702 TH020025:215521115 GP090712:215520092 GP090710:215520081 GP080825:215520077 GP070730:215520072 GP070715:215520069 CF017002:215517713 CF017001:215517710 GP030704:194177961 GP020711:194177922 GP020710:186373128 PT017208:180424452 PT017206:180424428 PT017205:180424423 PT017204:180424417 PT017203:180424408 PT017201:180424398 CJ102201:178807247 TH020231:176480615";
+  var TIPOS = { calzado: /^(zapat|borceg|sandal|ojota|chancl|crocs|bota)/, ropa: /^(jean|camp|camis|remer|berm|falda|poller|top\b|chaleco|pantal|buzo|muscul|short|vestid|jogg|corpi|bombach|bikini|parka)/ };
+  function soloDescuentos() {
+    if (ruta(location.pathname) !== "/sale/") return;
+    var grilla = document.querySelector(".js-product-table"), par = new URLSearchParams(location.search), ver = par.get("ver") || "", orden = par.get("sort_by") || "";
+    if (!grilla) return;
+    var hay = {}, cola = null, activos = 0, fallas = 0, aviso = el("div", "mn-marca"), cont = [].filter.call(document.querySelectorAll(".visible-when-content-ready"), function (c) { return !c.children.length && /^\s*\d+ productos?\s*$/.test(c.textContent); });
+    grilla.parentNode.insertBefore(aviso, grilla.nextSibling);
+    function plata(x, sel) { var n = x.querySelector(sel); return n && n.style.display !== "none" ? parseFloat(n.textContent.replace(/[^\d,]/g, "").replace(",", ".")) || 0 : 0; }
+    function sirve(x) {
+      var n = ((x.querySelector(".js-item-name") || x).textContent).trim().toLowerCase(), tipo = TIPOS.calzado.test(n) ? "calzado" : TIPOS.ropa.test(n) ? "ropa" : "accesorios";
+      return plata(x, ".js-compare-price-display") > plata(x, ".js-price-display") && (!ver || ver === tipo);
+    }
+    function propios() {
+      var saco = 0;
+      grilla.querySelectorAll(".js-item-product[data-product-id]").forEach(function (x) {
+        var id = x.getAttribute("data-product-id"); if (hay[id]) return;
+        hay[id] = 1; if (!sirve(x)) { x.style.setProperty("display", "none", "important"); saco++; }
+      });
+      cont.forEach(function (c) { if (c.textContent && !cola) c.textContent = ""; });
+      if (saco) setTimeout(function () { window.dispatchEvent(new Event("scroll")); }, 300);
+      if (!cola && grilla.querySelector(".last-page")) {
+        cola = REBAJADOS.split(" ").map(function (r) { return r.split(":"); }).filter(function (r) { return !hay[r[1]]; });
+        window.addEventListener("scroll", seguir, { passive: true }); seguir(); seguir(); seguir();
+      }
+    }
+    function poner(x) {
+      var y = document.importNode(x, true), antes = null, p = plata(y, ".js-price-display"), s = orden === "price-ascending" ? 1 : orden === "price-descending" ? -1 : 0;
+      y.classList.add("is-inViewport");
+      if (s) antes = [].filter.call(grilla.children, function (o) { return o.matches(".js-item-product") && o.style.display !== "none" && s * (plata(o, ".js-price-display") - p) > 0; })[0] || null;
+      grilla.insertBefore(y, antes);
+    }
+    function seguir() {   // de a pocos códigos, hasta 3 pedidos a la vez, a medida que se baja
+      if (activos > 2 || !cola) return;
+      if (!cola.length) { if (!activos) { aviso.textContent = ""; var n = [].filter.call(grilla.querySelectorAll(".js-item-product[data-product-id]"), function (x) { return x.style.display !== "none"; }).length; cont.forEach(function (c) { c.textContent = n + (n === 1 ? " producto" : " productos"); }); if (!n) aviso.textContent = "No hay productos con descuento en esta sección."; } return; }
+      if (!orden && aviso.getBoundingClientRect().top > window.innerHeight + 1400) return;
+      var g = cola.splice(0, POR), q = new URLSearchParams(location.search); activos++; aviso.textContent = "Cargando más descuentos…";
+      ["prueba", "ver", "mpage", "page"].forEach(function (k) { q.delete(k); }); q.set("q", g.map(function (r) { return r[0]; }).join(" "));
+      fetch("/search/?" + q).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+        var d = new DOMParser().parseFromString(h, "text/html");
+        g.forEach(function (r) { var x = d.querySelector('.js-product-table .js-item-product[data-product-id="' + r[1] + '"]'); if (x && !hay[r[1]]) { hay[r[1]] = 1; if (sirve(x)) poner(x); } });
+        fallas = 0;
+      }).catch(function () { if (++fallas < 6) cola = cola.concat(g); }).then(function () { setTimeout(function () { activos--; seguir(); }, fallas ? 2000 * fallas : 150); });
+    }
+    propios(); new MutationObserver(propios).observe(grilla, { childList: true });
+  }
+  var POR = 2;   // códigos por pedido
+
   /* Página de una categoría repetida: agrega al final los productos de su pareja (respeta orden y filtros elegidos) */
   function juntar() {
     var aca = ruta(location.pathname), par = otra(aca), grilla = document.querySelector(".js-product-table"), corte = CORTES[aca];
@@ -469,6 +522,6 @@
     }
   }
 
-  function seguro() { try { iniciar(); if (document.documentElement.classList.contains("mn-si")) { soloMarca(); juntar(); } } catch (e) { document.documentElement.classList.remove("mn-si"); document.querySelectorAll(".mn").forEach(function (x) { x.remove(); }); if (window.console) console.warn("[tienda] menu-nuevo:", e); } }
+  function seguro() { try { iniciar(); if (document.documentElement.classList.contains("mn-si")) { soloMarca(); soloDescuentos(); juntar(); } } catch (e) { document.documentElement.classList.remove("mn-si"); document.querySelectorAll(".mn").forEach(function (x) { x.remove(); }); if (window.console) console.warn("[tienda] menu-nuevo:", e); } }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", seguro); else seguro();
 })();
