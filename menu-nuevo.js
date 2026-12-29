@@ -45,11 +45,11 @@
     ] },
     { t: "Calzado", u: C, foto: ["", "Ojotas de hombre", C + "chanclas-ojotas/hombre7/"], cols: [
       ["Destacados", [["Lo nuevo", C + NUEVO], ["Ver todo calzado", C]]],
+      ["Zapatillas por marca", [["Vans", C + "zapatillas/vans2/"], ["Converse", C + "zapatillas/converse1/"], ["Adidas", C + "zapatillas/adidas1/"], ["47 Street", C + "zapatillas/47-street2/"], ["Freeday", C + "zapatillas/freeday1/"], ["Captain Fin", C + "zapatillas/captain-fin-z5zh3/"], ["New Balance", C + "zapatillas/new-balance-1oow0/"], ["Lacoste", C + "zapatillas/lacoste-1p5l7/"], ["Reef", C + "zapatillas/reef/"]]],
       ["Ojotas y chanclas", [["Hombre", C + "chanclas-ojotas/hombre7/"], ["Mujer", C + "chanclas-ojotas/mujer5/"], ["Niños", C + "chanclas-ojotas/nino5/"], ["Crocs", C + "crocs/"]]],
       ["Zapatillas", [["Todas las zapatillas", C + "zapatillas/"], ["Zapatillas de niño", C + "zapatillas-de-nino/"]]],
       ["Borcegos", [["Dr. Martens", C + "borcegos/dr-martens1/"], ["Todos los borcegos", C + "borcegos/"]], ABAJO],
-      ["Cuidado", [["Limpieza y cordones", C + "limpiador-shoter/"]], ABAJO],
-      ["Zapatillas por marca", [["Vans", C + "zapatillas/vans2/"], ["Converse", C + "zapatillas/converse1/"], ["Adidas", C + "zapatillas/adidas1/"], ["47 Street", C + "zapatillas/47-street2/"], ["Freeday", C + "zapatillas/freeday1/"], ["Captain Fin", C + "zapatillas/captain-fin-z5zh3/"], ["New Balance", C + "zapatillas/new-balance-1oow0/"], ["Lacoste", C + "zapatillas/lacoste-1p5l7/"], ["Reef", C + "zapatillas/reef/"]]]
+      ["Cuidado", [["Limpieza y cordones", C + "limpiador-shoter/"]], ABAJO]
     ] },
     { t: "Marcas", logos: [
       ["Captain Fin", b("captain fin"), "logo-captain-fin.png"], ["Zimith", b("zimith"), "logo-zimith.png"], ["Vans", b("vans"), "logo-vans.png"], ["Rusty", b("rusty"), "logo-rusty.png"], ["Reef", b("reef"), "logo-reef.png"],
