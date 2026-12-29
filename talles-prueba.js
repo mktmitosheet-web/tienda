@@ -111,27 +111,27 @@
 
   var CSS =
     ".ar-globo{display:none!important}" +   // globito de la versión actual
-    // Botones de talle todos iguales: 5 por fila en el celular, 60 px de ancho en PC. El elegido, en negro.
+    // Botones de talle todos iguales: 6 por fila en el celular, 50 px de ancho en PC. El elegido, en negro.
     ".js-product-variants-group[data-ar2-listo]{display:flex;flex-wrap:wrap;gap:8px}" +
     ".js-product-variants-group[data-ar2-listo]>:not(.js-insta-variant){flex:0 0 100%}" +
-    ".js-product-variants-group[data-ar2-listo]>.js-insta-variant{box-sizing:border-box;flex:0 0 calc((100% - 32px)/5);" +
-      "min-width:0!important;height:50px!important;margin:0!important;padding:0!important;display:flex!important;" +
-      "align-items:center;justify-content:center;border-radius:7px;font-size:16px;font-weight:600;white-space:nowrap}" +
+    ".js-product-variants-group[data-ar2-listo]>.js-insta-variant{box-sizing:border-box;flex:0 0 calc((100% - 40px)/6);" +
+      "min-width:0!important;height:40px!important;margin:0!important;padding:0!important;display:flex!important;" +
+      "align-items:center;justify-content:center;border-radius:6px;font-size:14px;font-weight:600;white-space:nowrap}" +
     ".js-product-variants-group[data-ar2-listo]>.js-insta-variant.selected{background:#111!important;border-color:#111!important}" +
     ".js-product-variants-group[data-ar2-listo]>.js-insta-variant.selected *{color:#fff!important}" +
-    ".js-product-variants-group[data-ar2-listo] .ar2-otro{font-size:13px}" +
-    "@media(min-width:768px){.js-product-variants-group[data-ar2-listo]{gap:10px}" +
-      ".js-product-variants-group[data-ar2-listo]>.js-insta-variant{flex-basis:60px}}" +
-    ".ar2-globo{position:absolute;z-index:9999;display:flex;align-items:center;gap:10px;background:#111;color:#fff;" +
-      "border-radius:6px;padding:8px 11px;box-shadow:0 2px 8px rgba(0,0,0,.25);font-family:inherit;white-space:nowrap;" +
+    ".js-product-variants-group[data-ar2-listo] .ar2-otro{font-size:11px}" +
+    "@media(min-width:768px){.js-product-variants-group[data-ar2-listo]{gap:8px}" +
+      ".js-product-variants-group[data-ar2-listo]>.js-insta-variant{flex-basis:50px}}" +
+    ".ar2-globo{position:absolute;z-index:9999;display:flex;align-items:center;gap:8px;background:#111;color:#fff;" +
+      "border-radius:6px;padding:6px 9px;box-shadow:0 2px 8px rgba(0,0,0,.25);font-family:inherit;white-space:nowrap;" +
       "pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s}" +
     ".ar2-globo.ar2-visible{opacity:1;transform:translateY(0)}" +
     ".ar2-globo:after{content:'';position:absolute;left:var(--ar2-flecha,50%);bottom:-4px;margin-left:-4px;" +
       "border:4px solid transparent;border-bottom:0;border-top-color:#111}" +
-    ".ar2-globo-main{text-align:center;padding-right:10px;border-right:1px solid rgba(255,255,255,.35)}" +
-    ".ar2-globo-num{display:block;font-size:22px;font-weight:800;line-height:1}" +
-    ".ar2-globo-lbl{display:block;font-size:10px;font-weight:700;letter-spacing:.3px;margin-top:2px}" +
-    ".ar2-globo-otros{font-size:13px;line-height:1.4;font-weight:600}";
+    ".ar2-globo-main{text-align:center;padding-right:8px;border-right:1px solid rgba(255,255,255,.35)}" +
+    ".ar2-globo-num{display:block;font-size:18px;font-weight:800;line-height:1}" +
+    ".ar2-globo-lbl{display:block;font-size:9px;font-weight:700;letter-spacing:.3px;margin-top:2px}" +
+    ".ar2-globo-otros{font-size:12px;line-height:1.4;font-weight:600}";
 
   var guiaPorProducto = {};   // id de producto -> archivo de imagen de su guía Pocket
   var globo = null, botonActivo = null, pendiente = false;
