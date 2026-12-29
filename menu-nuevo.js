@@ -407,6 +407,41 @@
     window.addEventListener("scroll", seguir, { passive: true }); seguir();
   }
 
+  /* Página de una marca (es una búsqueda): deja solo los productos de esa marca.
+     Vale la primera marca que aparece en el nombre; si el nombre no trae ninguna, decide el código (RF... = Reef). */
+  var MARCAS = {
+    "captain fin": [/\bcaptain\s+fin\b/, /^C[FBJWC]\d/], "zimith": [/\bzimi+th\b/, /^Z[HNCG]\d/], "vans": [/\bvans\b/, /^VS\d/], "rusty": [/\brusty\b/, /^R[YUGJ]\d/], "reef": [/\breef\b/, /^RF\d/],
+    "converse": [/\bconverse\b/, /^C([VA]\d|\d)/], "adidas": [/\badidas\b/, /^AD/], "billabong": [/\bbillabong\b/, /^BG\d/], "lacoste": [/\blacoste\b/, /^LE\d/], "47 street": [/\b47\s*street\b/, /^47\d/],
+    "freeday": [/\bfreeday\b/, /^FR\d/], "vulk": [/\bvulk\b/, /^VK\d/], "element": [/\belement\b/, /^ET\d/], "crocs": [/\bcrocs\b/, /^CO\d/], "havaianas": [/\bhavaianas?\b/, /^HA\d/], "stark": [/\bstark\b/, /^KA\d/],
+    "new balance": [/\bnew\s+balance\b/, /^NB\d/], "woodoo": [/\bwoodoo\b/, /^WO\d/], "pro-tec": [/\bpro[\s-]*tec\b/, /^BD\d/], "tech deck": [/\btech\s+deck\b/, /^$/]
+  };
+  function marcaDe(nombre) {
+    var n = nombre.toLowerCase(), cual = "", pos = Infinity, m, cod;
+    for (m in MARCAS) { var i = n.search(MARCAS[m][0]); if (i > -1 && i < pos) { pos = i; cual = m; } }
+    if (cual) return cual;
+    cod = (nombre.match(/\(\s*([A-Z0-9]+)\s*\)\s*$/i) || [])[1] || "";
+    for (m in MARCAS) if (MARCAS[m][1].test(cod.toUpperCase())) return m;
+    return "";
+  }
+  function soloMarca() {
+    if (!/^\/search\/?$/.test(location.pathname)) return;
+    var q = (new URLSearchParams(location.search).get("q") || "").trim().toLowerCase().replace(/\s+/g, " "), grilla = document.querySelector(".js-product-table");
+    if (!MARCAS[q] || !grilla) return;
+    var cont = [].filter.call(document.querySelectorAll(".visible-when-content-ready"), function (c) { return !c.children.length && /^\s*\d+ productos?\s*$/.test(c.textContent); });
+    function limpiar() {
+      var quedan = 0, saco = 0;
+      grilla.querySelectorAll(".js-item-product[data-product-id]").forEach(function (x) {
+        var nom = x.querySelector(".js-item-name");
+        if (nom && !x.hasAttribute("data-mn-m")) { x.setAttribute("data-mn-m", marcaDe(nom.textContent.trim())); if (x.getAttribute("data-mn-m") !== q) { x.style.setProperty("display", "none", "important"); saco++; } }
+        if (x.style.display !== "none") quedan++;
+      });
+      var txt = grilla.querySelector(".last-page") ? quedan + (quedan === 1 ? " producto" : " productos") : "";
+      cont.forEach(function (c) { if (c.textContent !== txt) c.textContent = txt; });
+      if (saco) setTimeout(function () { window.dispatchEvent(new Event("scroll")); }, 300);   // si se ocultaron, que siga cargando
+    }
+    limpiar(); new MutationObserver(limpiar).observe(grilla, { childList: true });
+  }
+
   /* Página de una categoría repetida: agrega al final los productos de su pareja (respeta orden y filtros elegidos) */
   function juntar() {
     var aca = ruta(location.pathname), par = otra(aca), grilla = document.querySelector(".js-product-table"), corte = CORTES[aca];
@@ -431,6 +466,6 @@
     }
   }
 
-  function seguro() { try { iniciar(); if (document.documentElement.classList.contains("mn-si")) juntar(); } catch (e) { document.documentElement.classList.remove("mn-si"); document.querySelectorAll(".mn").forEach(function (x) { x.remove(); }); if (window.console) console.warn("[tienda] menu-nuevo:", e); } }
+  function seguro() { try { iniciar(); if (document.documentElement.classList.contains("mn-si")) { soloMarca(); juntar(); } } catch (e) { document.documentElement.classList.remove("mn-si"); document.querySelectorAll(".mn").forEach(function (x) { x.remove(); }); if (window.console) console.warn("[tienda] menu-nuevo:", e); } }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", seguro); else seguro();
 })();
