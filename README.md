@@ -19,6 +19,7 @@ solo queda esta línea, que carga todo lo demás:
 | `stock-locales-v2.js` | **Activo desde 21/12/2026.** Botón "Ver stock en locales" en la página de producto (consulta a Hub Mito), con recuadro de borde e ícono rojo para que se note. Los cambios del stock en locales se hacen en este archivo. |
 | `stock-locales.js` | Versión anterior (botón entre dos rayitas). Ya no se carga; queda por si hay que volver atrás. |
 | `talles.js` | Talle argentino en los botones de talle, globito y carrito (guías Pocket). **Excepción: no se carga con `cargador.js`, va pegado en Tiendanube** (ver abajo). Guarda en el navegador qué guía tiene cada producto. |
+| `talles-prueba.js` | **En PRUEBA (29/12/2026).** Versión nueva de `talles.js`: botones de talle iguales, el elegido en negro y globito más grande con lo que trae la guía. Se monta encima del `talles.js` pegado en Tiendanube. Al aprobarla se pega la versión nueva allá y se borra este archivo. |
 | `envio-gratis.js` | Etiqueta "Envío gratis" a partir de un precio mínimo (`MINIMO`). |
 | `comprar-ahora.js` | Recuadro + botón "Comprar ahora" al pasar el mouse por las tarjetas (PC). |
 | `barra-fija.js` | Barra fija "Comprar ahora" abajo en el celular (botón rojo desde 21/12/2026) + carrito al 85%. |

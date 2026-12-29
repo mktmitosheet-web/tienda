@@ -35,6 +35,7 @@
   ];
 
   var PRUEBA = [
+    "talles-prueba.js"  // Talles nuevos: botones iguales, elegido en negro, globito más grande (29/12/2026)
   ];
 
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
