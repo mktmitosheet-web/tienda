@@ -36,6 +36,7 @@
   ];
 
   var PRUEBA = [
+    "menu-nuevo.js"      // Menú nuevo (29/12/2026), con las categorías de Dragon. Para activarlo: pasarlo a ACTIVOS
   ];
 
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
