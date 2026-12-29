@@ -37,6 +37,7 @@
   ];
 
   var PRUEBA = [
+    "promo-shoter.js"  // Cartel "Kit Shoter con 10% OFF llevando estas zapas" en la ficha de zapatillas (en prueba desde 29/12/2026). PASAR A ACTIVOS SOLO CON LA PROMO CROSS SELLING CREADA
   ];
 
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
