@@ -21,20 +21,21 @@
   var MENU = [
     { t: "Hombre", u: H, foto: ["looks-home/remera-escape.jpg", "Remeras 4x3", H + "remeras-ynyro/4x3-uyriu/"], cols: [
       ["Destacados", [["Lo nuevo", H + NUEVO], ["Remeras 4x3", H + "remeras-ynyro/4x3-uyriu/"], ["Active", "/activewear"], ["Ver todo hombre", H]]],
-      ["Ropa", [["Remeras", H + "remeras-ynyro/"], ["Remeras oversize", H + "remeras-ynyro/oversize-mgwy4/"], ["Remeras manga larga", H + "remeras-ynyro/mangas-largas-12veo/"], ["Más manga larga", H + "remeras-manga-larga-e6uuv/"],
-        ["Chombas", H + "remeras-ynyro/chombas-1bdiz/"], ["Más chombas", H + "chombas-h6r7r/"], ["Musculosas", H + "musculosas-fg3km/"], ["Más musculosas", H + "remeras-ynyro/musculosas-om1xu/"], ["Camisas", H + "camisas/"], ["Buzos", H + "buzos1/"], ["Camperas y abrigos", H + "abrigos/"]]],
-      ["Pantalones y baño", [["Bermudas y shorts", H + "pants-short1/bermudas-short/"], ["Jeans", H + "pants-short1/jeans1/"], ["Pantalones", H + "pants-short1/pantalones2/"], ["Cargo", H + "pants-short1/cargo1/"], ["Joggings", H + "pants-short1/jogging-jogger1/"], ["Shorts de baño", H + "trajes-de-bano/shorts-de-bano/"], ["Híbridos", H + "trajes-de-bano/hibridas/"], ["Remeras UV", H + "trajes-de-bano/uv/"]]],
+      ["Indumentaria", [["Remeras", H + "remeras-ynyro/"], ["Remeras oversize", H + "remeras-ynyro/oversize-mgwy4/"], ["Remeras manga larga", H + "remeras-ynyro/mangas-largas-12veo/"], 
+        ["Chombas", H + "remeras-ynyro/chombas-1bdiz/"], ["Musculosas", H + "musculosas-fg3km/"], ["Camisas", H + "camisas/"], ["Buzos", H + "buzos1/"], ["Camperas y abrigos", H + "abrigos/"],
+        ["Bermudas y shorts", H + "pants-short1/bermudas-short/"], ["Jeans", H + "pants-short1/jeans1/"], ["Pantalones", H + "pants-short1/pantalones2/"], ["Cargo", H + "pants-short1/cargo1/"], ["Joggings", H + "pants-short1/jogging-jogger1/"], ["Boardshorts", H + "trajes-de-bano/shorts-de-bano/"], ["Híbridos", H + "trajes-de-bano/hibridas/"], ["Remeras UV", H + "trajes-de-bano/uv/"]]],
       ["Calzado y accesorios", [["Zapatillas", C + "zapatillas/"], ["Ojotas de hombre", C + "chanclas-ojotas/hombre7/"], ["Gorras", A + "gorras/"], ["Boxers", A + "boxers/"], ["Medias", A + "medias/"], ["Billeteras", A + "billeteras/hombre2/"], ["Mochilas", A + "mochilas/"], ["Riñoneras", A + "rinoneras-bandoleras/"]]]
     ] },
     { t: "Mujer", u: M, foto: ["looks-home/corpino-cedar.jpg", "Trajes de baño", M + "trajes-de-bano-1nrl4/"], cols: [
       ["Destacados", [["Lo nuevo", M + NUEVO], ["Trajes de baño", M + "trajes-de-bano-1nrl4/"], ["Vestidos", M + "vestidos/"], ["Ver todo mujer", M]]],
-      ["Ropa", [["Remeras", M + "remeras/mangas-cortas1/"], ["Tops y musculosas", M + "remeras/tops-musculosas/"], ["Manga larga", M + "remeras/mangas-largas-ut2zy/"], ["Camisas", M + "camisas-98yel/"], ["Buzos", M + "buzos-9k5oj/"], ["Camperas y abrigos", M + "abrigos-1mqvf/"]]],
-      ["Pantalones y polleras", [["Shorts y bermudas", M + "pants-short/bermudas-short1/"], ["Polleras", M + "pants-short/polleras/"], ["Jeans", M + "pants-short/jeans/"], ["Todos los pantalones", M + "pants-short/"]]],
+      ["Indumentaria", [["Remeras", M + "remeras/mangas-cortas1/"], ["Tops y musculosas", M + "remeras/tops-musculosas/"], ["Manga larga", M + "remeras/mangas-largas-ut2zy/"], ["Camisas", M + "camisas-98yel/"], ["Buzos", M + "buzos-9k5oj/"], ["Camperas y abrigos", M + "abrigos-1mqvf/"],
+        ["Shorts y bermudas", M + "pants-short/bermudas-short1/"], ["Polleras", M + "pants-short/polleras/"], ["Jeans", M + "pants-short/jeans/"], ["Todos los pantalones", M + "pants-short/"]]],
       ["Calzado y accesorios", [["Zapatillas", C + "zapatillas/"], ["Ojotas de mujer", C + "chanclas-ojotas/mujer5/"], ["Borcegos", C + "borcegos/"], ["Carteras", A + "carteras/"], ["Mochilas", A + "mochilas/"], ["Gorras", A + "gorras/"], ["Medias", A + "medias/"]]]
     ] },
     { t: "Niños", u: N, foto: ["promos/remeras-kids.jpg", "Remeras 4x3 kids", N + "remeras2/4x3-1jj08/"], cols: [
       ["Destacados", [["Lo nuevo", N + NUEVO], ["Remeras 4x3", N + "remeras2/4x3-1jj08/"], ["Ver todo niños", N]]],
-      ["Ropa", [["Remeras", N + "remeras2/"], ["Manga larga", N + "remeras2/mangas-largas-13mon/"], ["Musculosas", N + "musculosas-1ewc2/"], ["Más musculosas", N + "remeras2/musculosas-pvdjx/"], ["Shorts y pantalones", N + "pants-short2/"], ["Trajes de baño", N + "trajes-de-bano1/"], ["Buzos", N + "buzos-1gnv4/"], ["Abrigos", N + "abrigos-34sym/"]]],
+      ["Indumentaria", [["Remeras", N + "remeras2/"], ["Manga larga", N + "remeras2/mangas-largas-13mon/"], ["Musculosas", N + "musculosas-1ewc2/"], ["Buzos", N + "buzos-1gnv4/"], ["Abrigos", N + "abrigos-34sym/"],
+        ["Shorts y pantalones", N + "pants-short2/"], ["Trajes de baño", N + "trajes-de-bano1/"]]],
       ["Calzado", [["Zapatillas de niño", C + "zapatillas-de-nino/"], ["Ojotas de niño", C + "chanclas-ojotas/nino5/"], ["Crocs", C + "crocs/"]]],
       ["Para jugar", [["Monopatines", D + "rodados/monopatines/"], ["Rollers", D + "rodados/roller-patines/"], ["Skates completos", D + "skate/skate-completos/"], ["Tech Deck", D + "patinetas-juguetes/fingerboards-tech-deck/"], ["Cartucheras", A + "cartucheras/"]]]
     ] },
@@ -49,13 +50,13 @@
       ["Converse", b("converse"), "logo-converse.svg"], ["Adidas", b("adidas"), "logo-adidas.svg"], ["Billabong", b("billabong"), "logo-billabong.png"], ["Lacoste", b("lacoste"), "logo-lacoste.png"], ["47 Street", b("47 street"), "logo-47-street.png"], ["Freeday", b("freeday"), "logo-freeday.png"], ["Vulk", b("vulk"), "logo-vulk.svg"], ["Element", b("element"), "logo-element.png"], ["Crocs", b("crocs"), "logo-crocs.png"], ["Havaianas", b("havaianas"), "logo-havaianas.png"], ["Stark", b("stark"), "logo-stark.png"]
     ] },
     { t: "Active", u: "/activewear" },
-    { t: "Accesorios", u: A, cols: [
-      ["Para llevar", [["Mochilas", A + "mochilas/"], ["Riñoneras y bandoleras", A + "rinoneras-bandoleras/"], ["Carteras", A + "carteras/"], ["Bolsos y valijas", A + "bolsos-valijas/"], ["Cartucheras", A + "cartucheras/"]]],
-      ["Cabeza", [["Gorras", A + "gorras/"], ["Gorros y cuellitos", A + "gorros-cuellitos/"], ["Pilusos", A + "pilusos/"]]],
+    { t: "Accesorios", u: A, foto: ["", "Mochilas", A + "mochilas/"], cols: [
+      ["Mochilas y bolsos", [["Mochilas", A + "mochilas/"], ["Riñoneras y bandoleras", A + "rinoneras-bandoleras/"], ["Carteras", A + "carteras/"], ["Bolsos y valijas", A + "bolsos-valijas/"], ["Cartucheras", A + "cartucheras/"]]],
+      ["Gorras y gorros", [["Gorras", A + "gorras/"], ["Pilusos", A + "pilusos/"], ["Gorros y cuellitos", A + "gorros-cuellitos/"]]],
       ["Básicos", [["Medias", A + "medias/"], ["Boxers", A + "boxers/"], ["Cintos y pañuelos", A + "cintos-panuelos/"]]],
-      ["Billeteras y relojes", [["Billeteras de hombre", A + "billeteras/hombre2/"], ["Billeteras de mujer", A + "billeteras/mujer/"], ["Relojes", A + "reloj/"], ["Ver todo accesorios", A]]]
+      ["Complementos", [["Relojes", A + "reloj/"], ["Billeteras de hombre", A + "billeteras/hombre2/"], ["Billeteras de mujer", A + "billeteras/mujer/"], ["Ver todo accesorios", A]]]
     ] },
-    { t: "Deportes", u: D, cols: [
+    { t: "Deportes", u: D, foto: ["", "Skates completos", D + "skate/skate-completos/"], cols: [
       ["Skate", [["Skates completos", D + "skate/skate-completos/"], ["Tablas y lijas", D + "skate/tabla-lijas/"], ["Trucks y ruedas", D + "skate/trucks-ruedas/"], ["Longboard", D + "rodados/longboard/"], ["Waveboards", D + "patinetas-juguetes/waveboards/"], ["Protecciones", D + "protecciones/"]]],
       ["Surf", [["Quillas", D + "surf/quillas/"], ["Trajes de neoprene", D + "surf/traje-de-neoprene/"], ["Paddle surf", D + "surf/paddle-surf/"]]],
       ["Rodados", [["Monopatines", D + "rodados/monopatines/"], ["Rollers y patines", D + "rodados/roller-patines/"], ["Bicicletas", D + "rodados/bicicletas/"], ["Triciclos", D + "rodados/triciclos/"]]],
@@ -68,7 +69,112 @@
   ];
   var AYUDA = [["Sucursales", "/nuestrassucursales/"], ["Cambios", "/politica-de-devolucion/"], ["Preguntas frecuentes", "/preguntasfrecuentes/"], ["Mi cuenta", "/account/login/"]];
 
-  // Copias repetidas de una misma categoría y promos: se ocultan solas cuando quedan sin productos
+  // Categorías repetidas en Dragon: en el menú va un solo link y la página muestra juntos los productos de las dos
+  var JUNTAS = [
+    [H + "remeras-ynyro/chombas-1bdiz/", H + "chombas-h6r7r/"],
+    [H + "remeras-ynyro/mangas-largas-12veo/", H + "remeras-manga-larga-e6uuv/"],
+    [H + "musculosas-fg3km/", H + "remeras-ynyro/musculosas-om1xu/"],
+    [N + "musculosas-1ewc2/", N + "remeras2/musculosas-pvdjx/"]
+  ];
+  // Foto que se muestra al pasar por cada categoría (de un producto de la tienda). Si una categoría no está acá, o la foto ya no existe, se usa la de su primer producto
+  var CDN = "https://acdn-us.mitiendanube.com/stores/001/245/791/products/";
+  var FOTOS = {
+    "/activewear/": "6c7ef28b-39cb-4e10-aa23-070a1d757f26-37757931fcc819b19a17640805226318",
+    "/hombre1/": "c78b9b2a-1f59-401b-90b8-71bff4353fe0-276f6a8de3c4a5c83b17908030456082",
+    "/hombre1/remeras-ynyro/4x3-uyriu/": "aa6e2e7c-bee5-4fc8-af6f-9a9aa6472b54-9ab0f33d74f396010a17907797601679",
+    "/hombre1/remeras-ynyro/": "c78b9b2a-1f59-401b-90b8-71bff4353fe0-276f6a8de3c4a5c83b17908030456082",
+    "/hombre1/remeras-ynyro/oversize-mgwy4/": "37c4a1c2-2c9f-4cb2-a198-ba9e6b1fded2-db347e248c7aa8038f17949449992081",
+    "/hombre1/remeras-ynyro/mangas-largas-12veo/": "be18f3f3-0048-4683-b8eb-3e65ea080b2b-02ba98d5248bcfc3fc17813742538749",
+    "/hombre1/remeras-ynyro/chombas-1bdiz/": "d15b484a-939a-46f5-97e7-020be6fa6e16-c7c0260c0dc9cfd3af17963888473203",
+    "/hombre1/musculosas-fg3km/": "9cdae5b4-9f15-47ee-a66c-670c69fda839-5525b4e7b5100f1ab417946641751990",
+    "/hombre1/camisas/": "35c3ebff-d234-4191-a2a8-e804a15f3fcf-ebe47d7cfd80cd7d1717895885637664",
+    "/hombre1/buzos1/": "3e4e49a6-0ff7-4802-9b03-0d6bc8ae4f45-589447eacb744d3a7617851885278370",
+    "/hombre1/abrigos/": "f955a08b-51fc-4a49-8554-5a760617dba5-f5c680af79437bf14817771376157465",
+    "/hombre1/pants-short1/bermudas-short/": "d463349f-ad8c-4429-b082-6499b7fb47f2-96ab9fdb4797c5476717932930668372",
+    "/hombre1/pants-short1/jeans1/": "2992926b-ec52-4272-9177-ba84b0f82537-a58aa1dbec7e8aa19117926024218153",
+    "/hombre1/pants-short1/pantalones2/": "96145580-d510-4b06-8218-1efde8dae7e3-419766276e318961f717931927385108",
+    "/hombre1/pants-short1/cargo1/": "f3b52ecb-d7db-4364-9078-9cc0ee70fbed-76aab7c00a977beeab17931927226241",
+    "/hombre1/pants-short1/jogging-jogger1/": "623f9037-99be-466b-a2d5-702c1bf1205a-bee1c3edaaf316b79117617492919674",
+    "/hombre1/trajes-de-bano/shorts-de-bano/": "1f3164ec-d964-42cc-940d-1a2fa044829a-d30e764623ca4c7e4317860680520822",
+    "/hombre1/trajes-de-bano/hibridas/": "f6b5e04e-fa09-4837-aff0-5284f2339bbc-a11db85598fe03884a17925045943822",
+    "/hombre1/trajes-de-bano/uv/": "cc1c9bee-fbe9-43bf-bd3b-cf7e1d2c6cab-63c32b49085e16227017895727707485",
+    "/calzado/zapatillas/": "69597a81-6c57-4c59-bb22-9f7ab7c2c6a5-56f6c983390c18ec5017635904259235",
+    "/calzado/chanclas-ojotas/hombre7/": "7f4fe9ee-7478-4fc0-83b6-1eeafd3c7857-95e8a18ccb6abe01ea17985533019494",
+    "/accesorios/gorras/": "6f0dd89d-bd9d-47cb-942d-7685f970682a-68336fa8be6a31ac8617823308998052",
+    "/accesorios/boxers/": "5e90f186-7c48-4d94-924e-d17e7719b5a4-532d9fbecaca36efe817585553681435",
+    "/accesorios/medias/": "5cf3c8db-a7a5-4fcb-a3af-7052c15264d7-67a049346475e94b9317771372534119",
+    "/accesorios/billeteras/hombre2/": "78550b4d-b123-4ad3-9869-1bbacaca62e3-564c159ce3fbee2b3117813741393022",
+    "/accesorios/mochilas/": "89846759-3f69-4d54-b14c-e30637551db2-2bf35c3bd11509a19f17533209128833",
+    "/accesorios/rinoneras-bandoleras/": "d17e056d-da4c-41a5-8eef-14e13bf3d82b-578401895e6ff894df17583333341886",
+    "/mujer2/": "75c97fc1-94cd-49d7-ab50-ac8add2c6ba9-904d41811c042cd7a817975365709162",
+    "/mujer2/trajes-de-bano-1nrl4/": "17d56cc9-b317-4dcf-816f-fb1369a99078-2f9c2d37925f7d83a417975365460626",
+    "/mujer2/vestidos/": "75c97fc1-94cd-49d7-ab50-ac8add2c6ba9-904d41811c042cd7a817975365709162",
+    "/mujer2/remeras/mangas-cortas1/": "fbaa02dc-54ac-41a9-8ebe-a5682d24d253-1f1811b69a010e123117964213479929",
+    "/mujer2/remeras/tops-musculosas/": "9dd9931b-d267-4008-8249-829dca709e0c-a28a0f2a3529bde08c17920784962991",
+    "/mujer2/remeras/mangas-largas-ut2zy/": "6de9e417-89c2-4c61-b536-2ae8081b7548-e76ac0107203744a3f17777337044173",
+    "/mujer2/camisas-98yel/": "e8c7ad93-91bc-4b60-a5d7-795b105295f6-07905b60ce73bc41b117583726698172",
+    "/mujer2/buzos-9k5oj/": "22ccba54-388f-40a3-821e-91a62f52e764-ca876584381c0d91d217467358355386",
+    "/mujer2/abrigos-1mqvf/": "f10ea191-745b-452c-b34f-e65a872b4dd3-e74052ff9eaaab220917873500225510",
+    "/mujer2/pants-short/bermudas-short1/": "b2110c00-ffa7-4d58-8a59-4cc8316332b5-bcd09f7742b89f80eb17922570232639",
+    "/mujer2/pants-short/polleras/": "580f11d5-ea72-41c8-876d-310a25fc4642-7284c92c28467b413f17547047390930",
+    "/mujer2/pants-short/jeans/": "a2c59c61-b873-4843-a86b-5dea21cf14fd-fd00bca3bb65ff3eff17922462501532",
+    "/mujer2/pants-short/": "fcdcb520-a279-4ea9-9764-6b2e6462bf6f-7b57f8874ff88f373b17791114866664",
+    "/calzado/chanclas-ojotas/mujer5/": "3f8f47ae-bc7c-4e72-99fa-f7d23322619e-61895fe69339ac3a8917985532161726",
+    "/calzado/borcegos/": "71afe30a-4c3a-4279-9548-ac60322e09a6-88c4ed620e85ae76a517584117024646",
+    "/accesorios/carteras/": "590698a2-f74f-4b99-ba4c-5b0bc7a65323-ca6bac27ead8e1759417495967873963",
+    "/nino/": "ce776007-9c11-4529-803c-fc20f28d8c8e-4d76a90ce23505974917973772223984",
+    "/nino/remeras2/4x3-1jj08/": "2aa3a34f-d251-4f1d-98b4-4447d168e168-bf3a3da44e5c241fe617964265444124",
+    "/nino/remeras2/": "8fe59a1e-f5af-4470-9228-7e290456dd32-8f688a8a631e1cd32417858538384176",
+    "/nino/remeras2/mangas-largas-13mon/": "e15bc18a-c2bd-4d52-8768-16293a2b321c-4c1eb0a6158542922a17584177565262",
+    "/nino/musculosas-1ewc2/": "3699ca01-7457-4580-8ad4-9b28cf435e0d-9c8e78e6a799699eb717859545968964",
+    "/nino/pants-short2/": "dcfabebf-0ec6-4673-8941-a0739ba63475-152e54abbd30f6442c17738682364578",
+    "/nino/trajes-de-bano1/": "25006bb0-54ec-4cda-bf28-074db3b591fe-53b9cd258e34dbffe117973778198225",
+    "/nino/buzos-1gnv4/": "773c40bb-936a-462d-9d31-25cd78941262-14cee31789a19fc57917377305060468",
+    "/nino/abrigos-34sym/": "c6c2f9fc-4981-41fc-babd-690e77d7a018-423ca74cd11c1c403417873503604186",
+    "/calzado/zapatillas-de-nino/": "46aa92a8-2e0a-43e2-96fa-72cc4dfd5f36-24270c68eaa55b0ec317984931900390",
+    "/calzado/chanclas-ojotas/nino5/": "c9d1900d-e2e3-48fa-8fed-21171b315ead-4a2672073a05bc274d17694700624828",
+    "/calzado/crocs/": "43d1b3b7-1cef-4438-b114-cf46366f7a8e-5a27f9042c21aee95217582716537195",
+    "/deporte/rodados/monopatines/": "6ddb9548-2571-4587-84b3-e3c660aec3fd-405887f5592d2d44d217969443715858",
+    "/deporte/rodados/roller-patines/": "074720a1-efff-4833-988a-7e8295ab56f3-68548d193a1c4ae54c17969443468038",
+    "/deporte/skate/skate-completos/": "d3994ce0-a086-461f-91fa-3bc61736d30e-f0a8e31d5bda09b25817974610823810",
+    "/deporte/patinetas-juguetes/fingerboards-tech-deck/": "99fe6121-4e1b-4623-a2d8-a37da01ebee3-c8ba1f630684274d8217861373250674",
+    "/accesorios/cartucheras/": "e981a51b-0a4a-40cc-927f-7c655ecb3bde-c2d88898d375c5572717861419060675",
+    "/calzado/": "5409d8e7-1069-4d25-bd31-b13eeb6dcfec-e36f8c944d03a27f5917541702882044",
+    "/calzado/zapatillas/converse1/": "2092543b-7843-4535-bd67-b72cf71eeda3-143be71b372f2f74d917347938994769",
+    "/calzado/zapatillas/vans2/": "c54d629c-ce15-4705-abd1-6661883fad64-060b38c76762352b0e17873503783696",
+    "/calzado/zapatillas/adidas1/": "69597a81-6c57-4c59-bb22-9f7ab7c2c6a5-56f6c983390c18ec5017635904259235",
+    "/calzado/zapatillas/47-street2/": "8314b0de-7f6c-4c1e-ab5d-35e81fcd20fd-7dc53840cd9b9de3be17946075830107",
+    "/calzado/zapatillas/freeday1/": "5409d8e7-1069-4d25-bd31-b13eeb6dcfec-e36f8c944d03a27f5917541702882044",
+    "/calzado/zapatillas/captain-fin-z5zh3/": "4d731c74-f0e0-4e3e-aa72-50e610d903a7-09847168ca789d455417934006054731",
+    "/calzado/zapatillas/new-balance-1oow0/": "2beaec51-5f88-4ba9-afcc-8f5e2d5aeb70-9e1a8e171181bd585117334988965377",
+    "/calzado/zapatillas/lacoste-1p5l7/": "49d3b804-4b1f-4931-a222-a8cf1abdca56-8fd939ae72cd03603917934052386103",
+    "/calzado/zapatillas/reef/": "2e870683-5413-4d40-8eab-b138c4b8412b-a6467b41562d93538f17532191371947",
+    "/calzado/borcegos/dr-martens1/": "9464c9ed-9266-43ee-86e0-e2bbb25798c4-14a6354d638573e84217459336375600",
+    "/calzado/limpiador-shoter/": "905e4d8b-0f28-4acc-ac78-f99eff659e5a-b52b34f390e176d65a17441613100074",
+    "/accesorios/": "6f0dd89d-bd9d-47cb-942d-7685f970682a-68336fa8be6a31ac8617823308998052",
+    "/accesorios/bolsos-valijas/": "c6e4b479-5a37-4aad-afbc-80c035394f91-99912a127dfdeec85617974525453428",
+    "/accesorios/gorros-cuellitos/": "6cfd3324-13d8-4d49-98aa-e85dc31701cb-8682bcdc5fce3b109017584059154279",
+    "/accesorios/pilusos/": "d33ff65e-2635-44b7-a9ab-9e4de0031bd2-d04587b5eb7fe37c7e17584056493401",
+    "/accesorios/cintos-panuelos/": "73304cda-cb2c-4b81-9c71-3bac81195211-bafd135c21d94a46dd17368112759399",
+    "/accesorios/billeteras/mujer/": "e280419a-42f3-48a1-a8a7-1b3760b47890-7de632f8cd8fbe0fae17368110804061",
+    "/accesorios/reloj/": "6bd5db71-a4a1-4fec-96a5-d422526a9064-2c996dceb7b55dfae017502632520435",
+    "/deporte/": "4ed0b3b0-d1d8-4294-9a01-56b2b99c7186-5c13d640fb0cbbf28917969443194375",
+    "/deporte/skate/tabla-lijas/": "caa64582-6856-45ea-aadc-3fad275b3a97-a20c9c7818921ec30e17276265053323",
+    "/deporte/skate/trucks-ruedas/": "b86db3ad-3be8-4e96-be95-ae2150d15ecc-961194e37d89683e4317276264993594",
+    "/deporte/rodados/longboard/": "9fd06590-4104-46f4-bf7e-d5068fbd5e00-def8de965e7ade8b6b17858539907893",
+    "/deporte/patinetas-juguetes/waveboards/": "ff24bec7-f5fb-4e31-83ff-cf380a425c11-362ac4ff6799dd682c17862100318876",
+    "/deporte/protecciones/": "4ed0b3b0-d1d8-4294-9a01-56b2b99c7186-5c13d640fb0cbbf28917969443194375",
+    "/deporte/surf/quillas/": "aa7ac9f3-f209-423d-8910-35403b0f0194-c8a63a194116f5e9ec17455261602010",
+    "/deporte/surf/traje-de-neoprene/": "01ba21f0-6994-4dcd-bf41-d9c2523127a9-7e6ba93010dc8d9b3017791110597103",
+    "/deporte/surf/paddle-surf/": "d4caf692-5ce8-4a62-9911-fe1ad098c55b-f69af347769792834417932228978159",
+    "/deporte/rodados/bicicletas/": "0e36d167-1c61-41ec-99c4-daa67eeb6104-374f53b2a571d96b1717811320251059",
+    "/deporte/rodados/triciclos/": "29b233e3-d1dd-40e9-8a7b-1f5c1218bf06-0c2522faf897bcbed917864569891830",
+    "/deporte/snow/": "45e0e31d-c139-4236-b428-24096dfa66b9-ca26ae1ddb2d5c44cb17946039255996",
+    "/deporte/snow/termicas-ch906/": "44ac0350-d70f-4b8b-ad62-858a0bf1b2ee-f72f2cc03eb563983317945775329310",
+    "/deporte/tecnologia/accesorios-gopro/": "fad6e7e8-86a9-4882-997b-6ea8dbfc5e52-c33f287e5afe09c0d017791116817809",
+    "/accesorios/boxers/5x4-vtunw/": "1441df80-31f1-48b6-b587-23b360a875d8-759241fc03d5f3ba5217585718030591"
+  };
+  // Repetidas y promos: si se quedan sin productos, el link se oculta (o pasa a la otra de la pareja)
   var PUEDEN_ESTAR_VACIAS = [H + "chombas-h6r7r/", H + "remeras-manga-larga-e6uuv/", H + "remeras-ynyro/musculosas-om1xu/", H + "remeras-ynyro/chombas-1bdiz/", H + "musculosas-fg3km/", N + "remeras2/musculosas-pvdjx/", N + "musculosas-1ewc2/", A + "boxers/5x4-vtunw/"];
   // Categorías que ya existían el 29/12/2026 y no se muestran a propósito (se llega desde "Ver todo" o están vacías)
   var CONOCIDAS = [C + "zapatillas/rusty1/", C + "zapatillas/amerika-sb-dqxx5/", C + "zapatillas/le-coq-nn06a/", C + "zapatillas/qix-zu79t/", C + "zapatillas/vision-street-wear-1vet9/", C + "chanclas-ojotas/",
@@ -89,7 +195,8 @@
     ".mn-panel{position:absolute;left:0;right:0;top:100%;background:#fff;color:#111;box-shadow:0 18px 30px rgba(0,0,0,.18);max-height:calc(100vh - 130px);overflow:auto;display:none}.mn-panel.mn-ver{display:block}" +
     ".mn-int{max-width:1280px;margin:0 auto;padding:30px 40px 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:32px}" +
     ".mn-col b{display:block;font:700 17px/1.2 var(--heading-font,Roboto,sans-serif);margin-bottom:10px;color:#111}.mn-col a{display:block;padding:6px 0;font-size:15px;line-height:1.3;color:#111}.mn-col a:hover,.mn-col a:focus{color:#c80416;text-decoration:underline}" +
-    ".mn-foto{display:block;background:#f1f1f1;align-self:start;max-width:230px}.mn-foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.mn-foto span{display:block;background:#111;color:#fff;font-weight:700;font-size:15px;padding:10px 12px}" +
+    ".mn-doble{grid-column:span 2}.mn-doble .mn-links{columns:2;column-gap:32px}.mn-doble a{break-inside:avoid}" +
+    ".mn-foto{display:block;background:#f1f1f1;align-self:start;max-width:230px}.mn-foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.mn-foto img.mn-prod{object-fit:contain;background:#fff}.mn-foto{border:1px solid #e2e2e2}.mn-foto span{display:block;background:#111;color:#fff;font-weight:700;font-size:15px;padding:10px 12px}" +
     ".mn-logos{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}.mn-logos a{display:flex;align-items:center;justify-content:center;height:92px;padding:12px;border:1px solid #d5d5d5;color:#111;font-weight:700;font-size:16px;text-align:center;line-height:1.15}.mn-logos a:hover{border-color:#111}.mn-logos img{max-width:100%;max-height:52px;object-fit:contain}.mn-logos img[alt=Vulk],.mn-logos img[alt=Vans]{max-width:78%}" +
     "@media(max-width:1150px){.mn-logos{grid-template-columns:repeat(4,minmax(0,1fr))}.mn-barra{gap:12px}.mn-int{padding:24px}}" +
     ".mn-cel form{display:flex;border:1px solid #bbb;margin:0 0 10px}.mn-cel input{flex:1;min-width:0;border:0;background:#fff;color:#111;height:46px;padding:0 14px;font:400 16px var(--body-font,Gabarito,sans-serif)}.mn-cel form button{border:0;background:#111;color:#fff;padding:0 16px;font-size:15px}" +
@@ -101,6 +208,7 @@
   function el(tag, clase, texto) { var e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; }
   function link(texto, url, clase) { var a = el("a", clase, texto); a.href = url; return a; }
   function esCategoria(p) { return /^\/(hombre1|mujer2|nino|calzado|deporte|accesorios)\//.test(p); }
+  function otra(p) { var r = ""; JUNTAS.forEach(function (j) { if (j[0] === p) r = j[1]; if (j[1] === p) r = j[0]; }); return r; }
   function titulo(t) { t = t.replace(/\s+/g, " ").trim().toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); }
 
   function iniciar() {
@@ -113,10 +221,11 @@
     viejo.querySelectorAll("a[href]").forEach(function (a) { var p = ruta(a.href); if (p && p !== "/" && a.host === location.host) actuales[p] = a.textContent; });
     var usadas = { "/activewear/": 1 };
     CONOCIDAS.forEach(function (p) { usadas[p] = 1; });
+    JUNTAS.forEach(function (j) { usadas[j[0]] = usadas[j[1]] = 1; });
     MENU.forEach(function (s) {
       if (s.u) usadas[ruta(s.u)] = 1;
       (s.cols || []).forEach(function (c) {
-        c[1] = c[1].filter(function (l) { var p = ruta(l[1]); usadas[p] = 1; return !esCategoria(p) || actuales[p]; });
+        c[1] = c[1].filter(function (l) { var p = ruta(l[1]); usadas[p] = 1; if (!actuales[p] && otra(p) && actuales[otra(p)]) l[1] = p = otra(p); return !esCategoria(p) || actuales[p]; });
       });
       if (s.cols) s.cols = s.cols.filter(function (c) { return c[1].length; });
       if (s.foto && !actuales[ruta(s.foto[2])]) s.foto = null;
@@ -129,6 +238,35 @@
       mas[1].push([titulo(actuales[p]), p]);
     });
 
+    /* Foto del costado: muestra un producto de la categoría sobre la que está el cursor (o el foco del teclado) */
+    var rotas = {};
+    function fotoDe(p, listo) {
+      if (FOTOS[p]) return listo(CDN + FOTOS[p] + "-480-0.webp");
+      if (FOTOS[p] === "") return;   // ya se buscó y no hay
+      if (!esCategoria(p)) return;
+      FOTOS[p] = "";
+      fetch(p).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {   // categoría nueva: se toma la foto de su primer producto
+        var m = h.slice(Math.max(0, h.indexOf("js-item-product"))).match(/\/products\/([^\s"']+?)-480-0\.webp/);
+        if (m) { FOTOS[p] = m[1]; listo(CDN + m[1] + "-480-0.webp"); }
+      }).catch(function () {});
+    }
+    function cuadroFoto(s, g) {
+      var f = link("", s.foto[2], "mn-foto"), im = el("img"), tx = el("span", "", s.foto[1]), turno = 0, espera;
+      im.alt = ""; if (s.foto[0]) im.src = IMG + s.foto[0]; else { im.className = "mn-prod"; im.src = CDN + FOTOS[ruta(s.foto[2])] + "-480-0.webp"; } f.appendChild(im); f.appendChild(tx);
+      function mostrar(a) {
+        var p = ruta(a.href), n = ++turno, nombre = a.textContent;
+        fotoDe(p, function (src) {
+          var pre = new Image();
+          pre.onload = function () { if (n !== turno) return; im.src = src; im.className = "mn-prod"; tx.textContent = nombre; f.href = a.href; };   // recién cambia cuando la foto ya bajó
+          pre.onerror = function () { if (FOTOS[p] && !rotas[p]) { rotas[p] = 1; delete FOTOS[p]; if (n === turno) mostrar(a); } };   // la foto ya no existe: se busca otra
+          pre.src = src;
+        });
+      }
+      function pedir(e) { var a = e.target.closest && e.target.closest(".mn-col a"); clearTimeout(espera); if (a) espera = setTimeout(function () { mostrar(a); }, 90); }
+      g.addEventListener("mouseover", pedir); g.addEventListener("focusin", pedir);
+      return f;
+    }
+
     function contenido(s) {
       var g = el("div", "mn-int" + (s.logos ? " mn-logos" : ""));
       if (s.logos) s.logos.forEach(function (l) {
@@ -137,8 +275,8 @@
         g.appendChild(a);
       });
       else {
-        s.cols.forEach(function (c) { var d = el("div", "mn-col"); d.appendChild(el("b", "", c[0])); c[1].forEach(function (l) { d.appendChild(link(l[0], l[1])); }); g.appendChild(d); });
-        if (s.foto) { var f = link("", s.foto[2], "mn-foto"), im = el("img"); im.src = IMG + s.foto[0]; im.alt = ""; im.onerror = function () { f.remove(); }; f.appendChild(im); f.appendChild(el("span", "", s.foto[1])); g.appendChild(f); }
+        s.cols.forEach(function (c) { var d = el("div", "mn-col"); d.appendChild(el("b", "", c[0])); var ls = el("div", "mn-links"); c[1].forEach(function (l) { ls.appendChild(link(l[0], l[1])); }); d.appendChild(ls); if (c[1].length > 9) d.className += " mn-doble"; g.appendChild(d); });
+        if (s.foto) g.appendChild(cuadroFoto(s, g));
       }
       return g;
     }
@@ -148,7 +286,7 @@
     var DIA = 864e5, visto = {}, enCurso = false;
     try { visto = JSON.parse(localStorage.getItem("mnVacias")) || {}; } catch (e) {}
     function ocultarVacias() {
-      document.querySelectorAll(".mn-col a,.mn-foto").forEach(function (a) { var v = visto[ruta(a.href)]; if (v && v[0]) { var c = a.closest(".mn-col"); a.remove(); if (c && !c.querySelector("a")) c.remove(); } });
+      document.querySelectorAll(".mn-col a,.mn-foto").forEach(function (a) { var v = visto[ruta(a.href)]; if (v && v[0]) { var x = otra(ruta(a.href)); if (x && actuales[x] && !(visto[x] && visto[x][0])) { a.href = x; return; } var c = a.closest(".mn-col"); a.remove(); if (c && !c.querySelector("a")) c.remove(); } });
     }
     function revisarVacias() {
       ocultarVacias();
@@ -229,6 +367,26 @@
     document.documentElement.classList.add("mn-si");   // recién acá se oculta el menú anterior
   }
 
-  function seguro() { try { iniciar(); } catch (e) { document.documentElement.classList.remove("mn-si"); document.querySelectorAll(".mn").forEach(function (x) { x.remove(); }); if (window.console) console.warn("[tienda] menu-nuevo:", e); } }
+  /* Página de una categoría repetida: agrega al final los productos de su pareja (respeta orden y filtros elegidos) */
+  function juntar() {
+    var par = otra(ruta(location.pathname)), grilla = document.querySelector(".js-product-table");
+    if (!par || !grilla) return;
+    function agregar() {
+      fetch(par + location.search).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+        var d = new DOMParser().parseFromString(h, "text/html"), hay = {}, n = 0;
+        grilla.querySelectorAll("[data-product-id]").forEach(function (x) { hay[x.getAttribute("data-product-id")] = 1; });
+        d.querySelectorAll(".js-product-table > .js-item-product").forEach(function (x) {
+          if (hay[x.getAttribute("data-product-id")]) return;
+          x.classList.add("is-inViewport"); grilla.appendChild(document.importNode(x, true)); n++;
+        });
+        if (n) document.querySelectorAll(".visible-when-content-ready").forEach(function (c) { if (!c.children.length && /^\s*\d+ productos?\s*$/.test(c.textContent)) c.textContent = parseInt(c.textContent, 10) + n + " productos"; });
+      }).catch(function () {});
+    }
+    if (grilla.querySelector(".last-page")) return agregar();
+    var ob = new MutationObserver(function () { if (grilla.querySelector(".last-page")) { ob.disconnect(); agregar(); } });   // espera a que carguen todas las de esta categoría
+    ob.observe(grilla, { childList: true });
+  }
+
+  function seguro() { try { iniciar(); if (document.documentElement.classList.contains("mn-si")) juntar(); } catch (e) { document.documentElement.classList.remove("mn-si"); document.querySelectorAll(".mn").forEach(function (x) { x.remove(); }); if (window.console) console.warn("[tienda] menu-nuevo:", e); } }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", seguro); else seguro();
 })();
