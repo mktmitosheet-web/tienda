@@ -20,33 +20,36 @@
   var ABAJO = true;   // la columna va debajo de la anterior, con su propio título
   /* ---------- Contenido del menú: [texto, dirección] ---------- */
   var MENU = [
-    { t: "Hombre", u: H, foto: ["looks-home/remera-escape.jpg", "Remeras 4x3", H + "remeras-ynyro/4x3-uyriu/"], cols: [
+    // Orden de temporada: verano al lado de Destacados; lo de abrigo, al final de cada columna
+    { t: "Hombre", u: H, foto: ["", "Boardshorts", H + "trajes-de-bano/shorts-de-bano/"], cols: [
       ["Destacados", [["Lo nuevo", H + NUEVO], ["Remeras 4x3", H + "remeras-ynyro/4x3-uyriu/"], ["Active", "/activewear"], ["Ver todo hombre", H]]],
-      ["Remeras", [["Corte estándar", H + "remeras-ynyro/estandar-14y1t/"], ["Corte oversize", H + "remeras-ynyro/oversize-mgwy4/"], ["Corte boxy", H + "remeras-ynyro/boxy-oqk4s/"], ["Manga larga", H + "remeras-ynyro/mangas-largas-12veo/"], ["Chombas", H + "remeras-ynyro/chombas-1bdiz/"], ["Todas las remeras", H + "remeras-ynyro/"]]],
-      ["Indumentaria", [["Camisas", H + "camisas/"], ["Buzos", H + "buzos1/"], ["Camperas y abrigos", H + "abrigos/"], ["Bermudas y shorts", H + "pants-short1/bermudas-short/"], ["Jeans", H + "pants-short1/jeans1/"], ["Pantalones", H + "pants-short1/pantalones2/"], ["Cargo", H + "pants-short1/cargo1/"], ["Joggings", H + "pants-short1/jogging-jogger1/"]]],
-      ["Verano", [["Boardshorts", H + "trajes-de-bano/shorts-de-bano/"], ["Híbridos", H + "trajes-de-bano/hibridas/"], ["Remeras UV", H + "trajes-de-bano/uv/"], ["Musculosas", H + "musculosas-fg3km/"], ["Ojotas", C + "chanclas-ojotas/hombre7/"]]],
+      ["Verano", [["Boardshorts", H + "trajes-de-bano/shorts-de-bano/"], ["Híbridos", H + "trajes-de-bano/hibridas/"], ["Bermudas y shorts", H + "pants-short1/bermudas-short/"], ["Musculosas", H + "musculosas-fg3km/"], ["Remeras UV", H + "trajes-de-bano/uv/"], ["Ojotas", C + "chanclas-ojotas/hombre7/"]]],
+      ["Remeras", [["Estándar", H + "remeras-ynyro/estandar-14y1t/"], ["Oversize", H + "remeras-ynyro/oversize-mgwy4/"], ["Boxy", H + "remeras-ynyro/boxy-oqk4s/"], ["Chombas", H + "remeras-ynyro/chombas-1bdiz/"], ["Manga larga", H + "remeras-ynyro/mangas-largas-12veo/"], ["Todas las remeras", H + "remeras-ynyro/"]]],
+      ["Indumentaria", [["Camisas", H + "camisas/"], ["Jeans", H + "pants-short1/jeans1/"], ["Pantalones", H + "pants-short1/pantalones2/"], ["Cargo", H + "pants-short1/cargo1/"], ["Joggings", H + "pants-short1/jogging-jogger1/"], ["Buzos", H + "buzos1/"], ["Camperas y abrigos", H + "abrigos/"]]],
       ["Calzado", [["Zapatillas", C + "zapatillas/"], ["Borcegos", C + "borcegos/"]]],
-      ["Accesorios", [["Gorras", A + "gorras/"], ["Boxers", A + "boxers/"], ["Medias", A + "medias/"], ["Billeteras", A + "billeteras/hombre2/"], ["Mochilas", A + "mochilas/"], ["Riñoneras", A + "rinoneras-bandoleras/"]], ABAJO]
+      ["Accesorios", [["Gorras", A + "gorras/"], ["Riñoneras", A + "rinoneras-bandoleras/"], ["Mochilas", A + "mochilas/"], ["Billeteras", A + "billeteras/hombre2/"], ["Boxers", A + "boxers/"], ["Medias", A + "medias/"]], ABAJO]
     ] },
     { t: "Mujer", u: M, foto: ["looks-home/corpino-cedar.jpg", "Trajes de baño", M + "trajes-de-bano-1nrl4/"], cols: [
       ["Destacados", [["Lo nuevo", M + NUEVO], ["Ver todo mujer", M]]],
-      ["Indumentaria", [["Remeras", M + "remeras/mangas-cortas1/"], ["Manga larga", M + "remeras/mangas-largas-ut2zy/"], ["Camisas", M + "camisas-98yel/"], ["Buzos", M + "buzos-9k5oj/"], ["Camperas y abrigos", M + "abrigos-1mqvf/"], ["Shorts y bermudas", M + "pants-short/bermudas-short1/"], ["Polleras", M + "pants-short/polleras/"], ["Jeans", M + "pants-short/jeans/"], ["Todos los pantalones", M + "pants-short/"]]],
-      ["Verano", [["Trajes de baño", M + "trajes-de-bano-1nrl4/"], ["Tops y musculosas", M + "remeras/tops-musculosas/"], ["Vestidos", M + "vestidos/"], ["Ojotas", C + "chanclas-ojotas/mujer5/"]]],
+      ["Verano", [["Trajes de baño", M + "trajes-de-bano-1nrl4/"], ["Vestidos", M + "vestidos/"], ["Tops y musculosas", M + "remeras/tops-musculosas/"], ["Shorts y bermudas", M + "pants-short/bermudas-short1/"], ["Polleras", M + "pants-short/polleras/"], ["Ojotas", C + "chanclas-ojotas/mujer5/"]]],
+      ["Indumentaria", [["Remeras", M + "remeras/mangas-cortas1/"], ["Camisas", M + "camisas-98yel/"], ["Jeans", M + "pants-short/jeans/"], ["Todos los pantalones", M + "pants-short/"], ["Manga larga", M + "remeras/mangas-largas-ut2zy/"], ["Buzos", M + "buzos-9k5oj/"], ["Camperas y abrigos", M + "abrigos-1mqvf/"]]],
       ["Calzado", [["Zapatillas", C + "zapatillas/"], ["Borcegos", C + "borcegos/"]]],
-      ["Accesorios", [["Carteras", A + "carteras/"], ["Mochilas", A + "mochilas/"], ["Gorras", A + "gorras/"], ["Medias", A + "medias/"]]]
+      ["Accesorios", [["Carteras", A + "carteras/"], ["Gorras", A + "gorras/"], ["Mochilas", A + "mochilas/"], ["Medias", A + "medias/"]]]
     ] },
-    { t: "Niños", u: N, foto: ["promos/remeras-kids.jpg", "Remeras 4x3 kids", N + "remeras2/4x3-1jj08/"], cols: [
+    { t: "Niños", u: N, foto: ["", "Trajes de baño", N + "trajes-de-bano1/"], cols: [
       ["Destacados", [["Lo nuevo", N + NUEVO], ["Remeras 4x3", N + "remeras2/4x3-1jj08/"], ["Ver todo niños", N]]],
-      ["Indumentaria", [["Remeras", N + "remeras2/"], ["Manga larga", N + "remeras2/mangas-largas-13mon/"], ["Shorts y pantalones", N + "pants-short2/"], ["Buzos", N + "buzos-1gnv4/"], ["Abrigos", N + "abrigos-34sym/"]]],
-      ["Verano", [["Trajes de baño", N + "trajes-de-bano1/"], ["Remeras UV", N + "trajes-de-bano1/uv-1nxfk/"], ["Musculosas", N + "musculosas-1ewc2/"], ["Ojotas", C + "chanclas-ojotas/nino5/"]]],
-      ["Calzado", [["Zapatillas de niño", C + "zapatillas-de-nino/"], ["Crocs", C + "crocs/"]]],
+      ["Verano", [["Trajes de baño", N + "trajes-de-bano1/"], ["Remeras UV", N + "trajes-de-bano1/uv-1nxfk/"], ["Musculosas", N + "musculosas-1ewc2/"], ["Ojotas", C + "chanclas-ojotas/nino5/"], ["Crocs", C + "crocs/"]]],
+      ["Indumentaria", [["Remeras", N + "remeras2/"], ["Shorts y pantalones", N + "pants-short2/"], ["Manga larga", N + "remeras2/mangas-largas-13mon/"], ["Buzos", N + "buzos-1gnv4/"], ["Abrigos", N + "abrigos-34sym/"]]],
+      ["Calzado", [["Zapatillas de niño", C + "zapatillas-de-nino/"]]],
       ["Para jugar", [["Monopatines", D + "rodados/monopatines/"], ["Rollers", D + "rodados/roller-patines/"], ["Skates completos", D + "skate/skate-completos/"], ["Tech Deck", D + "patinetas-juguetes/fingerboards-tech-deck/"], ["Cartucheras", A + "cartucheras/"]]]
     ] },
-    { t: "Calzado", u: C, foto: ["looks-home/zapatillas-old-skool.jpg", "Zapatillas Vans", C + "zapatillas/vans2/"], cols: [
-      ["Destacados", [["Lo nuevo", C + NUEVO], ["Zapatillas", C + "zapatillas/"], ["Zapatillas de niño", C + "zapatillas-de-nino/"], ["Ver todo calzado", C]]],
-      ["Zapatillas por marca", [["Converse", C + "zapatillas/converse1/"], ["Vans", C + "zapatillas/vans2/"], ["Adidas", C + "zapatillas/adidas1/"], ["47 Street", C + "zapatillas/47-street2/"], ["Freeday", C + "zapatillas/freeday1/"], ["Captain Fin", C + "zapatillas/captain-fin-z5zh3/"], ["New Balance", C + "zapatillas/new-balance-1oow0/"], ["Lacoste", C + "zapatillas/lacoste-1p5l7/"], ["Reef", C + "zapatillas/reef/"], ["Todas las marcas", C + "zapatillas/"]]],
-      ["Ojotas y chanclas", [["Hombre", C + "chanclas-ojotas/hombre7/"], ["Mujer", C + "chanclas-ojotas/mujer5/"], ["Niños", C + "chanclas-ojotas/nino5/"]]],
-      ["Más calzado", [["Crocs", C + "crocs/"], ["Borcegos", C + "borcegos/"], ["Dr. Martens", C + "borcegos/dr-martens1/"], ["Limpieza y cordones", C + "limpiador-shoter/"]]]
+    { t: "Calzado", u: C, foto: ["", "Ojotas de hombre", C + "chanclas-ojotas/hombre7/"], cols: [
+      ["Destacados", [["Lo nuevo", C + NUEVO], ["Ver todo calzado", C]]],
+      ["Ojotas y chanclas", [["Hombre", C + "chanclas-ojotas/hombre7/"], ["Mujer", C + "chanclas-ojotas/mujer5/"], ["Niños", C + "chanclas-ojotas/nino5/"], ["Crocs", C + "crocs/"]]],
+      ["Zapatillas", [["Todas las zapatillas", C + "zapatillas/"], ["Zapatillas de niño", C + "zapatillas-de-nino/"]]],
+      ["Borcegos", [["Dr. Martens", C + "borcegos/dr-martens1/"], ["Todos los borcegos", C + "borcegos/"]], ABAJO],
+      ["Cuidado", [["Limpieza y cordones", C + "limpiador-shoter/"]], ABAJO],
+      ["Zapatillas por marca", [["Vans", C + "zapatillas/vans2/"], ["Converse", C + "zapatillas/converse1/"], ["Adidas", C + "zapatillas/adidas1/"], ["47 Street", C + "zapatillas/47-street2/"], ["Freeday", C + "zapatillas/freeday1/"], ["Captain Fin", C + "zapatillas/captain-fin-z5zh3/"], ["New Balance", C + "zapatillas/new-balance-1oow0/"], ["Lacoste", C + "zapatillas/lacoste-1p5l7/"], ["Reef", C + "zapatillas/reef/"]]]
     ] },
     { t: "Marcas", logos: [
       ["Captain Fin", b("captain fin"), "logo-captain-fin.png"], ["Zimith", b("zimith"), "logo-zimith.png"], ["Vans", b("vans"), "logo-vans.png"], ["Rusty", b("rusty"), "logo-rusty.png"], ["Reef", b("reef"), "logo-reef.png"],
@@ -54,14 +57,14 @@
     ] },
     { t: "Active", u: "/activewear" },
     { t: "Accesorios", u: A, foto: ["", "Mochilas", A + "mochilas/"], cols: [
-      ["Mochilas y bolsos", [["Mochilas", A + "mochilas/"], ["Riñoneras y bandoleras", A + "rinoneras-bandoleras/"], ["Carteras", A + "carteras/"], ["Bolsos y valijas", A + "bolsos-valijas/"], ["Cartucheras", A + "cartucheras/"]]],
       ["Gorras y gorros", [["Gorras", A + "gorras/"], ["Pilusos", A + "pilusos/"], ["Gorros y cuellitos", A + "gorros-cuellitos/"]]],
+      ["Mochilas y bolsos", [["Mochilas", A + "mochilas/"], ["Riñoneras y bandoleras", A + "rinoneras-bandoleras/"], ["Carteras", A + "carteras/"], ["Bolsos y valijas", A + "bolsos-valijas/"], ["Cartucheras", A + "cartucheras/"]]],
       ["Básicos", [["Medias", A + "medias/"], ["Boxers", A + "boxers/"], ["Cintos y pañuelos", A + "cintos-panuelos/"]]],
       ["Complementos", [["Relojes", A + "reloj/"], ["Billeteras de hombre", A + "billeteras/hombre2/"], ["Billeteras de mujer", A + "billeteras/mujer/"], ["Ver todo accesorios", A]]]
     ] },
     { t: "Deportes", u: D, foto: ["", "Skates completos", D + "skate/skate-completos/"], cols: [
-      ["Skate", [["Skates completos", D + "skate/skate-completos/"], ["Tablas y lijas", D + "skate/tabla-lijas/"], ["Trucks y ruedas", D + "skate/trucks-ruedas/"], ["Longboard", D + "rodados/longboard/"], ["Waveboards", D + "patinetas-juguetes/waveboards/"], ["Protecciones", D + "protecciones/"]]],
       ["Surf", [["Quillas", D + "surf/quillas/"], ["Trajes de neoprene", D + "surf/traje-de-neoprene/"], ["Paddle surf", D + "surf/paddle-surf/"]]],
+      ["Skate", [["Skates completos", D + "skate/skate-completos/"], ["Tablas y lijas", D + "skate/tabla-lijas/"], ["Trucks y ruedas", D + "skate/trucks-ruedas/"], ["Longboard", D + "rodados/longboard/"], ["Waveboards", D + "patinetas-juguetes/waveboards/"], ["Protecciones", D + "protecciones/"]]],
       ["Rodados", [["Monopatines", D + "rodados/monopatines/"], ["Rollers y patines", D + "rodados/roller-patines/"], ["Bicicletas", D + "rodados/bicicletas/"], ["Triciclos", D + "rodados/triciclos/"]]],
       ["Nieve y tecnología", [["Snow", D + "snow/"], ["Térmicas", D + "snow/termicas-ch906/"], ["Accesorios GoPro", D + "tecnologia/accesorios-gopro/"], ["Ver todo deportes", D]]]
     ] },
