@@ -68,8 +68,8 @@
       ["Rodados", [["Monopatines", D + "rodados/monopatines/"], ["Rollers y patines", D + "rodados/roller-patines/"], ["Bicicletas", D + "rodados/bicicletas/"], ["Triciclos", D + "rodados/triciclos/"]]],
       ["Nieve y tecnología", [["Snow", D + "snow/"], ["Térmicas", D + "snow/termicas-ch906/"], ["Accesorios GoPro", D + "tecnologia/accesorios-gopro/"], ["Ver todo deportes", D]]]
     ] },
-    { t: "Promos", promo: true, foto: ["", "Todos los descuentos", "/sale/"], cols: [
-      ["Con descuento", [["Todos los descuentos", "/sale/"], ["Calzado", "/sale/?ver=calzado"], ["Ropa", "/sale/?ver=ropa"], ["Accesorios y deportes", "/sale/?ver=accesorios"]]],
+    { t: "Promos", promo: true, foto: ["", "Ver todo SALE", "/sale/"], cols: [
+      ["SALE", [["Ver todo SALE", "/sale/"], ["Calzado", "/sale/?ver=calzado"], ["Ropa", "/sale/?ver=ropa"], ["Accesorios y deportes", "/sale/?ver=accesorios"]]],
       ["Llevá más, pagá menos", [["Remeras 4x3 hombre", H + "remeras-ynyro/4x3-uyriu/"], ["Remeras 4x3 niños", N + "remeras2/4x3-1jj08/"], ["Boxers 5x4", A + "boxers/5x4-vtunw/"]]]
     ] }
   ];
