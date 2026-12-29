@@ -14,6 +14,7 @@
    ===================================================================== */
 (function () {
   var ACTIVOS = [
+    "menu-nuevo.js",     // Menú nuevo, con las categorías de Dragon (activo desde 29/12/2026). PARA VOLVER AL MENÚ ANTERIOR: borrar esta línea
     "gocuotas.js",
     "stock-locales-v2.js", // botón "Ver stock en locales" con recuadro e ícono rojo (activo desde 21/12/2026; reemplaza a stock-locales.js)
     // talles.js y galeria-miniaturas.js NO van acá: están pegados en Tiendanube para que aparezcan antes (ver README)
@@ -36,7 +37,6 @@
   ];
 
   var PRUEBA = [
-    "menu-nuevo.js"      // Menú nuevo (29/12/2026), con las categorías de Dragon. Para activarlo: pasarlo a ACTIVOS
   ];
 
   // Para probar una versión nueva de algo que ya está en ACTIVOS: "archivo actual": "archivo nuevo".
