@@ -18,8 +18,9 @@ solo queda esta línea, que carga todo lo demás:
 | `gocuotas.js` | Muestra las cuotas de GoCuotas en producto y listado. Logos en `img/`. |
 | `stock-locales-v2.js` | **Activo desde 21/12/2026.** Botón "Ver stock en locales" en la página de producto (consulta a Hub Mito), con recuadro de borde e ícono rojo para que se note. Los cambios del stock en locales se hacen en este archivo. |
 | `stock-locales.js` | Versión anterior (botón entre dos rayitas). Ya no se carga; queda por si hay que volver atrás. |
-| `talles.js` | Talle argentino en los botones de talle, globito y carrito (guías Pocket). **Excepción: no se carga con `cargador.js`, va pegado en Tiendanube** (ver abajo). Guarda en el navegador qué guía tiene cada producto. |
-| `talles-prueba.js` | **En PRUEBA (29/12/2026).** Versión nueva de `talles.js`: botones de talle iguales, el elegido en negro y globito más grande con lo que trae la guía. Se monta encima del `talles.js` pegado en Tiendanube. Al aprobarla se pega la versión nueva allá y se borra este archivo. |
+| `talles.js` | Talle argentino en los botones de talle (todos iguales, el elegido en negro), globito con US/UK/EUR/CM según la guía, y carrito (guías Pocket). Trae en `MAPA` una copia de qué guía tiene cada producto. **Excepción: no se carga con `cargador.js`, va pegado en Tiendanube** (ver abajo). Guarda en el navegador qué guía tiene cada producto. |
+| `talles-tiendanube.css` | Forma de los botones de talle desde que abre la página, para que no salten. **Va pegado al final del CSS del diseño de Tiendanube**, no se carga con `cargador.js`. Si se cambian tamaños en `talles.js`, cambiar también acá y volver a pegar los dos. |
+| `talles-prueba.js` | Ya no se usa (fue la prueba del 29/12/2026). Se puede borrar. |
 | `envio-gratis.js` | Etiqueta "Envío gratis" a partir de un precio mínimo (`MINIMO`). |
 | `comprar-ahora.js` | Recuadro + botón "Comprar ahora" al pasar el mouse por las tarjetas (PC). |
 | `barra-fija.js` | Barra fija "Comprar ahora" abajo en el celular (botón rojo desde 21/12/2026) + carrito al 85%. |

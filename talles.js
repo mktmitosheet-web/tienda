@@ -1,6 +1,6 @@
 /* Talle argentino en botones, globito y carrito, según la guía de talles de cada calzado.
    OJO: este archivo va PEGADO en Tiendanube (Códigos externos, dentro de una etiqueta script) para que
-   corra antes de que se vea la página y no haya salto de "3.5" a "36 AR". Si se cambia acá, hay que
+   corra antes de que se vea la página y no haya salto de "3.5" a "36". Si se cambia acá, hay que
    volver a pegarlo allá. No está en ACTIVOS de cargador.js. Si se carga dos veces, la segunda no hace nada. */
 (function () {
   if (document.documentElement.hasAttribute("data-ar-talles")) return;
@@ -111,19 +111,69 @@
   var CACHE_KEY = "ar_talles_pocket_v4", CACHE_MIN = 30, CACHE_DIAS = 7;
 
   var CSS =
-    ".ar-talle{display:block;font-size:12px;line-height:1.1;font-weight:700}" +
-    ".ar-orig{display:block;font-size:10px;line-height:1.1;opacity:.6;font-weight:400;margin-top:2px}" +
-    ".js-insta-variant.ar-ok{height:auto!important;min-width:56px;padding-top:4px;padding-bottom:4px}" +
-    ".ar-globo{position:absolute;z-index:9999;display:flex;align-items:center;gap:6px;background:#111;color:#fff;" +
-      "border-radius:4px;padding:4px 7px;box-shadow:0 2px 8px rgba(0,0,0,.25);font-family:inherit;white-space:nowrap;" +
+    // Botones de talle todos iguales: 6 por fila en el celular, 50 px de ancho en PC. El elegido, en negro.
+    ".js-product-variants-group[data-ar-listo]{display:flex;flex-wrap:wrap;gap:8px}" +
+    ".js-product-variants-group[data-ar-listo]>:not(.js-insta-variant){flex:0 0 100%}" +
+    ".js-product-variants-group[data-ar-listo]>.js-insta-variant{box-sizing:border-box;flex:0 0 calc((100% - 40px)/6);" +
+      "min-width:0!important;height:40px!important;margin:0!important;padding:0!important;display:flex!important;" +
+      "align-items:center;justify-content:center;border-radius:6px;font-size:14px;font-weight:600;white-space:nowrap}" +
+    ".js-product-variants-group[data-ar-listo]>.js-insta-variant.selected{background:#111!important;border-color:#111!important}" +
+    ".js-product-variants-group[data-ar-listo]>.js-insta-variant.selected *{color:#fff!important}" +
+    ".js-product-variants-group[data-ar-listo] .ar-otro{font-size:11px}" +
+    "@media(min-width:768px){.js-product-variants-group[data-ar-listo]{gap:8px}" +
+      ".js-product-variants-group[data-ar-listo]>.js-insta-variant{flex-basis:50px}}" +
+    ".ar-globo{position:absolute;z-index:9999;display:flex;align-items:center;gap:8px;background:#111;color:#fff;" +
+      "border-radius:6px;padding:6px 9px;box-shadow:0 2px 8px rgba(0,0,0,.25);font-family:inherit;white-space:nowrap;" +
       "pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s}" +
     ".ar-globo.ar-visible{opacity:1;transform:translateY(0)}" +
     ".ar-globo:after{content:'';position:absolute;left:var(--ar-flecha,50%);bottom:-4px;margin-left:-4px;" +
       "border:4px solid transparent;border-bottom:0;border-top-color:#111}" +
-    ".ar-globo-main{text-align:center;padding-right:6px;border-right:1px solid rgba(255,255,255,.35)}" +
-    ".ar-globo-num{display:block;font-size:15px;font-weight:800;line-height:1}" +
-    ".ar-globo-lbl{display:block;font-size:7px;font-weight:700;letter-spacing:.3px;margin-top:2px}" +
-    ".ar-globo-otros{font-size:9px;line-height:1.3;font-weight:600}";
+    ".ar-globo-main{text-align:center;padding-right:8px;border-right:1px solid rgba(255,255,255,.35)}" +
+    ".ar-globo-num{display:block;font-size:18px;font-weight:800;line-height:1}" +
+    ".ar-globo-lbl{display:block;font-size:9px;font-weight:700;letter-spacing:.3px;margin-top:2px}" +
+    ".ar-globo-otros{font-size:12px;line-height:1.4;font-weight:600}";
+
+  // Copia de qué guía tiene cada producto en Pocket (29/12/2026), para no esperar a Pocket en la primera visita.
+  // Lo que se cambie en Pocket después se toma igual: esta copia solo se usa hasta que Pocket responde.
+  var MAPA = {
+    "image-1753979812347-730719800.jpg": "266598256 271605713 273169450 272936382 282767897 282933129 256296655 256296624 206257950 308756458 308756420 340273305 340273296",
+    "image-1785421030382-353688180.jpg": "230851736 283476978 283477082 265348553 234202377 285083569 285083268 285083327 285083521 180139325 283474655 226969191 249029112 277230729 237581010 268926643 217155502 236202022 174449134 262120307 174455126 219843702 238774809 260985853 272936293 274787270 283476837 240054756 265575592 164916917 272936367 235072638 219095973 219095837 273169408 273169423 273169467 272936347 225530297 236202131 272761682 299003844 305519025 313547407 321074206 294991282",
+    "image-1753979930313-810446921.jpg": "274295850 272073064 283740706 282147086 272072860 273169256 273678380 272072923 282147093 282147148 284254887 272073118 272073196 272073252 272073315 272073359 280141984 272073495 272073611 272073700 272073765 272073840 272073930 283688688 272074078 272074140 272072798 288492195 288492474 288482691 294238813 294238786 294238764 294238741 294238701 294238656 299467292 308042225 308042411 308042306 308042542 308042479 313546396 313546354 325296578 325296709 325296844 325296943 325297048 333002790 333002979 333003240 333003413 333003590 333003724 333003833 335490233 335490191",
+    "image-1760472150226-248688496.jpg": "202083619 251325014 272936608 239485004 236407361 272110343 202175861 261785214 233607681 228085990 251336751 251325230 226293337 264183190 219216619 216219149 238749482 172306814 173074347 224783257 267499306 265540717 265748704 271510481 267499333 266732660 251701714 228086152 280143585 220802479 233812979 231706411 231706525 236203986 238148895 238149052 243667911 251701736 273170009 256531215 259412289 276276889 264228760 272076627 272076680 272076741 276835115 259412521 272936576 261785479 276276989 276277060 276277131 259412593 264228871 276277137 168636200 247786967 252335125 241370938 247800163 219370652 247982279 265540827 273170059 261785540 264228834 259246120 259412560 203355374 272385732 278764006 268229281 268229136 242398683 259412434 168635951 247800326 206408171 265540897 286548894 286549041 247383135 288286264 283613394 283614401 259412492 290930855 290930838 289387068 289147341 287235686 293557249 295386372 304950954 304950862 304951096 304951227 305577858 308053352 308053421 308053464 309711116 309710992 309711381 311246281 311246227 311498302 311498268 312891204 312891265 312891349 315466362 315466413 315466331 315466384 315466444 325305444 329318844 329318775 329318686 328084485 329847826 333014485 334582508 334582414 336568499 336568385 336568221 336568124 336568024 336567905 336567802 336567712 338855439 338855249 340273690 340273742 340273775 295383598 367811621 377710436 361995832",
+    "image-1754062269561-17988965.jpg": "285078774 285078783 285078789 285078795 285078811 285078818 285078833 259807731 281659165 278762301 281251527 273169136 283070572 268584871 287904331 287907937 287907846 287907865 283435799 236200958 243460168 260303113 257903447 236201194 243460188 292109868 292109893 292109917 292109940 293331241 293331224 293331210 293331195 294961470 294965449 297586149 297586259 297991735 297991761 297991780 297991795 297991835 297991854 305515998 304329232 305516487 308041690 308041772 308041835 308041901 308042091 308042139 308042186 333001691 333001743 333001832 333001914 333002005 333002090 333002170 333002230 333002314 333002402 333002458 340273195 340273205 340273221 340273236 340273245 351535424 346067280 341425469 352305957 355569913 358099322 358099425 374399261 374399177 374399341 374399475 374399407 378491765 379284711 378527795 378527786 380788661",
+    "image-1754081931736-443551032.jpg": "279850114 249925804 249925817 249925842 283493375 283493548 157861320 237012690 283491298 279820003 279850325 280130630 283491510 283491514 283492990 283493083 283493135 280130722 282578345 282578366 283491951 280182826 283490727 283490859 283490895 283492606 285279411 285279459 285279491 285279339 285279373 285279211 285279265 285279307 286526798 286526960 279850193 285279124 285279181 279850166 287399572 287913233 287913197 301051138 346067305",
+    "image-1754948145496-681129391.jpg": "242396589 272392699 272392725 272392682 272392750 281262944 281263067 264175276 242396578 342759471 367810538 367810446 367810353 367810195 367810277 380789675",
+    "image-1755023526390-421379238.jpg": "280215815 359891074 359891106",
+    "image-1755029776973-213976035.jpg": "227549355 251344341 254729336 265665582 198024616 213096148 227603798 265665451 265665307 283596650 265665351 265665386 227549325 303269523",
+    "image-1755195687974-291661673.jpg": "276276819 276276764 276276862 282147709 288532865",
+    "image-1755196771843-783741476.jpg": "276276641 276276158 276276256 276276359 276276414 276276537 276276689 276276718",
+    "image-1755199926609-526700583.jpg": "282578573 268228923 272915637 281918090 282578692 287926024 304949781 282578626 287235346 281959174 278222735 278222740 278222750 309707984",
+    "image-1755274377464-619722056.jpg": "154026992 260951186 260963569 260951173 304467890 304467828",
+    "image-1757350807329-769404730.jpg": "253507399 273170116 251701777 251701679 289147330 256766709 257778229 287235892",
+    "image-1755276948101-584081052.jpg": "274508739 274508672",
+    "image-1755631178450-356095416.jpg": "274878739 283050836 280142444 254174256 243048486 231700050 225530384 256303704 304949379 304425096 304949353 305575913 378016914",
+    "image-1755637390416-497075444.jpg": "264226606 255395593 244629022 264226642 274878530 275317670 283050820 297590454 297590427 299468774 299468782 299468793 303267071 303267022 304464952 244629345 304949254 304949227 304949183 305148840 305148886 305148915 305148954 305575722 313549910 313549940 313549990 315464827 315464912 329843204 335496487 335496417 335496339 335496259 378016879",
+    "image-1755637439071-323250330.jpg": "305149073 305527680 275939666 264226891 294254145 294254138 297590397 297590377 305148965 305148998 305149013 305149050 305575767 295304272 313550041 313550127 313550088 315464984 335496644 335496589 335496540 377710211",
+    "image-1758559499553-299692301.jpg": "295240439 294996707 294996681 294996608",
+    "image-1758563850796-512589595.jpg": "295304533 295304555 297590783 304933572 295304548 295304557",
+    "image-1758566923533-58249801.jpg": "292335424 296595986",
+    "image-1758648472875-604931365.jpg": "295380988 299867818",
+    "image-1758654952267-632943465.jpg": "295304232 295304227 308759598 295304245",
+    "image-1758746748699-894421558.jpg": "295304526 295304522 309706808",
+    "image-1758810530164-428112645.jpg": "294986400",
+    "image-1758810663243-918990663.jpg": "294986317",
+    "image-1759419159979-945161496.jpg": "297592764",
+    "image-1761052657664-341997448.jpg": "301413637 301413582 305574933",
+    "image-1762007597146-805625824.jpg": "304453388 308755152",
+    "image-1762530620559-829587161.jpg": "305576160 295305192 252373626 252373439 238148730 295305132 295305123 238148607 238148579",
+    "image-1762536129938-110878876.jpg": "304949527 304949495 305576326 305576271 305576222 305576023 305575985 304425796 305528072 217156868 252373486 245480549 238148500 238148474 238148458 256660585 295305036 295305207 244187433 244187625 245480518 245480562 245480687 225530689 305576103 304805369 304531593 295305087 245480717 313550289 313550328 377710299",
+    "image-1763813907195-402001035.jpg": "308755476 308755428 308755391 308755330 308755291 308755229 308755207 377708995",
+    "image-1763828754508-782353948.jpg": "308760002 308760045 308760078 308760113 308760150 308760206 308760251 308760273",
+    "image-1793401944719-252399467.jpg": "377709049 377709100 377709196 377709162",
+    "image-1794605572353-494045239.png": "380788738"
+  };
+  // Guías asignadas en Pocket a una categoría entera: se reconocen por el nombre del producto.
+  var POR_NOMBRE = [[/MARTENS/i, "image-1753979239496-539872200.jpg"], [/\bQIX\b/i, "image-1754424328565-581538274.jpg"], [/FREEDAY/i, "image-1760361634200-683865837.jpg"]];
 
   var guiaPorProducto = {};   // id de producto -> archivo de imagen de su guía Pocket
   var globo = null, botonActivo = null, pendiente = false;
@@ -157,7 +207,14 @@
     try { c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) {}
     var usable = !!(c && c.m && ahora - c.t < CACHE_DIAS * 86400000);
     var fresca = usable && ahora - c.t < CACHE_MIN * 60000;
-    if (usable) { guiaPorProducto = c.m; listo(); }     // sin esperar a Pocket
+    if (!usable) {
+      for (var f in MAPA) MAPA[f].split(" ").forEach(function (id) { guiaPorProducto[id] = f; });
+      var pid = window.LS && LS.product && LS.product.id;
+      // Producto nuevo que no está en la copia: se espera a Pocket, como mucho 1,5 s.
+      if (!pid || guiaPorProducto[pid] || porNombre()) usable = true;
+      else setTimeout(function () { if (!usable) { usable = true; listo(); } }, 1500);
+      if (usable) listo();
+    } else { guiaPorProducto = c.m; listo(); }          // sin esperar a Pocket
     if (fresca) return;
     fetch(POCKET_API).then(function (r) { return r.json(); }).then(function (tablas) {
       var m = {};
@@ -168,8 +225,8 @@
       });
       guiaPorProducto = m;                              // si cambió algo en Pocket, rige desde la próxima página
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), m: m })); } catch (e) {}
-      if (!usable) listo();
-    }).catch(function () { if (!usable) listo(); });     // si Pocket falla, se usa la imagen de la página
+      if (!usable) { usable = true; listo(); }
+    }).catch(function () { if (!usable) { usable = true; listo(); } });     // si Pocket falla, se usa la imagen de la página
   }
 
   function recordar(productId, g) {
@@ -181,8 +238,14 @@
        2) imagen Pocket que la app insertó en la ficha (guías asignadas por categoría, ej. Dr. Martens)
        3) tabla de talles dentro de la DESCRIPCIÓN del producto
        4) guía leída antes en esta visita (para el carrito)                    */
+  function porNombre() {
+    var n = (window.LS && LS.product && LS.product.name) || "";
+    for (var i = 0; i < POR_NOMBRE.length; i++) if (POR_NOMBRE[i][0].test(n)) return POR_NOMBRE[i][1];
+    return null;
+  }
+
   function guiaDe(productId, enFicha) {
-    var a = guiaPorProducto[productId];
+    var a = guiaPorProducto[productId] || (enFicha && porNombre());
     if (a && prepararPocket(a)) return prepararPocket(a);
     if (enFicha) {
       var imgs = document.querySelectorAll('img[src*="apptiendapocket"]');
@@ -298,21 +361,20 @@
       grupo.__arGuia = guia;
       recordar(pid, guia);                                           // para el carrito
       var soloAR = guia.boton === guia.destaca;                      // el producto ya viene en AR
+      label.textContent = label.textContent.trim() + " (" + guia.cols[guia.destaca] + ")";   // "TALLE (AR)"
       for (var j = 0; j < botones.length; j++) {
         var sp = botones[j], v = todos[j];
         // "UNICO" en zapatillas (viene de Dragon, siempre sin stock): se oculta, salvo que esté seleccionado.
         if (valores.indexOf(v) < 0) {
-          if (!sp.parentNode.classList.contains("selected")) sp.parentNode.style.display = "none";
+          if (!sp.parentNode.classList.contains("selected")) sp.parentNode.style.setProperty("display", "none", "important");
           continue;
         }
-        // Ya en AR: el botón queda igual, solo se le suma el globito (AR + CM).
+        // Ya en AR: el número queda igual, solo se le suma el globito.
         if (soloAR) { sp.parentNode.classList.add("ar-solo"); continue; }
         var fila = filaDe(guia, v);
         // Talle que no figura en la guía: se aclara el sistema pero no se inventa el AR.
-        sp.innerHTML = fila
-          ? '<span class="ar-talle">' + fila[guia.destaca] + " " + guia.cols[guia.destaca] + "</span>" +
-            '<span class="ar-orig">' + guia.cols[guia.boton] + " " + v + "</span>"
-          : '<span class="ar-talle">' + guia.cols[guia.boton] + " " + v + "</span>";
+        // El talle original (US, UK…) se ve en el globito.
+        sp.innerHTML = fila ? fila[guia.destaca] : '<span class="ar-otro">' + guia.cols[guia.boton] + " " + v + "</span>";
         sp.parentNode.classList.add("ar-ok");
       }
     }
@@ -358,10 +420,9 @@
     var fila = filaDe(guia, boton.querySelector(".btn-variant-content").getAttribute("data-name"));
     if (!fila) return;
     if (!globo) { globo = document.createElement("div"); globo.className = "ar-globo"; document.body.appendChild(globo); }
-    var otros = "", soloAR = guia.boton === guia.destaca;
+    var otros = "";
     for (var c = 0; c < guia.cols.length; c++) {
       if (c === guia.destaca) continue;
-      if (soloAR && !/^CM/.test(guia.cols[c])) continue;            // ya en AR: solo AR + CM
       otros += guia.cols[c] + ": " + fila[c] + "<br>";
     }
     globo.innerHTML =
