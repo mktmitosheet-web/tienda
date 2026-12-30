@@ -137,9 +137,11 @@
     ".ar-globo.ar-visible{opacity:1;transform:translateY(0)}" +
     ".ar-globo:after{content:'';position:absolute;left:var(--ar-flecha,50%);bottom:-4px;margin-left:-4px;" +
       "border:4px solid transparent;border-bottom:0;border-top-color:#111}" +
+    ".ar-globo.ar-sin-flecha:after{display:none}" +
+    ".ar-globo.ar-debajo:after{bottom:auto;top:-4px;border:4px solid transparent;border-top:0;border-bottom-color:#111}" +
     ".ar-globo-main{text-align:center;padding-right:8px;border-right:1px solid rgba(255,255,255,.35)}" +
     ".ar-globo-num{display:block;font-size:18px;font-weight:800;line-height:1}" +
-    ".ar-globo-lbl{display:block;font-size:9px;font-weight:700;letter-spacing:.3px;margin-top:2px}" +
+    ".ar-globo-lbl{display:block;font-size:9px;font-weight:700;letter-spacing:.3px;margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,.35)}" +
     ".ar-globo-otros{font-size:12px;line-height:1.4;font-weight:600}";
 
   // Copia de qué guía tiene cada producto en Pocket (29/12/2026), para no esperar a Pocket en la primera visita.
@@ -471,10 +473,10 @@
   // Agrupa los cambios de la página: corre como máximo una vez cada 150 ms.
   function programar() { if (!pendiente) { pendiente = true; setTimeout(aplicar, 150); } }
 
-  /* --- 4. Globito al elegir un talle --- */
+  /* --- 4. Globito: en compu al pasar el cursor por un talle; en celular al tocarlo --- */
   function mostrarGlobo(boton, guia) {
     var fila = filaDe(guia, boton.querySelector(".btn-variant-content").getAttribute("data-name"));
-    if (!fila) return;
+    if (!fila) return ocultarGlobo();
     if (!globo) { globo = document.createElement("div"); globo.className = "ar-globo"; document.body.appendChild(globo); }
     var otros = "";
     for (var c = 0; c < guia.cols.length; c++) {
@@ -487,20 +489,40 @@
       '<div class="ar-globo-otros">' + otros + "</div>";
     globo.classList.remove("ar-visible");
     botonActivo = boton;
-    posicionar();
-    requestAnimationFrame(function () { posicionar(); globo.classList.add("ar-visible"); });
+    requestAnimationFrame(function () { posicionar(); });
   }
 
-  // Arriba del botón, centrado, sin salirse de la pantalla; se recalcula al desplazarse.
+  // Va pegado al talle, con la flechita: arriba si está en la primera fila, abajo si está en la última
+  // (así nunca tapa otro talle). En filas del medio, arriba de todo el grupo. Nunca sobre el botón de comprar.
+  // Último recurso (muchos talles y poca pantalla): pegado al talle. Se recalcula al desplazarse.
   function posicionar() {
     if (!globo || !botonActivo) return;
     if (!document.body.contains(botonActivo)) return ocultarGlobo();
-    var r = botonActivo.getBoundingClientRect(), gw = globo.offsetWidth, gh = globo.offsetHeight;
+    function visible(e) { return e.offsetWidth > 0 && e.offsetHeight > 0; }
+    function caja(e) { return e.getBoundingClientRect(); }
+    var r = caja(botonActivo), gw = globo.offsetWidth, gh = globo.offsetHeight, aire = 7;
+    var cab = document.querySelector(".js-head-main"), arriba = cab ? Math.max(0, caja(cab).bottom) : 0, abajo = window.innerHeight;
+    var talles = [].filter.call(botonActivo.parentNode.querySelectorAll(".js-insta-variant"), visible).map(caja);
+    var primera = Math.min.apply(null, talles.map(function (c) { return c.top; }));
+    var ultima = Math.max.apply(null, talles.map(function (c) { return c.bottom; }));
+    var comprar = [].filter.call(document.querySelectorAll(".js-addtocart, .ia-b"), visible).map(caja);
     var centro = r.left + r.width / 2;
     var left = Math.max(8, Math.min(centro - gw / 2, document.documentElement.clientWidth - gw - 8));
+    function entra(y) {
+      return y >= arriba + 2 && y + gh <= abajo - 2 && !comprar.some(function (c) {
+        return left < c.right && left + gw > c.left && y < c.bottom && y + gh > c.top;
+      });
+    }
+    var lugares = [primera - gh - aire, ultima + aire, r.top - gh - aire, r.bottom + aire];
+    if (r.top - primera > 2 && ultima - r.bottom < 2) lugares.unshift(ultima + aire);
+    var y = lugares[0];
+    for (var i = 0; i < lugares.length; i++) if (entra(lugares[i])) { y = lugares[i]; break; }
     globo.style.left = (left + window.scrollX) + "px";
-    globo.style.top = (r.top + window.scrollY - gh - 7) + "px";
+    globo.style.top = (y + window.scrollY) + "px";
     globo.style.setProperty("--ar-flecha", (centro - left) + "px");
+    globo.classList.toggle("ar-debajo", y > r.top);
+    globo.classList.toggle("ar-sin-flecha", Math.abs(y + gh + aire - r.top) > 2 && Math.abs(y - aire - r.bottom) > 2);
+    globo.classList.toggle("ar-visible", r.bottom > arriba && r.top < abajo);   // si el talle sale de la pantalla, se esconde
   }
 
   function ocultarGlobo() { botonActivo = null; if (globo) globo.classList.remove("ar-visible"); }
@@ -512,12 +534,30 @@
     // (así no se ve el salto de "5.5" a "38 AR"). Se pone siempre, aunque algo falle.
     try { aplicar(); } finally { document.body.classList.add("ar-listos"); }
     new MutationObserver(programar).observe(document.body, { childList: true, subtree: true });
+    function talleEn(el) {
+      var b = el && el.closest && el.closest(".js-insta-variant.ar-ok, .js-insta-variant.ar-solo");
+      return b && (b.closest("[data-ar-listo]") || {}).__arGuia ? b : null;
+    }
+    // Compu: aparece al pasar el cursor y se va al sacarlo. Recién cuando el mouse se mueve: nunca solo al entrar.
+    var movido = false, tactil = false;
+    function conCursor(e) {
+      var b = talleEn(e.target);
+      if (!b) { if (botonActivo) ocultarGlobo(); }
+      else if (b !== botonActivo) mostrarGlobo(b, b.closest("[data-ar-listo]").__arGuia);
+    }
+    document.addEventListener("pointerover", function (e) { if (movido && e.pointerType === "mouse") conCursor(e); }, true);
+    document.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "mouse" && !movido) { movido = true; conCursor(e); }
+    }, true);
+    document.documentElement.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") ocultarGlobo(); });
+    // Celular: aparece al tocar el talle (abajo, en click) y se cierra al tocar afuera. Desplazar la página no lo cierra.
+    document.addEventListener("pointerdown", function (e) { tactil = e.pointerType !== "mouse"; }, true);
+    document.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse" && !talleEn(e.target)) ocultarGlobo(); }, true);
     document.addEventListener("click", function (e) {
-      var boton = e.target.closest && e.target.closest(".js-insta-variant.ar-ok, .js-insta-variant.ar-solo");
+      var boton = talleEn(e.target);
       var grupo = boton && boton.closest("[data-ar-listo]");
-      if (grupo && grupo.__arGuia) avisar(grupo, filaDe(grupo.__arGuia, boton.querySelector(".btn-variant-content").getAttribute("data-name")));
-      if (grupo && grupo.__arGuia) setTimeout(function () { mostrarGlobo(boton, grupo.__arGuia); }, 30);
-      else ocultarGlobo();
+      if (grupo) avisar(grupo, filaDe(grupo.__arGuia, boton.querySelector(".btn-variant-content").getAttribute("data-name")));
+      if (grupo && tactil) setTimeout(function () { mostrarGlobo(boton, grupo.__arGuia); }, 30);
     }, true);
     window.addEventListener("scroll", posicionar, { passive: true });
     window.addEventListener("resize", posicionar);
