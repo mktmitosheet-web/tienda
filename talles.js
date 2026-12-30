@@ -397,7 +397,11 @@
       grupo.__arGuia = guia;
       recordar(pid, guia);                                           // para el carrito
       var soloAR = guia.boton === guia.destaca;                      // el producto ya viene en AR
-      label.textContent = label.textContent.trim() + " (" + guia.cols[guia.destaca] + ")";   // "TALLE (AR)"
+      label.textContent = label.textContent.trim() + " ";
+      var sis = document.createElement("span");                      // "TALLE (Ar)": el diseño pone todo en mayúsculas, acá no
+      sis.style.textTransform = "none";
+      sis.textContent = "(" + ver(guia.cols[guia.destaca]) + ")";
+      label.appendChild(sis);
       for (var j = 0; j < botones.length; j++) {
         var sp = botones[j], v = todos[j];
         // "UNICO" en zapatillas (viene de Dragon, siempre sin stock): se oculta, salvo que esté seleccionado.
@@ -411,7 +415,7 @@
         if (!fila && marca) continue;                                // talle mal cargado: queda como está
         // Talle que no figura en la guía: se aclara el sistema pero no se inventa el AR.
         // El talle original (US, UK…) se ve en el globito.
-        sp.innerHTML = fila ? fila[guia.destaca] : '<span class="ar-otro">' + guia.cols[guia.boton] + " " + v + "</span>";
+        sp.innerHTML = fila ? fila[guia.destaca] : '<span class="ar-otro">' + ver(guia.cols[guia.boton]) + " " + v + "</span>";
         sp.parentNode.classList.add("ar-ok");
       }
       // Guía en talle europeo: un renglón discreto debajo de los talles, para que no se confunda con el argentino.
@@ -423,6 +427,9 @@
       }
     }
   }
+
+  // Cómo se escribe cada sistema en pantalla: Ar, Cm, Eur (USA, UK y BR quedan como sigla).
+  function ver(col) { return /^(AR|CM|EUR?)$/.test(col) ? col.charAt(0) + col.slice(1).toLowerCase() : col; }
 
   // Texto del aviso de talle europeo: general, o con los cm del talle elegido.
   function avisar(grupo, fila) {
@@ -460,9 +467,9 @@
         var talle = partes[partes.length - 1];                // el talle es el último valor
         var fila = marca === "crocs" ? leerCrocs(talle) : filaDe(guia, talle);
         if (!fila) continue;
-        if (marca === "crocs") { partes[partes.length - 1] = fila[1] + " AR · US " + fila[0]; el.textContent = "(" + partes.join(", ") + ")"; el.setAttribute("data-ar-listo", "1"); continue; }
-        partes[partes.length - 1] = fila[guia.destaca] + " " + guia.cols[guia.destaca] +
-                                    " · " + guia.cols[guia.boton] + " " + fila[guia.boton];
+        if (marca === "crocs") { partes[partes.length - 1] = fila[1] + " Ar · US " + fila[0]; el.textContent = "(" + partes.join(", ") + ")"; el.setAttribute("data-ar-listo", "1"); continue; }
+        partes[partes.length - 1] = fila[guia.destaca] + " " + ver(guia.cols[guia.destaca]) +
+                                    " · " + ver(guia.cols[guia.boton]) + " " + fila[guia.boton];
         el.textContent = "(" + partes.join(", ") + ")";
         el.setAttribute("data-ar-listo", "1");
       }
@@ -481,11 +488,11 @@
     var otros = "";
     for (var c = 0; c < guia.cols.length; c++) {
       if (c === guia.destaca || fila[c] === "-") continue;
-      otros += guia.cols[c] + ": " + fila[c] + "<br>";
+      otros += ver(guia.cols[c]) + ": " + fila[c] + "<br>";
     }
     globo.innerHTML =
       '<div class="ar-globo-main"><span class="ar-globo-num">' + fila[guia.destaca] + "</span>" +
-      '<span class="ar-globo-lbl">TALLE ' + guia.cols[guia.destaca] + "</span></div>" +
+      '<span class="ar-globo-lbl">Talle ' + ver(guia.cols[guia.destaca]) + "</span></div>" +
       '<div class="ar-globo-otros">' + otros + "</div>";
     globo.classList.remove("ar-visible");
     botonActivo = boton;
