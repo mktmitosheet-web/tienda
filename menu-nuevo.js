@@ -43,6 +43,8 @@
       ["Calzado", [["Zapatillas de niño", C + "zapatillas-de-nino/"]]],
       ["Para jugar", [["Monopatines", D + "rodados/monopatines/"], ["Rollers", D + "rodados/roller-patines/"], ["Skates completos", D + "skate/skate-completos/"], ["Tech Deck", D + "patinetas-juguetes/fingerboards-tech-deck/"], ["Cartucheras", A + "cartucheras/"]]]
     ] },
+    // Active destacado: botón blanco en la barra, panel negro con los looks y portada en el celular
+    { t: "Active", u: "/activewear", active: true, looks: [["Running", "running.jpg"], ["Pádel", "padel.jpg"], ["Playa", "playa.jpg"], ["Training", "training.jpg"], ["Urbano", "urbano.jpg"]] },
     { t: "Calzado", u: C, foto: ["", "Ojotas de hombre", C + "chanclas-ojotas/hombre7/"], cols: [
       ["Destacados", [["Lo nuevo", C + NUEVO], ["Ver todo calzado", C]]],
       ["Zapatillas por marca", [["Vans", C + "zapatillas/vans2/"], ["Converse", C + "zapatillas/converse1/"], ["Adidas", C + "zapatillas/adidas1/"], ["47 Street", C + "zapatillas/47-street2/"], ["Freeday", C + "zapatillas/freeday1/"], ["Captain Fin", C + "zapatillas/captain-fin-z5zh3/"], ["New Balance", C + "zapatillas/new-balance-1oow0/"], ["Lacoste", C + "zapatillas/lacoste-1p5l7/"], ["Reef", C + "zapatillas/reef/"]]],
@@ -55,7 +57,6 @@
       ["Captain Fin", b("captain fin"), "logo-captain-fin.png"], ["Zimith", b("zimith"), "logo-zimith.png"], ["Vans", b("vans"), "logo-vans.png"], ["Rusty", b("rusty"), "logo-rusty.png"], ["Reef", b("reef"), "logo-reef.png"],
       ["Converse", b("converse"), "logo-converse.svg"], ["Adidas", b("adidas"), "logo-adidas.svg"], ["Billabong", b("billabong"), "logo-billabong.png"], ["Lacoste", b("lacoste"), "logo-lacoste.png"], ["47 Street", b("47 street"), "logo-47-street.png"], ["Freeday", b("freeday"), "logo-freeday.png"], ["Vulk", b("vulk"), "logo-vulk.svg"], ["Element", b("element"), "logo-element.png"], ["Crocs", b("crocs"), "logo-crocs.png"], ["Havaianas", b("havaianas"), "logo-havaianas.png"], ["Stark", b("stark"), "logo-stark.png"]
     ] },
-    { t: "Active", u: "/activewear" },
     { t: "Accesorios", u: A, foto: ["", "Mochilas", A + "mochilas/"], cols: [
       ["Gorras y gorros", [["Gorras", A + "gorras/"], ["Pilusos", A + "pilusos/"], ["Gorros y cuellitos", A + "gorros-cuellitos/"]]],
       ["Mochilas y bolsos", [["Mochilas", A + "mochilas/"], ["Riñoneras y bandoleras", A + "rinoneras-bandoleras/"], ["Carteras", A + "carteras/"], ["Bolsos y valijas", A + "bolsos-valijas/"], ["Cartucheras", A + "cartucheras/"]]],
@@ -206,13 +207,19 @@
     ".mn-barra{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(10px,1.7vw,30px);margin:0;padding:0;list-style:none}" +
     ".mn-barra a,.mn-barra button{display:block;background:none;border:0;border-bottom:3px solid transparent;color:#fff;font-size:clamp(14px,1.15vw,16px);line-height:1;padding:14px 0 11px;white-space:nowrap;cursor:pointer}" +
     ".mn-barra [aria-expanded=true],.mn-barra a:hover{border-color:#e3061b;color:#fff}.mn-barra .mn-promo{color:#ff5a66;font-weight:700}" +
+    ".mn-barra .mn-act{background:#fff;color:#111;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border:0;border-radius:99px;padding:8px 14px;margin-top:4px}.mn-barra .mn-act:hover,.mn-barra .mn-act[aria-expanded=true]{background:#e3061b;color:#fff}" +
+    ".mn-negro{background:#0b0b0b!important}.mn-looks{max-width:1280px;margin:0 auto;padding:28px 40px 32px;display:grid;grid-template-columns:minmax(200px,1.25fr) repeat(5,minmax(0,1fr));gap:14px;color:#fff}.mn-looks img{display:block;width:100%}" +
+    ".mn-pres{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding-right:18px}.mn-pres img{width:120px}.mn-pres b{font:700 28px/1.1 var(--heading-font,Roboto,sans-serif)}.mn-pres p{margin:0;font-size:15px;line-height:1.4;color:#d6d6d6}.mn-pres a{background:#e3061b;color:#fff;font-weight:700;font-size:15px;padding:12px 18px}.mn-pres a:hover{background:#c80416}" +
+    ".mn-look{position:relative;display:block;overflow:hidden;background:#222}.mn-look img{aspect-ratio:4/5;height:100%;object-fit:cover;transition:transform .35s}.mn-look:hover img,.mn-look:focus img{transform:scale(1.05)}.mn-look span{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-weight:700;font-size:16px}" +
+    ".mn-cel .mn-portada{display:block;width:100%;position:relative;border:0;padding:0;margin:0 0 6px;height:128px;overflow:hidden;background:#0b0b0b;text-align:left}.mn-portada .mn-f{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:cover;object-position:50% 22%}.mn-portada:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0b 42%,transparent 80%)}.mn-portada span{position:absolute;z-index:1;left:16px;top:50%;transform:translateY(-50%);color:#fff;font-size:14px;line-height:1.35}.mn-portada strong{display:block;font:700 25px/1.1 var(--heading-font,Roboto,sans-serif);letter-spacing:.05em;margin-bottom:4px}.mn-portada em{display:inline-block;font-style:normal;font-weight:700;margin-top:8px;background:#e3061b;padding:5px 10px}" +
+    ".mn-cel .mn-looks{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px;margin-top:12px;background:#0b0b0b;gap:10px}.mn-cel .mn-pres{grid-column:1/-1;padding:0;gap:10px}.mn-cel .mn-look:last-child{grid-column:1/-1}.mn-cel .mn-look:last-child img{aspect-ratio:16/10;object-position:50% 25%}" +
     ".mn-panel{position:absolute;left:0;right:0;top:100%;background:#fff;color:#111;box-shadow:0 18px 30px rgba(0,0,0,.18);max-height:calc(100vh - 130px);overflow:auto;display:none}.mn-panel.mn-ver{display:block}" +
     ".mn-int{max-width:1280px;margin:0 auto;padding:30px 40px 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:24px}.mn-pila>.mn-col+.mn-col{margin-top:20px}.mn-logos{gap:12px}" +
     ".mn-col b{display:block;font:700 17px/1.2 var(--heading-font,Roboto,sans-serif);margin-bottom:10px;color:#111}.mn-col a{display:block;padding:6px 0;font-size:15px;line-height:1.3;color:#111}.mn-col a:hover,.mn-col a:focus{color:#c80416;text-decoration:underline}" +
     ".mn-marca{text-align:center;font-size:15px;color:#444;padding:14px 0;min-height:1px}.mn-doble{grid-column:span 2}.mn-doble .mn-links{columns:2;column-gap:32px}.mn-doble a{break-inside:avoid}" +
     ".mn-foto{display:block;background:#f1f1f1;align-self:start;max-width:230px}.mn-foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.mn-foto img.mn-prod{object-fit:contain;background:#fff}.mn-foto{border:1px solid #e2e2e2}.mn-foto span{display:block;background:#111;color:#fff;font-weight:700;font-size:15px;padding:10px 12px}" +
     ".mn-logos{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}.mn-logos a{display:flex;align-items:center;justify-content:center;height:92px;padding:12px;border:1px solid #d5d5d5;color:#111;font-weight:700;font-size:16px;text-align:center;line-height:1.15}.mn-logos a:hover{border-color:#111}.mn-logos img{max-width:100%;max-height:52px;object-fit:contain}.mn-logos img[alt=Vulk],.mn-logos img[alt=Vans]{max-width:78%}" +
-    "@media(max-width:1150px){.mn-logos{grid-template-columns:repeat(4,minmax(0,1fr))}.mn-barra{gap:12px}.mn-int{padding:24px}}" +
+    "@media(max-width:1150px){.mn-logos{grid-template-columns:repeat(4,minmax(0,1fr))}.mn-barra{gap:9px}.mn-barra a,.mn-barra button{font-size:13.5px}.mn-barra .mn-act{padding:7px 10px;letter-spacing:.02em}.mn-int{padding:24px}.mn-looks{padding:24px;gap:10px}.mn-pres b{font-size:23px}}" +
     ".mn-cel form{display:flex;border:1px solid #bbb;margin:0 0 10px}.mn-cel input{flex:1;min-width:0;border:0;background:#fff;color:#111;height:46px;padding:0 14px;font:400 16px var(--body-font,Gabarito,sans-serif)}.mn-cel form button{border:0;background:#111;color:#fff;padding:0 16px;font-size:15px}" +
     ".mn-cel .mn-it{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid #e6e6e6;background:none;color:#111;font-size:17px;font-weight:600;text-align:left;line-height:1.25}.mn-cel .mn-it.mn-promo{color:#c80416}.mn-cel .mn-it i{font-style:normal;font-size:22px;line-height:1}" +
     ".mn-cel .mn-volver{font-weight:400;font-size:15px}.mn-cel .mn-int{padding:16px 0;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}.mn-cel .mn-col a{padding:9px 0;font-size:16px}.mn-cel .mn-logos a{height:80px}.mn-cel .mn-foto{display:none}.mn-cel .mn-pila{display:contents}.mn-cel .mn-pila>.mn-col+.mn-col{margin-top:0}" +
@@ -281,7 +288,14 @@
       return f;
     }
 
+    function looksActive(s) {
+      var g = el("div", "mn-looks"), p = el("div", "mn-pres"), lo = el("img"); lo.src = IMG + "looks-active/logo.png"; lo.alt = "Captain Fin";
+      p.appendChild(lo); p.appendChild(el("b", "", "Captain Fin Active")); p.appendChild(el("p", "", "Looks completos para entrenar. Elegí tus talles y llevate todo junto.")); p.appendChild(link("Ver todos los looks", s.u)); g.appendChild(p);
+      s.looks.forEach(function (l) { var a = link("", s.u, "mn-look"), i = el("img"); i.src = IMG + "looks-active/" + l[1]; i.alt = ""; a.appendChild(i); a.appendChild(el("span", "", l[0])); g.appendChild(a); });
+      return g;
+    }
     function contenido(s) {
+      if (s.looks) return looksActive(s);
       var g = el("div", "mn-int" + (s.logos ? " mn-logos" : ""));
       if (s.logos) s.logos.forEach(function (l) {
         var a = link(l[2] ? "" : l[0], l[1]);
@@ -330,13 +344,13 @@
       clearTimeout(espera); if (abierto === bt) return;
       if (abierto) abierto.setAttribute("aria-expanded", "false"); else { zAntes = cabeza.style.zIndex; cabeza.style.zIndex = "100000"; }   // por encima de los Reyes Magos
       abierto = bt; bt.setAttribute("aria-expanded", "true");
-      panel.textContent = ""; panel.appendChild(contenido(s)); panel.classList.add("mn-ver"); panel.scrollTop = 0; revisarVacias();
+      panel.textContent = ""; panel.appendChild(contenido(s)); panel.classList.toggle("mn-negro", !!s.looks); panel.classList.add("mn-ver"); panel.scrollTop = 0; revisarVacias();
     }
     function luego(f, ms) { clearTimeout(espera); espera = setTimeout(f, ms); }
     MENU.forEach(function (s) {
-      var li = el("li"), con = !!(s.cols || s.logos), bt = s.u ? link(s.t, s.u) : el("button", "", s.t);
+      var li = el("li"), con = !!(s.cols || s.logos || s.looks), bt = s.u ? link(s.t, s.u) : el("button", "", s.t);
       if (!s.u) bt.type = "button";
-      if (s.promo) bt.className = "mn-promo";
+      if (s.promo) bt.className = "mn-promo"; if (s.active) bt.className = "mn-act";
       if (con) {
         bt.setAttribute("aria-expanded", "false"); bt.setAttribute("aria-controls", "mn-panel");
         var tactil = false;
@@ -362,8 +376,13 @@
       f.action = "/search/"; f.method = "get"; q.type = "search"; q.name = "q"; q.placeholder = "¿Qué estás buscando?"; q.setAttribute("aria-label", "Buscar productos"); k.type = "submit";
       f.addEventListener("submit", function (e) { if (!q.value.trim()) e.preventDefault(); });
       f.appendChild(q); f.appendChild(k); caja.appendChild(f);
+      MENU.filter(function (s) { return s.active; }).forEach(function (s) {
+        var p = el("button", "mn-portada"), i = el("img", "mn-f"), x = el("span"); p.type = "button"; i.src = IMG + "looks-active/running.jpg"; i.alt = "";
+        x.appendChild(el("strong", "", "ACTIVE")); x.appendChild(document.createTextNode("Looks para entrenar")); x.appendChild(el("br")); x.appendChild(el("em", "", "Ver looks")); p.appendChild(i); p.appendChild(x); p.addEventListener("click", function () { seccionCel(s); }); caja.appendChild(p);
+      });
       MENU.slice(-1).concat(MENU.slice(0, -1)).forEach(function (s) {
-        var con = !!(s.cols || s.logos), it = con ? el("button", "mn-it") : link("", s.u, "mn-it");
+        if (s.active) return;
+        var con = !!(s.cols || s.logos || s.looks), it = con ? el("button", "mn-it") : link("", s.u, "mn-it");
         if (con) it.type = "button";
         if (s.promo) it.className += " mn-promo";
         it.appendChild(el("span", "", s.t)); if (con) { it.appendChild(el("i", "", "›")); it.addEventListener("click", function () { seccionCel(s); }); }
@@ -374,7 +393,7 @@
     function seccionCel(s) {
       caja.textContent = "";
       var v = el("button", "mn-it mn-volver", "‹ Volver"); v.type = "button"; v.addEventListener("click", inicioCel); caja.appendChild(v);
-      if (s.u) caja.appendChild(link("Ver todo en " + s.t, s.u, "mn-it")); else caja.appendChild(el("div", "mn-it", s.t));
+      if (s.looks) ; else if (s.u) caja.appendChild(link("Ver todo en " + s.t, s.u, "mn-it")); else caja.appendChild(el("div", "mn-it", s.t));
       caja.appendChild(contenido(s)); revisarVacias();
       var sc = caja.closest(".modal-scrollable-area,.modal"); if (sc) sc.scrollTop = 0; v.focus({ preventScroll: true });
     }
