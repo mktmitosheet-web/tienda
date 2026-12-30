@@ -128,6 +128,7 @@
     ".js-product-variants-group[data-ar-listo]>.js-insta-variant.selected{background:#111!important;border-color:#111!important}" +
     ".js-product-variants-group[data-ar-listo]>.js-insta-variant.selected *{color:#fff!important}" +
     ".js-product-variants-group[data-ar-listo] .ar-otro{font-size:11px}" +
+    ".ar-aviso{font-size:12px;line-height:1.4;color:#666}.ar-aviso b{font-weight:700;color:#111}" +
     "@media(min-width:768px){.js-product-variants-group[data-ar-listo]{gap:8px}" +
       ".js-product-variants-group[data-ar-listo]>.js-insta-variant{flex-basis:50px}}" +
     ".ar-globo{position:absolute;z-index:9999;display:flex;align-items:center;gap:8px;background:#111;color:#fff;" +
@@ -411,7 +412,23 @@
         sp.innerHTML = fila ? fila[guia.destaca] : '<span class="ar-otro">' + guia.cols[guia.boton] + " " + v + "</span>";
         sp.parentNode.classList.add("ar-ok");
       }
+      // Guía en talle europeo: un renglón discreto debajo de los talles, para que no se confunda con el argentino.
+      if (/^EU/.test(guia.cols[guia.destaca])) {
+        var aviso = document.createElement("div");
+        aviso.className = "ar-aviso";
+        grupo.appendChild(aviso);
+        avisar(grupo, null);
+      }
     }
+  }
+
+  // Texto del aviso de talle europeo: general, o con los cm del talle elegido.
+  function avisar(grupo, fila) {
+    var aviso = grupo.querySelector(".ar-aviso"), g = grupo.__arGuia;
+    if (!aviso) return;
+    var cm = fila && fila[g.cols.indexOf("CM")];
+    aviso.innerHTML = cm ? "Talle europeo " + fila[g.destaca] + " = pie de <b>" + cm.replace(".", ",") + " cm</b>. Puede variar del argentino."
+                         : "Talle europeo, puede variar del argentino. Guiate por los cm.";
   }
 
   /* --- 3. Carrito lateral: "(NEGRO, 5.5)" -> "(NEGRO, 37 EUR · USA 5.5)" --- */
@@ -498,6 +515,7 @@
     document.addEventListener("click", function (e) {
       var boton = e.target.closest && e.target.closest(".js-insta-variant.ar-ok, .js-insta-variant.ar-solo");
       var grupo = boton && boton.closest("[data-ar-listo]");
+      if (grupo && grupo.__arGuia) avisar(grupo, filaDe(grupo.__arGuia, boton.querySelector(".btn-variant-content").getAttribute("data-name")));
       if (grupo && grupo.__arGuia) setTimeout(function () { mostrarGlobo(boton, grupo.__arGuia); }, 30);
       else ocultarGlobo();
     }, true);
