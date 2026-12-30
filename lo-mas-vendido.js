@@ -12,24 +12,21 @@
   var TITULO = 'LO MÁS VENDIDO';
   var ICONO = '\uD83C\uDFC6'; // emoji trofeo (escrito así para que no se rompa la codificación)
   var PRODUCTOS = [
-    { codigo: 'CF265127', nombre: 'REMERA CAPTAIN FIN STORM ACTIVE (CF265127)', precio: '$59.000,00',
-      url: '/productos/remera-captain-fin-storm-active-cf265127-bz5by/',
-      img: 'a0beed37-0b57-45a5-a8b4-a668d8e667fe-da24c037018d8720e117926971571260' },
-    { codigo: 'RF261301', nombre: 'OJOTAS REEF FANNING BLACK AND TAN (RF261301)', precio: '$149.990,00',
-      url: '/productos/ojotas-reef-fanning-black-and-tan-rf261301-1vu5a/',
-      // Foto 2 del producto (fondo blanco); la 1 es una foto ambientada.
-      img: '0135267d-538b-4703-8822-788d1bebef30-40243db6963b15e73617958867850821' },
-    { codigo: 'CF263601', nombre: 'SHORT CAPTAIN FIN NORRIS ACTIVE (CF263601)', precio: '$69.000,00',
-      url: '/productos/short-captain-fin-norris-active-cf263601-1s1si/',
-      img: 'e12a0499-8364-4cbd-8c9e-61fc85f0cc69-2eeb0d099fc51260fb17922461769856' },
-    { codigo: 'RF292110', nombre: 'OJOTA REEF FANNING (RF292110)', precio: '$149.990,00',
-      url: '/productos/ojota-reef-fanning-rf292110/',
-      // Foto 3 del producto (fondo blanco); la 1 es una foto ambientada.
-      img: '771c0845-9d19-4713-9627-9aa5606d77ae-c871d64aae8199a32917583720167489' },
-    { codigo: 'CF235600', nombre: 'MUSCULOSA CAPTAIN FIN ATION ACTIVE (CF235600)', precio: '$45.000,00',
-      url: '/productos/musculosa-captain-fin-ation-active-cf235600/',
-      // Foto 3 del producto (color en venta); la 1 es blanca y ese color no se vende.
-      img: '79921595-0797-4d73-9989-5318806a50f4-ea3392a0563b51869817618472479958' }
+    { codigo: 'C118015B', nombre: 'ZAPATILLAS CONVERSE CHUCK TAYLOR ALL STAR LONA BLANCA (C118015B)', precio: '$119.500,00',
+      url: '/productos/zapatillas-converse-chuck-taylor-all-star-lona-blanca-c118015b/',
+      img: '77d9af60-d0fd-48c6-9f40-ceca5e3f833c-d8b23fdd987db7546317347938628788' },
+    { codigo: 'ZH264108', nombre: 'SHORT DE BAÑO ZIMITH BLURRED (ZH264108)', precio: '$49.000,00',
+      url: '/productos/short-de-bano-zimith-blurred-zh264108-1jtsk/',
+      img: '390d75d3-69a7-4780-a843-bd36a91e5f84-14cc5e2392df90c3af17925044054180' },
+    { codigo: 'RF251305', nombre: 'CHANCLAS REEF CUSHION PHANTOM 2.0 BLACK (RF251305)', precio: '$99.990,00',
+      url: '/productos/chanclas-reef-cushion-phantom-2-0-black-rf251305-11gbs/',
+      img: '46922137-4ec7-4074-b171-6d6ab7b7fb02-68ae0ff47b87f4150517952112497120' },
+    { codigo: 'CF255101', nombre: 'REMERA DEPORTIVA CAPTAIN FIN WILLIAMS ACTIVE (CF255101)', precio: '$59.000,00',
+      url: '/productos/remera-deportiva-captain-fin-williams-active-cf255101-btv3v/',
+      img: '69910cb7-fe61-4b89-b15e-cfe0f1504746-6491758f3d494ddcd117635914532168' },
+    { codigo: 'CF264108', nombre: 'SHORT DE BAÑO CAPTAIN FIN TONY (CF264108)', precio: '$65.000,00',
+      url: '/productos/short-de-bano-captain-fin-tony-cf264108-8w79a/',
+      img: '361486f2-459e-4510-9712-efedc9919780-43860784d562e4b93017946076998872' }
   ];
   var CUOTAS = 6; // debajo del precio: "6 cuotas de $X" (el detalle lo ven en el producto). 0 = no mostrar.
   var CDN = 'https://acdn-us.mitiendanube.com/stores/001/245/791/products/';
