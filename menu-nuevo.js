@@ -21,6 +21,14 @@
   /* ---------- Contenido del menú: [texto, dirección] ---------- */
   var MENU = [
     // Orden de temporada: verano al lado de Destacados; lo de abrigo, al final de cada columna
+    { t: "Calzado", u: C, foto: ["", "Ojotas de hombre", C + "chanclas-ojotas/hombre7/"], cols: [
+      ["Destacados", [["Lo nuevo", C + NUEVO], ["Ver todo calzado", C]]],
+      ["Zapatillas por marca", [["Vans", C + "zapatillas/vans2/"], ["Converse", C + "zapatillas/converse1/"], ["Adidas", C + "zapatillas/adidas1/"], ["47 Street", C + "zapatillas/47-street2/"], ["Freeday", C + "zapatillas/freeday1/"], ["Captain Fin", C + "zapatillas/captain-fin-z5zh3/"], ["New Balance", C + "zapatillas/new-balance-1oow0/"], ["Lacoste", C + "zapatillas/lacoste-1p5l7/"], ["Reef", C + "zapatillas/reef/"]]],
+      ["Ojotas y chanclas", [["Hombre", C + "chanclas-ojotas/hombre7/"], ["Mujer", C + "chanclas-ojotas/mujer5/"], ["Niños", C + "chanclas-ojotas/nino5/"], ["Crocs", C + "crocs/"]]],
+      ["Zapatillas", [["Todas las zapatillas", C + "zapatillas/"], ["Zapatillas de niño", C + "zapatillas-de-nino/"]]],
+      ["Borcegos", [["Dr. Martens", C + "borcegos/dr-martens1/"], ["Todos los borcegos", C + "borcegos/"]], ABAJO],
+      ["Cuidado", [["Limpieza y cordones", C + "limpiador-shoter/"]], ABAJO]
+    ] },
     { t: "Hombre", u: H, foto: ["", "Boardshorts", H + "trajes-de-bano/shorts-de-bano/"], cols: [
       ["Destacados", [["Lo nuevo", H + NUEVO], ["Remeras 4x3", H + "remeras-ynyro/4x3-uyriu/"], ["Active", "/activewear"], ["Ver todo hombre", H]]],
       ["Verano", [["Boardshorts", H + "trajes-de-bano/shorts-de-bano/"], ["Híbridos", H + "trajes-de-bano/hibridas/"], ["Bermudas y shorts", H + "pants-short1/bermudas-short/"], ["Musculosas", H + "musculosas-fg3km/"], ["Remeras UV", H + "trajes-de-bano/uv/"], ["Ojotas", C + "chanclas-ojotas/hombre7/"]]],
@@ -45,14 +53,6 @@
     ] },
     // Active destacado: botón blanco en la barra, panel negro con los looks y portada en el celular
     { t: "Active", u: "/activewear", active: true, looks: [["Running", "running.jpg"], ["Pádel", "padel.jpg"], ["Playa", "playa.jpg"], ["Training", "training.jpg"], ["Urbano", "urbano.jpg"]] },
-    { t: "Calzado", u: C, foto: ["", "Ojotas de hombre", C + "chanclas-ojotas/hombre7/"], cols: [
-      ["Destacados", [["Lo nuevo", C + NUEVO], ["Ver todo calzado", C]]],
-      ["Zapatillas por marca", [["Vans", C + "zapatillas/vans2/"], ["Converse", C + "zapatillas/converse1/"], ["Adidas", C + "zapatillas/adidas1/"], ["47 Street", C + "zapatillas/47-street2/"], ["Freeday", C + "zapatillas/freeday1/"], ["Captain Fin", C + "zapatillas/captain-fin-z5zh3/"], ["New Balance", C + "zapatillas/new-balance-1oow0/"], ["Lacoste", C + "zapatillas/lacoste-1p5l7/"], ["Reef", C + "zapatillas/reef/"]]],
-      ["Ojotas y chanclas", [["Hombre", C + "chanclas-ojotas/hombre7/"], ["Mujer", C + "chanclas-ojotas/mujer5/"], ["Niños", C + "chanclas-ojotas/nino5/"], ["Crocs", C + "crocs/"]]],
-      ["Zapatillas", [["Todas las zapatillas", C + "zapatillas/"], ["Zapatillas de niño", C + "zapatillas-de-nino/"]]],
-      ["Borcegos", [["Dr. Martens", C + "borcegos/dr-martens1/"], ["Todos los borcegos", C + "borcegos/"]], ABAJO],
-      ["Cuidado", [["Limpieza y cordones", C + "limpiador-shoter/"]], ABAJO]
-    ] },
     { t: "Marcas", logos: [
       ["Captain Fin", b("captain fin"), "logo-captain-fin.png"], ["Zimith", b("zimith"), "logo-zimith.png"], ["Vans", b("vans"), "logo-vans.png"], ["Rusty", b("rusty"), "logo-rusty.png"], ["Reef", b("reef"), "logo-reef.png"],
       ["Converse", b("converse"), "logo-converse.svg"], ["Adidas", b("adidas"), "logo-adidas.svg"], ["Billabong", b("billabong"), "logo-billabong.png"], ["Lacoste", b("lacoste"), "logo-lacoste.png"], ["47 Street", b("47 street"), "logo-47-street.png"], ["Freeday", b("freeday"), "logo-freeday.png"], ["Vulk", b("vulk"), "logo-vulk.svg"], ["Element", b("element"), "logo-element.png"], ["Crocs", b("crocs"), "logo-crocs.png"], ["Havaianas", b("havaianas"), "logo-havaianas.png"], ["Stark", b("stark"), "logo-stark.png"]
@@ -207,7 +207,7 @@
     ".mn-barra{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(10px,1.7vw,30px);margin:0;padding:0;list-style:none}" +
     ".mn-barra a,.mn-barra button{display:block;background:none;border:0;border-bottom:3px solid transparent;color:#fff;font-size:clamp(14px,1.15vw,16px);line-height:1;padding:14px 0 11px;white-space:nowrap;cursor:pointer}" +
     ".mn-barra [aria-expanded=true],.mn-barra a:hover{border-color:#e3061b;color:#fff}.mn-barra .mn-promo{color:#ff5a66;font-weight:700}" +
-    ".mn-barra .mn-act{background:#fff;color:#111;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border:0;border-radius:99px;padding:8px 14px;margin-top:4px}.mn-barra .mn-act:hover,.mn-barra .mn-act[aria-expanded=true]{background:#e3061b;color:#fff}" +
+    ".mn-barra .mn-act{background:#fff;color:#111;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border:0;border-radius:99px;font-size:13px;padding:6px 11px;margin-top:9px}.mn-barra .mn-act:hover,.mn-barra .mn-act[aria-expanded=true]{background:#e3061b;color:#fff}" +
     ".mn-negro{background:#0b0b0b!important}.mn-looks{max-width:1280px;margin:0 auto;padding:28px 40px 32px;display:grid;grid-template-columns:minmax(200px,1.25fr) repeat(5,minmax(0,1fr));gap:14px;color:#fff}.mn-looks img{display:block;width:100%}" +
     ".mn-pres{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding-right:18px}.mn-pres img{width:120px}.mn-pres b{font:700 28px/1.1 var(--heading-font,Roboto,sans-serif)}.mn-pres p{margin:0;font-size:15px;line-height:1.4;color:#d6d6d6}.mn-pres a{background:#e3061b;color:#fff;font-weight:700;font-size:15px;padding:12px 18px}.mn-pres a:hover{background:#c80416}" +
     ".mn-look{position:relative;display:block;overflow:hidden;background:#222}.mn-look img{aspect-ratio:4/5;height:100%;object-fit:cover;transition:transform .35s}.mn-look:hover img,.mn-look:focus img{transform:scale(1.05)}.mn-look span{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-weight:700;font-size:16px}" +
@@ -219,7 +219,7 @@
     ".mn-marca{text-align:center;font-size:15px;color:#444;padding:14px 0;min-height:1px}.mn-doble{grid-column:span 2}.mn-doble .mn-links{columns:2;column-gap:32px}.mn-doble a{break-inside:avoid}" +
     ".mn-foto{display:block;background:#f1f1f1;align-self:start;max-width:230px}.mn-foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.mn-foto img.mn-prod{object-fit:contain;background:#fff}.mn-foto{border:1px solid #e2e2e2}.mn-foto span{display:block;background:#111;color:#fff;font-weight:700;font-size:15px;padding:10px 12px}" +
     ".mn-logos{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}.mn-logos a{display:flex;align-items:center;justify-content:center;height:92px;padding:12px;border:1px solid #d5d5d5;color:#111;font-weight:700;font-size:16px;text-align:center;line-height:1.15}.mn-logos a:hover{border-color:#111}.mn-logos img{max-width:100%;max-height:52px;object-fit:contain}.mn-logos img[alt=Vulk],.mn-logos img[alt=Vans]{max-width:78%}" +
-    "@media(max-width:1150px){.mn-logos{grid-template-columns:repeat(4,minmax(0,1fr))}.mn-barra{gap:9px}.mn-barra a,.mn-barra button{font-size:13.5px}.mn-barra .mn-act{padding:7px 10px;letter-spacing:.02em}.mn-int{padding:24px}.mn-looks{padding:24px;gap:10px}.mn-pres b{font-size:23px}}" +
+    "@media(max-width:1150px){.mn-logos{grid-template-columns:repeat(4,minmax(0,1fr))}.mn-barra{gap:9px}.mn-barra a,.mn-barra button{font-size:13.5px}.mn-barra .mn-act{font-size:12px;padding:6px 9px;letter-spacing:.02em}.mn-int{padding:24px}.mn-looks{padding:24px;gap:10px}.mn-pres b{font-size:23px}}" +
     ".mn-cel form{display:flex;border:1px solid #bbb;margin:0 0 10px}.mn-cel input{flex:1;min-width:0;border:0;background:#fff;color:#111;height:46px;padding:0 14px;font:400 16px var(--body-font,Gabarito,sans-serif)}.mn-cel form button{border:0;background:#111;color:#fff;padding:0 16px;font-size:15px}" +
     ".mn-cel .mn-it{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid #e6e6e6;background:none;color:#111;font-size:17px;font-weight:600;text-align:left;line-height:1.25}.mn-cel .mn-it.mn-promo{color:#c80416}.mn-cel .mn-it i{font-style:normal;font-size:22px;line-height:1}" +
     ".mn-cel .mn-volver{font-weight:400;font-size:15px}.mn-cel .mn-int{padding:16px 0;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}.mn-cel .mn-col a{padding:9px 0;font-size:16px}.mn-cel .mn-logos a{height:80px}.mn-cel .mn-foto{display:none}.mn-cel .mn-pila{display:contents}.mn-cel .mn-pila>.mn-col+.mn-col{margin-top:0}" +
