@@ -29,6 +29,7 @@
     "retiro-compacto.js",// Envío y retiro más cortos en el carrito (activo desde 17/12/2026)
     "remeras-4x3.js",    // Aviso "Sumá 1 remera más y te la llevás gratis" en el carrito (activo desde 17/12/2026)
     "cuotas-carrito.js", // "o 8 cuotas sin interés de $X" debajo del total del carrito (activo desde 17/12/2026)
+    "nombre-limpio-marcas.js", // Nombre corto de la marca en el título y el camino de 20 categorías (activo desde 31/12/2026)
     "ocultar-shop-the-look.js", // Oculta la app Shop the Look en el inicio (28/12/2026). Para volver a mostrarla: borrar esta línea
     "looks-active-nuevo.js", // Home nueva: "Armá tu look" y looks de Captain Fin Active (activo desde 28/12/2026, reemplaza a looks-active.js)
     "barra-pie.js",     // Home nueva: pie negro, en todas las páginas (activo desde 28/12/2026)
