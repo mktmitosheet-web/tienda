@@ -15,7 +15,7 @@
      Si el producto ya viene en AR, el botón no cambia: solo se suma el globito con AR y CM. */
   var GUIAS = {
     "image-1785421030382-353688180.jpg": { n: "387 ZAPAS CONVERSE ESTANDAR", cols: ["US", "AR", "CM"],
-      filas: "3 35 23|3.5 36 23.5|4 36.5 24|4.5 37 24.5|5 37.5 25|5.5 38.5 25.1|6 39 26|6.5 39.5 26.1|7 40.5 26.5|7.5 41 27|8 41.5 27.5|8.5 42 27.5|9 43 28|9.5 43.5 28.4|10 44 28.5|10.5 44.5 29|11 45.5 30|11.5 46 30.1|12 46.5 30.5|13 48 31.5" },
+      filas: "3 35 22|3.5 36 22.5|4 36.5 23|4.5 37 23.5|5 37.5 24|5.5 38 24.5|6 39 24.5|6.5 39.5 25|7 40 25.5|7.5 41 26|8 41.5 26.5|8.5 42 27|9 42.5 27.5|9.5 43 28|10 44 28.5|10.5 44.5 29|11 45 29.5|11.5 46 30|12 46.5 30.5|13 48 31.5" },
     "image-1753979812347-730719800.jpg": { n: "386 ZAPAS CONVERSE MUJER", cols: ["USA", "AR", "CM"],
       filas: "3 34 21|4 35 22|4.5 36 22.5|5 36.5 23|5.5 37 23.5|6 37.5 24|6.5 38 24.5|7 39 25|7.5 39.5 25.5|8 40 26|8.5 41 26.5|9 41.5 27|9.5 42 27.5|10 42.5 28|10.5 43 28.5|11 44 29|11.5 44.5 29.5|12 45 30" },
     "image-1754948145496-681129391.jpg": { n: "464 CONVERSE ZAPAS 4 (35) 11.5 (45)", cols: ["USA", "AR", "CM"],
@@ -25,7 +25,7 @@
     "image-1793401944719-252399467.jpg": { n: "7540 zapa converse", cols: ["USA", "AR", "CM"],
       filas: "4 35 22|4.5 36 22.5|5.5 37 23.5|6.5 38 24.5|7 39 25|7.5 39.5 25.5|8 40 26|8.5 41 26.5|9 41.5 27|9.5 42 27.5|10 43 28|10.5 43.5 28.5|11 44 29|11.5 45 30" },
     "image-1794605572353-494045239.png": { n: "7655 converse 5.5 (38)", cols: ["US", "AR", "CM"],
-      filas: "3 35 23|3.5 36 23.5|4 36.5 24|4.5 37 24.5|5 37.5 25|5.5 38 25.1|6 39 26|6.5 39.5 26.1|7 40.5 26.5|7.5 41 27|8 41.5 27.5|8.5 42 27.5|9 43 28|9.5 43.5 28.4|10 44 28.5|10.5 44.5 29|11 45.5 30|11.5 46 30.1|12 46.5 30.5" },
+      filas: "3 35 22|3.5 36 22.5|4 36.5 23|4.5 37 23.5|5 37.5 24|5.5 38 24.5|6 39 24.5|6.5 39.5 25|7 40 25.5|7.5 41 26|8 41.5 26.5|8.5 42 27|9 42.5 27.5|9.5 43 28|10 44 28.5|10.5 44.5 29|11 45 29.5|11.5 46 30|12 46.5 30.5|13 48 31.5" },
     "image-1755276948101-584081052.jpg": { n: "490 ZAPA NIÑO CONVERSE", cols: ["USA", "AR", "CM"],
       filas: "10.5 27 17|11 28 17.25|12 29 18|12.5 30 18.5|13 31 19|13.5 31.5 19.25|1.5 33 20|2.5 34 21|3 35 21.5" },
     "image-1753979930313-810446921.jpg": { n: "388 ZAPAS ADIDAS", cols: ["UK", "AR", "CM"],
@@ -191,6 +191,8 @@
   // Guías fijas para un producto puntual (id de producto -> guía), también por encima de Pocket.
   var FIJAS = { "295305172": "image-1762536129938-110878876.jpg" };   // NB041171: la tabla de su descripción no llega al US 13
 
+  // Guías Converse Chuck: se reconocen por su número en Pocket, así se puede cambiar la imagen sin tocar el código.
+  var POR_ID = { 387: "image-1785421030382-353688180.jpg", 7655: "image-1794605572353-494045239.png" };
   var guiaPorProducto = {};   // id de producto -> archivo de imagen de su guía Pocket
   var globo = null, botonActivo = null, pendiente = false;
 
@@ -235,7 +237,7 @@
     fetch(POCKET_API).then(function (r) { return r.json(); }).then(function (tablas) {
       var m = {};
       tablas.forEach(function (t) {
-        var archivo = String(t.image_url || "").split("/").pop();
+        var archivo = POR_ID[t.id] || String(t.image_url || "").split("/").pop();
         if (!GUIAS[archivo]) return;                    // solo guías de la lista
         (t.linked_products || []).forEach(function (p) { m[p.value] = archivo; });
       });
