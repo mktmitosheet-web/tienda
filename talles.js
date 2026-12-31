@@ -75,9 +75,9 @@
     "image-1760361634200-683865837.jpg": { n: "440 ZAPAS FREEDAY (por categoría)", cols: ["AR", "CM"],
       filas: "35 23|36 23.5|37 24.5|38 25|39 25.5|40 26.5|41 27|42 28|43 28.5|44 29" },
     "image-1755029776973-213976035.jpg": { n: "470 ZAPAS RUSTY ADULTO", cols: ["AR", "CM"],
-      filas: "35 22|36 22.5|37 23|38 24|39 25|40 26|41 27|42 28|43 29|44 30" },
+      filas: "35 22|36 22|37 23|38 24|39 25|40 26|41 27|42 28|43 29|44 30" },
     "image-1755274377464-619722056.jpg": { n: "488 ZAPATILLAS RUSTY NIÑO", cols: ["AR", "CM"],
-      filas: "27 17.5|28 18|29 19|30 20|31 20.5|32 21.5|33 22|34 27.5" },
+      filas: "27 17.5|28 18|29 19|30 20|31 20.5|32 21.5|33 22|34 22.5" },
     "image-1755195687974-291661673.jpg": { n: "484 ZAPAS VISIÓN", cols: ["AR", "CM"],
       filas: "35 22.9|36 23.8|37 24.5|38 25.2|39 25.8|40 26.3|41 27|42 27.9|43 28.8|44 29.6" },
     "image-1763813907195-402001035.jpg": { n: "1936 ZAPATILLAS AMERIKA SB", cols: ["AR", "CM"],
@@ -192,7 +192,7 @@
   var FIJAS = { "295305172": "image-1762536129938-110878876.jpg" };   // NB041171: la tabla de su descripción no llega al US 13
 
   // Guías Converse Chuck: se reconocen por su número en Pocket, así se puede cambiar la imagen sin tocar el código.
-  var POR_ID = { 387: "image-1785421030382-353688180.jpg", 7655: "image-1794605572353-494045239.png" };
+  var POR_ID = { 387: "image-1785421030382-353688180.jpg", 7655: "image-1794605572353-494045239.png", 470: "image-1755029776973-213976035.jpg", 488: "image-1755274377464-619722056.jpg" };
   var guiaPorProducto = {};   // id de producto -> archivo de imagen de su guía Pocket
   var globo = null, botonActivo = null, pendiente = false;
 
