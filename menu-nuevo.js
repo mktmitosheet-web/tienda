@@ -54,7 +54,7 @@
     // Active destacado: botón blanco en la barra, panel negro con los looks y portada en el celular
     { t: "Active", u: "/activewear", active: true, looks: [["Running", "running.jpg"], ["Pádel", "padel.jpg"], ["Playa", "playa.jpg"], ["Training", "training.jpg"], ["Urbano", "urbano.jpg"]] },
     { t: "Marcas", logos: [
-      ["Captain Fin", b("captain fin"), "logo-captain-fin.png"], ["Zimith", b("zimith"), "logo-zimith.png"], ["Vans", b("vans"), "logo-vans.png"], ["Rusty", b("rusty"), "logo-rusty.png"], ["Reef", b("reef"), "logo-reef.png"],
+      ["Captain Fin", "/captain-fin1", "logo-captain-fin.png"], ["Zimith", "/zimith", "logo-zimith.png"], ["Vans", b("vans"), "logo-vans.png"], ["Rusty", b("rusty"), "logo-rusty.png"], ["Reef", b("reef"), "logo-reef.png"],
       ["Converse", b("converse"), "logo-converse.svg"], ["Adidas", b("adidas"), "logo-adidas.svg"], ["Billabong", b("billabong"), "logo-billabong.png"], ["Lacoste", b("lacoste"), "logo-lacoste.png"], ["47 Street", b("47 street"), "logo-47-street.png"], ["Freeday", b("freeday"), "logo-freeday.png"], ["Vulk", b("vulk"), "logo-vulk.svg"], ["Element", b("element"), "logo-element.png"], ["Crocs", b("crocs"), "logo-crocs.png"], ["Havaianas", b("havaianas"), "logo-havaianas.png"], ["Stark", b("stark"), "logo-stark.png"]
     ] },
     { t: "Accesorios", u: A, foto: ["", "Mochilas", A + "mochilas/"], cols: [
