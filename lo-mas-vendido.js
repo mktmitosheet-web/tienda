@@ -12,21 +12,21 @@
   var TITULO = 'LO MÁS VENDIDO';
   var ICONO = '\uD83C\uDFC6'; // emoji trofeo (escrito así para que no se rompa la codificación)
   var PRODUCTOS = [
-    { codigo: 'VS051102', nombre: 'ZAPATILLAS VANS KNU SKOOL (VS051102)', precio: '$199.900,00',
-      url: '/productos/zapatillas-vans-knu-skool-vs051102-b9wls/',
-      img: '980d447f-a95d-4e2b-b9ee-a14da18bf1de-2a054f945195391c7b17721352912211' },
-    { codigo: 'ZH264105', nombre: 'SHORT DE BAÑO ZIMITH BENDER (ZH264105)', precio: '$49.000,00',
-      url: '/productos/short-de-bano-zimith-bender-zh264105-1iweo/',
-      img: 'c72ddb79-6da6-4daa-9095-b7c4ddfbfea2-e066a3e007121ec71717925043712215' },
-    { codigo: 'C538901B', nombre: 'ZAPATILLAS CONVERSE CHUCK TAYLOR ALL STAR PLATAFORMA LONA BLANCA (C538901B)', precio: '$134.500,00',
-      url: '/productos/zapatillas-converse-chuck-taylor-all-star-plataforma-lona-blanca-c538901b/',
-      img: '3f938285-97c2-4792-aedd-9e7327466bd5-21de6c771a2f2a729917347939882472' },
-    { codigo: 'CF265701', nombre: 'REMERA CAPTAIN FIN ACTIVE DANN (CF265701)', precio: '$55.000,00',
-      url: '/productos/remera-captain-fin-active-dann-cf265701-1kwzt/',
-      img: 'aac44dc9-e7f9-4f02-8eaa-f694dabe34a7-21bb004183d6451cfc17896843873762' },
-    { codigo: 'RF261600', nombre: 'CHANCLAS REEF PHANTOM TRADEWIND TAN (RF261600)', precio: '$149.990,00',
-      url: '/productos/chanclas-reef-phantom-tradewind-tan-rf261600-16cvb/',
-      img: '7f4fe9ee-7478-4fc0-83b6-1eeafd3c7857-95e8a18ccb6abe01ea17985533019494' }
+    { codigo: 'FR25005', nombre: 'ZAPATILLAS FREEDAY JAB CAMURÇA VERDE MILITAR / BRANCO (FR25005) (FR025005)', precio: '$89.900,00',
+      url: '/productos/zapatillas-freeday-jab-camurca-verde-militar-branco-fr25005-fr025005/',
+      img: '5409d8e7-1069-4d25-bd31-b13eeb6dcfec-e36f8c944d03a27f5917541702882044' },
+    { codigo: 'CF265127', nombre: 'REMERA CAPTAIN FIN STORM ACTIVE (CF265127)', precio: '$59.000,00',
+      url: '/productos/remera-captain-fin-storm-active-cf265127-bz5by/',
+      img: 'a0beed37-0b57-45a5-a8b4-a668d8e667fe-da24c037018d8720e117926971571260' },
+    { codigo: '47243704', nombre: 'FALDA 47 STREET DANK (47243704)', precio: '$79.999,00',
+      url: '/productos/falda-47-street-dank-47243704/',
+      img: '00e2057f-b39d-4b7d-b893-49c9ca3148fa-9ab416692ad0b9783417582608969400' },
+    { codigo: 'ZH264129', nombre: 'SHORT DE BAÑO HYBRID ZIMITH BENZA (ZH264129)', precio: '$59.000,00',
+      url: '/productos/short-de-bano-hybrid-zimith-benza-zh264129-cumsk/',
+      img: 'e3f484a9-6171-43b8-a16c-ba656b9a11d6-862342c69455a9101217925046296797' },
+    { codigo: 'RF261303', nombre: 'OJOTAS REEF CUSHION PHANTOM 2.0 TAN/GREY (RF261303)', precio: '$99.990,00',
+      url: '/productos/ojotas-reef-cushion-phantom-2-0-tan-grey-rf261303-ajtnm/',
+      img: '26f43d3c-5e57-4b3d-95df-8fa8a7fa2012-c9a12b0a1a660f01bd17985532875024' }
   ];
   var CUOTAS = 6; // debajo del precio: "6 cuotas de $X" (el detalle lo ven en el producto). 0 = no mostrar.
   var CDN = 'https://acdn-us.mitiendanube.com/stores/001/245/791/products/';
