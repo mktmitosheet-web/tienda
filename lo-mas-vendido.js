@@ -12,21 +12,21 @@
   var TITULO = 'LO MÁS VENDIDO';
   var ICONO = '\uD83C\uDFC6'; // emoji trofeo (escrito así para que no se rompa la codificación)
   var PRODUCTOS = [
-    { codigo: 'C118015B', nombre: 'ZAPATILLAS CONVERSE CHUCK TAYLOR ALL STAR LONA BLANCA (C118015B)', precio: '$119.500,00',
-      url: '/productos/zapatillas-converse-chuck-taylor-all-star-lona-blanca-c118015b/',
-      img: '77d9af60-d0fd-48c6-9f40-ceca5e3f833c-d8b23fdd987db7546317347938628788' },
-    { codigo: 'ZH264108', nombre: 'SHORT DE BAÑO ZIMITH BLURRED (ZH264108)', precio: '$49.000,00',
-      url: '/productos/short-de-bano-zimith-blurred-zh264108-1jtsk/',
-      img: '390d75d3-69a7-4780-a843-bd36a91e5f84-14cc5e2392df90c3af17925044054180' },
-    { codigo: 'RF251305', nombre: 'CHANCLAS REEF CUSHION PHANTOM 2.0 BLACK (RF251305)', precio: '$99.990,00',
-      url: '/productos/chanclas-reef-cushion-phantom-2-0-black-rf251305-11gbs/',
-      img: '46922137-4ec7-4074-b171-6d6ab7b7fb02-68ae0ff47b87f4150517952112497120' },
-    { codigo: 'CF255101', nombre: 'REMERA DEPORTIVA CAPTAIN FIN WILLIAMS ACTIVE (CF255101)', precio: '$59.000,00',
-      url: '/productos/remera-deportiva-captain-fin-williams-active-cf255101-btv3v/',
-      img: '69910cb7-fe61-4b89-b15e-cfe0f1504746-6491758f3d494ddcd117635914532168' },
-    { codigo: 'CF264108', nombre: 'SHORT DE BAÑO CAPTAIN FIN TONY (CF264108)', precio: '$65.000,00',
-      url: '/productos/short-de-bano-captain-fin-tony-cf264108-8w79a/',
-      img: '361486f2-459e-4510-9712-efedc9919780-43860784d562e4b93017946076998872' }
+    { codigo: 'VS051102', nombre: 'ZAPATILLAS VANS KNU SKOOL (VS051102)', precio: '$199.900,00',
+      url: '/productos/zapatillas-vans-knu-skool-vs051102-b9wls/',
+      img: '980d447f-a95d-4e2b-b9ee-a14da18bf1de-2a054f945195391c7b17721352912211' },
+    { codigo: 'ZH264105', nombre: 'SHORT DE BAÑO ZIMITH BENDER (ZH264105)', precio: '$49.000,00',
+      url: '/productos/short-de-bano-zimith-bender-zh264105-1iweo/',
+      img: 'c72ddb79-6da6-4daa-9095-b7c4ddfbfea2-e066a3e007121ec71717925043712215' },
+    { codigo: 'C538901B', nombre: 'ZAPATILLAS CONVERSE CHUCK TAYLOR ALL STAR PLATAFORMA LONA BLANCA (C538901B)', precio: '$134.500,00',
+      url: '/productos/zapatillas-converse-chuck-taylor-all-star-plataforma-lona-blanca-c538901b/',
+      img: '3f938285-97c2-4792-aedd-9e7327466bd5-21de6c771a2f2a729917347939882472' },
+    { codigo: 'CF265701', nombre: 'REMERA CAPTAIN FIN ACTIVE DANN (CF265701)', precio: '$55.000,00',
+      url: '/productos/remera-captain-fin-active-dann-cf265701-1kwzt/',
+      img: 'aac44dc9-e7f9-4f02-8eaa-f694dabe34a7-21bb004183d6451cfc17896843873762' },
+    { codigo: 'RF261600', nombre: 'CHANCLAS REEF PHANTOM TRADEWIND TAN (RF261600)', precio: '$149.990,00',
+      url: '/productos/chanclas-reef-phantom-tradewind-tan-rf261600-16cvb/',
+      img: '7f4fe9ee-7478-4fc0-83b6-1eeafd3c7857-95e8a18ccb6abe01ea17985533019494' }
   ];
   var CUOTAS = 6; // debajo del precio: "6 cuotas de $X" (el detalle lo ven en el producto). 0 = no mostrar.
   var CDN = 'https://acdn-us.mitiendanube.com/stores/001/245/791/products/';
