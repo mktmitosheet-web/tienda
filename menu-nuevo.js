@@ -253,6 +253,7 @@
     });
     Object.keys(actuales).forEach(function (p) {
       if (usadas[p]) return;
+      if (!/[a-záéíóúñ]/i.test(actuales[p]) || /auxiliar/i.test(actuales[p])) return;   // códigos internos de Dragon ("1", "11", "Promo auxiliar"): no se muestran; sus productos ya están en la categoría de arriba
       var sec = MENU.filter(function (s) { return s.cols && s.u && p.indexOf(s.u) === 0; })[0] || MENU[MENU.length - 1];
       var mas = sec.cols.filter(function (c) { return c[0] === "Más"; })[0];
       if (!mas) sec.cols.push(mas = ["Más", []]);
